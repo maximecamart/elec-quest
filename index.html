@@ -107,6 +107,15 @@ nav{background:rgba(6,10,16,.96)}nav a.on{color:var(--pink);box-shadow:inset 0 -
 .hv{display:grid;place-items:center;flex:none;width:96px}
 .hv svg{width:88px;height:80px;filter:drop-shadow(0 0 10px rgba(255,214,10,.5))}
 .toast{border-color:var(--pink)}
+.schema svg{width:100%;height:auto;display:block;border-radius:10px;background:#050a11;border:1px solid var(--line)}
+svg text{fill:#eaf4ff;font:600 14px Rajdhani,"Exo 2",system-ui,sans-serif}
+svg .tt{font-size:17px;font-weight:700}svg .pin{fill:#8ea3bd;font-size:13px}svg .tiny{fill:#8ea3bd;font-size:12px}svg .yl{fill:#ffd60a}svg .bv{fill:#2ee6ff}svg .by{fill:#ffd60a}svg .code{fill:#7dffb3;font:600 14px ui-monospace,Consolas,monospace}
+svg .w{fill:none;stroke:#2ee6ff;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;filter:url(#gl)}svg .w.y{stroke:#ffd60a}
+svg .flow{fill:none;stroke:#fff;stroke-width:2.4;stroke-dasharray:3 15;stroke-linecap:round;animation:flow 1.1s linear infinite}@keyframes flow{to{stroke-dashoffset:-18}}
+svg .g{fill:#0c1520;stroke:#2ee6ff;stroke-width:2.2;filter:url(#gl)}svg .g.gy{stroke:#ffd60a}
+svg .ledon{fill:#ffd60a;filter:url(#gl);animation:pul 1.6s infinite}svg .ledoff{fill:#1d1806;stroke:#3a3210;stroke-width:2}@keyframes pul{50%{opacity:.55}}
+svg .segon{fill:#ffd60a;filter:url(#gl)}svg .segoff{fill:#16202c}svg .ah{fill:#2ee6ff}svg .ahy{fill:#ffd60a}
+svg .scan{stroke:#fff;stroke-opacity:.55;stroke-width:2;animation:scan 6s linear infinite}@keyframes scan{to{transform:translateX(var(--d))}}
 @media(max-width:560px){.hv{width:52px}.hv svg{width:50px;height:46px}.card.glow h1{font-size:1.25rem}.card.glow .ring{width:70px;height:70px}.card.glow .ring b{font-size:1rem}.card.glow .ring::after{inset:7px}}
 </style>
 <main class="wrap" id="main"></main>
@@ -225,6 +234,163 @@ mic:{t:'Microcontrôleurs AVR (ATmega328P)',p:[
 "Registres au lieu de digitalWrite : 14 % plus compact, 11,2 fois plus rapide. && et || : tout ce qui n'est pas 0 est vrai."],
 tb:T(['But','Code'],[['Mettre le bit k à 1','<code>PORTB |= (1&lt;&lt;k);</code>'],['Mettre le bit k à 0','<code>PORTB &amp;= ~(1&lt;&lt;k);</code>'],['Inverser le bit k','<code>PORTB ^= (1&lt;&lt;k);</code>'],['Lire le bit k','<code>(PINB &amp; (1&lt;&lt;k)) &gt;&gt; k</code>'],['Bit k en sortie','<code>DDRB |= (1&lt;&lt;k);</code>']])}
 };
+
+/* ================= SCHÉMAS (style haute tension) ================= */
+const NS='<defs><filter id="gl" filterUnits="userSpaceOnUse" x="-40" y="-40" width="760" height="420"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><pattern id="grd" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#2ee6ff" stroke-opacity=".07"/></pattern></defs>';
+const SV=(w,h,inner,lab)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${lab}">${NS}<rect width="${w}" height="${h}" fill="url(#grd)"/>${inner}</svg>`;
+const PTH=p=>'M'+p.map(q=>q.join(' ')).join(' L');
+const WR=(p,y)=>`<path class="w${y?' y':''}" d="${PTH(p)}"/>${y?`<path class="flow" d="${PTH(p)}"/>`:''}`;
+const DOT=(x,y,y2)=>`<circle cx="${x}" cy="${y}" r="3.6" fill="${y2?'#ffd60a':'#2ee6ff'}"/>`;
+const TX=(x,y,s,o={})=>`<text x="${x}" y="${y}" class="${o.c||''}" text-anchor="${o.a||'start'}"${o.s?` font-size="${o.s}"`:''}>${s}</text>`;
+const CELL=(x,y,w,h,t,on,s)=>`<rect class="g${on?' gy':''}" x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/>`+TX(x+w/2,y+h/2+(s?s/3:6),t,{a:'middle',c:on?'by':'bv',s});
+const LED=(x,y,on)=>`<circle cx="${x}" cy="${y}" r="13" class="${on?'ledon':'ledoff'}"/>`;
+function GATE(t,x,y,on){const c=on?'g gy':'g';let p='',ox=x+50,bub=false;
+  if(t==='ET'||t==='NAND'){p=`<path class="${c}" d="M${x} ${y-22}h28a22 22 0 0 1 0 44h-28Z"/>`;ox=x+50;bub=t==='NAND'}
+  else if(t==='OU'||t==='NOR'||t==='XOR'){const dx=t==='XOR'?8:0;p=(t==='XOR'?`<path class="${c}" style="fill:none" d="M${x-2} ${y-22}q14 22 0 44"/>`:'')+`<path class="${c}" d="M${x+dx} ${y-22}q26 0 46 22q-20 22 -46 22q14 -22 0 -44Z"/>`;ox=x+dx+46;bub=t==='NOR'}
+  else if(t==='NON'){p=`<path class="${c}" d="M${x} ${y-18}L${x+34} ${y}L${x} ${y+18}Z"/>`;ox=x+34;bub=true}
+  if(bub){p+=`<circle class="${c}" cx="${ox+5}" cy="${y}" r="5"/>`;ox+=10}
+  const ix=(t==='OU'||t==='NOR')?x+7:t==='XOR'?x+6:x;
+  return {s:p,a:[ix,y-11],b:[ix,y+11],i:[x,y],o:[ox,y]}}
+function FF(x,y,w,h,name,L,Rp,top,bot,on){let s=`<rect class="g${on?' gy':''}" x="${x}" y="${y}" width="${w}" height="${h}" rx="8"/>`+TX(x+w/2,y+h/2+6,name,{a:'middle',c:'tt'});
+  L.forEach(([l,dy,clk])=>{if(clk){s+=`<path class="g" style="fill:none" d="M${x} ${y+dy-7}L${x+9} ${y+dy}L${x} ${y+dy+7}"/>`;if(clk==='f')s+=`<circle class="g" cx="${x-5}" cy="${y+dy}" r="4.5"/>`;s+=TX(x+13,y+dy+4,l,{c:'pin'})}else s+=TX(x+7,y+dy+4,l,{c:'pin'})});
+  Rp.forEach(([l,dy])=>s+=TX(x+w-7,y+dy+4,l,{c:'pin',a:'end'}));
+  if(top){s+=`<circle class="g" cx="${x+w/2}" cy="${y-5}" r="4.5"/>`+TX(x+w/2,y+16,top,{a:'middle',c:'pin'})}
+  if(bot){s+=`<circle class="g" cx="${x+w/2}" cy="${y+h+5}" r="4.5"/>`+TX(x+w/2,y+h-8,bot,{a:'middle',c:'pin'})}
+  return s}
+function CHR(x,y,w,rows,n,o={}){const st=w/n,rh=o.rh||34;let s='';
+  (o.marks||[]).forEach(i=>{s+=`<line x1="${x+i*st}" y1="${y-4}" x2="${x+i*st}" y2="${y+rows.length*rh}" stroke="#ffd60a" stroke-opacity=".35" stroke-dasharray="3 4"/>`});
+  rows.forEach((r,k)=>{const y0=y+k*rh+rh-7,amp=rh-15;let d='';r.v.forEach((lv,i)=>{const yy=y0-lv*amp,xx=x+i*st;d+=(i?` L${xx} ${yy}`:`M${xx} ${yy}`)+` L${xx+st} ${yy}`});
+    s+=TX(x-10,y0-amp/2+4,r.l,{a:'end',c:'pin'})+`<path class="w${r.y?' y':''}" d="${d}"/>`});
+  (o.labels||[]).forEach(([i,t])=>{s+=TX(x+i*st,y+rows.length*rh+16,t,{a:'middle',c:'tiny'})});
+  if(o.scan)s+=`<line class="scan" x1="${x}" y1="${y-4}" x2="${x}" y2="${y+rows.length*rh}" style="--d:${w}px"/>`;
+  return s}
+const ARW=(x1,y1,x2,y2,y)=>`<path class="w${y?' y':''}" d="M${x1} ${y1}L${x2} ${y2}"/><path class="${y?'ahy':'ah'}" d="M${x2} ${y2}l-9 -5v10Z" transform="rotate(${Math.atan2(y2-y1,x2-x1)*180/Math.PI} ${x2} ${y2})"/>`;
+
+const DIA={};
+/* Ch.1 */
+DIA.num=[
+{t:"Les poids d'un octet : 1011 0101",c:"On additionne les poids des bits à 1. Chaque paquet de 4 bits donne un chiffre hexa.",s:(()=>{const bits=[1,0,1,1,0,1,0,1],wts=[128,64,32,16,8,4,2,1];let s='';
+  bits.forEach((b,i)=>{const x=36+i*72;s+=TX(x+30,44,wts[i],{a:'middle',c:b?'yl':'pin'})+CELL(x,56,60,60,b,b,26)});
+  s+=`<path class="w" d="M36 136v10h276v-10"/><path class="w" d="M324 136v10h276v-10"/>`+TX(174,172,'1011 = B',{a:'middle',c:'bv'})+TX(462,172,'0101 = 5',{a:'middle',c:'bv'});
+  s+=TX(320,214,'128 + 32 + 16 + 4 + 1 = 181 = 0xB5',{a:'middle',c:'yl',s:20});return SV(640,236,s,'Poids des bits d\'un octet')})()},
+{t:"Complément à 2 : écrire −5 sur 8 bits",c:"On inverse tous les bits, puis on ajoute 1. Le bit de gauche à 1 indique un nombre négatif.",s:(()=>{const rows=[['5','00000101',0],['on inverse','11111010',0],['+ 1 → −5','11111011',1]];let s='';
+  rows.forEach(([l,b,on],r)=>{const y=24+r*62;s+=TX(150,y+30,l,{a:'end',c:on?'yl':'bv'});b.split('').forEach((c,i)=>{s+=CELL(170+i*52,y,44,42,c,on||(r===1),20)});if(r<2)s+=ARW(608,y+21,608,y+58,r===1)});
+  s+=TX(192,222,'↑ bit de signe',{a:'middle',c:'tiny'});return SV(640,236,s,'Complément à 2')})()}];
+/* Ch.2 */
+DIA.comb=[
+{t:"Les 6 portes logiques",c:"Le petit rond en sortie veut dire « inversé ». Les portes jaunes sont celles qui inversent.",s:(()=>{const L=[['ET','A·B'],['OU','A + B'],['XOR','A ⊕ B'],['NON',"A'"],['NAND',"(A·B)'"],['NOR',"(A + B)'"]];let s='';
+  L.forEach(([t,e],k)=>{const cx=110+(k%3)*210,cy=74+Math.floor(k/3)*128,g=GATE(t,cx-28,cy,['NON','NAND','NOR'].includes(t));
+    if(t==='NON')s+=WR([[cx-80,cy],[cx-28,cy]]);else s+=WR([[cx-80,g.a[1]],g.a])+WR([[cx-80,g.b[1]],g.b]);
+    s+=g.s+WR([g.o,[cx+80,cy]],1)+TX(cx,cy-34,t,{a:'middle',c:'tt'})+TX(cx,cy+46,e,{a:'middle',c:'yl'})});
+  return SV(640,290,s,'Portes logiques')})()},
+{t:"Demi-additionneur",c:"S = A ⊕ B (la somme), C = A·B (la retenue). Deux demi-additionneurs + un OU = un additionneur complet.",s:(()=>{const X=GATE('XOR',300,80),A=GATE('ET',300,180);let s=X.s+A.s;
+  s+=WR([[60,X.a[1]],X.a])+WR([[150,X.a[1]],[150,A.a[1]],A.a])+WR([[60,X.b[1]],X.b])+WR([[200,X.b[1]],[200,A.b[1]],A.b])+DOT(150,X.a[1])+DOT(200,X.b[1]);
+  s+=WR([X.o,[470,80]],1)+WR([A.o,[470,180]],1)+TX(40,X.a[1]+5,'A',{a:'end',c:'tt'})+TX(40,X.b[1]+5,'B',{a:'end',c:'tt'})+TX(480,85,'S = A ⊕ B',{c:'yl',s:18})+TX(480,185,'C = A·B',{c:'yl',s:18})+TX(330,128,'XOR',{a:'middle',c:'tiny'})+TX(325,228,'ET',{a:'middle',c:'tiny'});
+  return SV(640,250,s,'Demi-additionneur')})()}];
+/* Ch.3 */
+DIA.cod=[
+{t:"Afficheur 7 segments et décodeur 2 vers 4",c:"Le 2 allume a, b, g, e, d. Avec A1 A0 = 10, seule la sortie Y2 du décodeur s'allume.",s:(()=>{const on={a:1,b:1,g:1,e:1,d:1},seg={a:[70,22,80,14],g:[70,122,80,14],d:[70,222,80,14],f:[52,38,14,80],b:[154,38,14,80],e:[52,138,14,80],c:[154,138,14,80]};let s='';
+  Object.entries(seg).forEach(([k,[x,y,w,h]])=>{s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" class="${on[k]?'segon':'segoff'}"/>`+TX(w>h?x+w/2:(k==='f'||k==='e'?x-10:x+28),w>h?y-4:y+h/2+5,k,{a:'middle',c:on[k]?'yl':'pin'})});
+  s+=`<rect class="g" x="360" y="40" width="130" height="180" rx="8"/>`+TX(425,124,'DÉCODEUR',{a:'middle',c:'tt'})+TX(425,144,'2 vers 4',{a:'middle',c:'pin'});
+  [['A1 = 1',95,1],['A0 = 0',165,0]].forEach(([l,y,v])=>{s+=WR([[290,y],[360,y]],v)+TX(284,y+5,l,{a:'end',c:v?'yl':'bv'})});
+  [0,1,2,3].forEach(i=>{const y=62+i*44;s+=TX(482,y+5,'Y'+i,{a:'end',c:'pin'})+WR([[490,y],[560,y]],i===2)+LED(580,y,i===2)});
+  return SV(640,260,s,'Afficheur 7 segments et décodeur')})()}];
+/* Ch.4 */
+DIA.mux=[
+{t:"MUX 4 vers 1 : S1 S0 = 10, donc Y = I2",c:"Les bits de sélection écrivent le numéro de l'entrée qui passe. Ici 10 = 2 : I2 (qui vaut 1) arrive sur Y.",s:(()=>{const I=[0,1,1,0];let s=`<path class="g" d="M220 30L320 72V198L220 240Z"/>`+TX(270,140,'MUX',{a:'middle',c:'tt'});
+  I.forEach((v,i)=>{const y=66+i*46;s+=WR([[90,y],[220,y]],i===2)+TX(84,y+5,`I${i} = ${v}`,{a:'end',c:i===2?'yl':'bv'})+TX(228,y+4,'I'+i,{c:'pin'})});
+  s+=`<path class="flow" d="M220 158L320 135"/>`;
+  s+=WR([[255,225],[255,262]])+WR([[290,212],[290,262]])+TX(255,278,'S1 = 1',{a:'middle',c:'yl'})+TX(300,278,'S0 = 0',{a:'start',c:'bv'});
+  s+=WR([[320,135],[420,135]],1)+TX(370,125,'Y',{a:'middle',c:'yl'})+LED(440,135,1);
+  s+=TX(480,70,'2ⁿ entrées',{c:'bv'})+TX(480,94,'n bits de sélection',{c:'bv'})+TX(480,118,'1 sortie',{c:'bv'})+TX(480,170,'74HC151 : 8 vers 1',{c:'yl'})+TX(480,194,'74HC154 : DEMUX 1 → 16',{c:'yl'});
+  return SV(640,290,s,'Multiplexeur 4 vers 1')})()}];
+/* Ch.5 */
+DIA.bas=[
+{t:"La bascule JK et ses broches",c:"Rond devant le triangle = front descendant. PRE̅ et CLR̅ agissent tout de suite, sans horloge, et sont actifs à 0.",s:(()=>{let s=FF(240,60,150,150,'JK',[['J',35],['CLK',75,'f'],['K',115]],[['Q',35],["Q̄",115]],'PRE̅','CLR̅',1);
+  s+=WR([[110,95],[240,95]])+WR([[110,135],[230,135]],1)+WR([[110,175],[240,175]])+TX(100,100,'J',{a:'end',c:'tt'})+TX(100,140,'H ↓',{a:'end',c:'yl'})+TX(100,180,'K',{a:'end',c:'tt'});
+  s+=WR([[315,55],[315,20]])+TX(325,24,'PRE̅ : force Q = 1',{c:'pin'})+WR([[315,215],[315,250]])+TX(325,252,'CLR̅ : force Q = 0',{c:'pin'});
+  s+=WR([[390,95],[480,95]],1)+LED(500,95,1)+WR([[390,175],[480,175]])+TX(490,180,'Q̄',{c:'tt'});
+  s+=TX(530,140,'J K = 11',{c:'yl'})+TX(530,160,'→ TOGGLE',{c:'yl'});
+  return SV(640,270,s,'Bascule JK')})()},
+{t:"Chronogramme d'une JK (front descendant)",c:"À chaque front descendant (traits jaunes), on lit J et K juste avant, puis Q change.",s:(()=>{const J=[1,1,0,0,1,1,0,1],K=[0,1,1,0,0,1,1,1],n=16;let q=0;const H=[],JJ=[],KK=[],Q=[],lab=[];
+  for(let p=0;p<8;p++){H.push(1,0);JJ.push(J[p],J[p]);KK.push(K[p],K[p]);Q.push(q);const m=J[p]*2+K[p];q=m===3?1-q:m===2?1:m===1?0:q;Q.push(q);lab.push([2*p+1.5,['MÉM','RESET','SET','TOGGLE'][m]])}
+  const s=CHR(70,20,550,[{l:'H',v:H},{l:'J',v:JJ},{l:'K',v:KK},{l:'Q',v:Q,y:1}],n,{marks:[1,3,5,7,9,11,13,15],labels:lab,scan:1});
+  return SV(640,180,s,'Chronogramme JK')})()},
+{t:"Verrou R-S : deux NON-OU croisées",c:"S = 1 → SET, R = 1 → RESET, 00 → mémoire, 11 → interdit. Chaque sortie revient sur l'autre porte : c'est la mémoire.",s:(()=>{const N1=GATE('NOR',270,70,1),N2=GATE('NOR',270,190,1);let s=N1.s+N2.s;
+  s+=WR([[80,N1.a[1]],N1.a])+WR([[80,N2.b[1]],N2.b])+TX(70,N1.a[1]+5,'R',{a:'end',c:'tt'})+TX(70,N2.b[1]+5,'S',{a:'end',c:'tt'});
+  s+=WR([N1.o,[500,70]],1)+WR([N2.o,[500,190]])+TX(512,76,'Q',{c:'yl',s:18})+TX(512,196,'Q̄',{c:'tt',s:18});
+  s+=WR([[370,70],[370,112],[230,150],[230,N2.a[1]],N2.a],1)+WR([[400,190],[400,148],[250,110],[250,N1.b[1]],N1.b])+DOT(370,70,1)+DOT(400,190);
+  return SV(640,250,s,'Verrou RS')})()}];
+/* Ch.6 */
+DIA.reg=[
+{t:"Registre à décalage 4 bits, bouclé en Johnson",c:"Chaque front fait avancer les bits d'une case. Avec Q̄3 ramené sur D0 (fil jaune), on obtient un compteur Johnson modulo 8.",s:(()=>{let s='';const st=[1,1,0,0];
+  for(let i=0;i<4;i++){const x=90+i*135;s+=FF(x,70,80,96,'B'+i,[['D',30],['C',66,'r']],[['Q',30]].concat(i===3?[["Q̄",66]]:[]),null,null,st[i]);
+    s+=TX(x+40,52,`Q${i} = ${st[i]}`,{a:'middle',c:st[i]?'yl':'bv'});
+    s+=WR([[x-25,210],[x-25,136],[x,136]]);
+    if(i<3)s+=WR([[x+80,100],[x+135,100]],st[i])}
+  s+=WR([[30,210],[600,210]])+TX(24,214,'H',{a:'end',c:'tt'});
+  s+=WR([[495,136],[620,136],[620,250],[50,250],[50,100],[90,100]],1)+TX(330,268,'Johnson : Q̄3 revient sur D0',{a:'middle',c:'yl'});
+  s+=`<path class="w" stroke-dasharray="4 5" d="M14 100H50"/>`+TX(14,90,'entrée série',{c:'tiny'});
+  return SV(660,280,s,'Registre à décalage')})()},
+{t:"La ronde du compteur Johnson 4 bits",c:"8 états pour 4 bascules (modulo 2n). Un compteur en anneau, lui, n'en a que 4 : 1000, 0100, 0010, 0001.",s:(()=>{const S=['0000','1000','1100','1110','1111','0111','0011','0001'];let s='';
+  S.forEach((v,i)=>{const r=Math.floor(i/4),c=r?3-i%4:i%4,x=40+c*150,y=30+r*100;s+=CELL(x,y,110,50,v,v.includes('1')&&i%2===1,20)+TX(x+55,y+68,'front '+i,{a:'middle',c:'tiny'});
+    if(i%4<3){const nx=r?x-40:x+110;s+=ARW(r?x:nx,y+25,r?x-38:nx+38,y+25,1)}});
+  s+=ARW(560,80,560,128,1)+ARW(40,155,40,82,1);
+  return SV(640,215,s,'Séquence Johnson')})()}];
+/* Ch.7 */
+DIA.asy=[
+{t:"Compteur asynchrone modulo 6",c:"Seule QA reçoit H. Chaque sortie sert d'horloge à la suivante. Quand QC = QB = 1 (état 110 = 6), la NAND remet tout à 0.",s:(()=>{let s='';const X=[150,320,490],N=['QA','QB','QC'];
+  X.forEach((x,i)=>{s+=FF(x,60,100,110,N[i],[['J',25],['C',55,'f'],['K',85]],[['Q',25]],null,'CLR̅',0);
+    s+=WR([[x-30,85],[x,85]])+WR([[x-30,145],[x,145]])+TX(x-36,90,'1',{a:'end',c:'yl'})+TX(x-36,150,'1',{a:'end',c:'yl'});
+    s+=WR([[x+100,85],[x+115,85],[x+115,40]],i===0)+TX(x+115,32,N[i],{a:'middle',c:'yl'})+DOT(x+115,85,i===0);
+    if(i<2)s+=WR([[x+115,85],[x+115,115],[X[i+1]-10,115]],1)});
+  s+=WR([[40,115],[140,115]],1)+TX(34,120,'H',{a:'end',c:'yl'});
+  const G=GATE('NAND',470,262);s+=G.s+TX(500,300,'NAND',{a:'middle',c:'tiny'});
+  s+=WR([[435,115],[435,G.a[1]],G.a])+DOT(435,115)+WR([[605,85],[632,85],[632,296],[452,296],[452,G.b[1]],G.b]);
+  s+=WR([G.o,[560,262],[560,218],[140,218]],1);X.forEach(x=>{s+=WR([[x+50,218],[x+50,180]],1)});
+  s+=TX(150,240,'R.A.Z. dès que QC·QB = 1',{c:'yl'});
+  return SV(660,312,s,'Compteur asynchrone modulo 6')})()},
+{t:"Chronogramme d'un compteur modulo 8",c:"QA change à chaque front descendant de H, QB à chaque front descendant de QA… Chaque sortie divise la fréquence par 2.",s:(()=>{const n=16,H=[],A=[],Bq=[],C=[],lab=[];
+  for(let i=0;i<n;i++){H.push(i%2===0?1:0);const v=Math.floor((i+1)/2)%8;A.push(v&1);Bq.push(v>>1&1);C.push(v>>2&1);if(i%2===1)lab.push([i+1,String(v)])}
+  lab.unshift([1,'0']);lab.length=8;
+  const s=CHR(70,20,550,[{l:'H',v:H},{l:'QA',v:A,y:1},{l:'QB',v:Bq,y:1},{l:'QC',v:C,y:1}],n,{marks:[1,3,5,7,9,11,13,15],labels:Array.from({length:8},(_,p)=>[2*p+1.5,String((p+1)%8)]),scan:1});
+  return SV(640,180,s,'Chronogramme compteur')})()}];
+/* Ch.8 */
+DIA.syn=[
+{t:"Compteur synchrone 3 bits (même horloge pour tous)",c:"H arrive sur les 3 bascules. B bascule quand QA = 1, C quand QA·QB = 1 : c'est la retenue, faite par une porte ET.",s:(()=>{let s='';const X=[130,320,510],N=['QA','QB','QC'];
+  X.forEach((x,i)=>{s+=FF(x,60,100,110,N[i],[['J',25],['C',55,'f'],['K',85]],[['Q',25]],null,null,0);s+=WR([[x-30,236],[x-30,115],[x-10,115]],1)});
+  s+=WR([[40,236],[610,236]],1)+TX(34,240,'H',{a:'end',c:'yl'});
+  s+=WR([[100,85],[130,85]])+WR([[100,145],[130,145]])+TX(94,90,'1',{a:'end',c:'yl'})+TX(94,150,'1',{a:'end',c:'yl'});
+  s+=WR([[230,85],[262,85],[262,40]])+TX(262,32,'QA',{a:'middle',c:'yl'})+DOT(262,85)+WR([[262,85],[320,85]])+WR([[272,85],[272,145],[320,145]])+DOT(272,85);
+  const G=GATE('ET',448,108);s+=G.s+TX(470,150,'ET',{a:'middle',c:'tiny'});
+  s+=WR([[262,40],[440,40],[440,G.a[1]],G.a])+WR([[420,85],[432,85],[432,G.b[1]],G.b])+TX(445,28,'retenue QA·QB',{a:'middle',c:'tiny'});
+  s+=WR([G.o,[500,108],[500,85],[510,85]],1)+WR([[500,108],[500,145],[510,145]],1)+DOT(500,108,1);
+  return SV(640,262,s,'Compteur synchrone')})()},
+{t:"Méthode de conception : la table des transitions JK",c:"Pour monter à 1 : J = 1. Pour descendre à 0 : K = 1. L'autre entrée est toujours X.",s:(()=>{const R=[['0 → 0','0','X'],['0 → 1','1','X'],['1 → 0','X','1'],['1 → 1','X','0']];let s='';
+  ['Qn → Qn+1','J','K'].forEach((h,i)=>{s+=TX(170+i*150,34,h,{a:'middle',c:'yl'})});
+  R.forEach((r,k)=>r.forEach((c,i)=>{s+=CELL(100+i*150,48+k*44,140,36,c,(c==='1'),18)}));
+  const steps=['états','table','transitions','Karnaugh','équations','circuit'];steps.forEach((t,i)=>{s+=CELL(16+i*104,240,92,30,t,i===3,13);if(i<5)s+=ARW(108+i*104,255,120+i*104,255,1)});
+  return SV(640,286,s,'Transitions JK')})()}];
+/* Ch.9 */
+DIA.mic=[
+{t:"Dans l'ATmega328P : architecture Harvard",c:"Deux mémoires et deux bus séparés : on lit l'instruction et la donnée en même temps, en un seul cycle. Le CPU (UC + UAL) est relié aux périphériques.",s:(()=>{let s=`<rect class="g" x="14" y="14" width="612" height="296" rx="12" style="fill:#08101a"/>`+TX(30,38,'ATmega328P · 16 MHz',{c:'yl'});
+  s+=CELL(36,64,130,64,'',0)+TX(101,92,'Flash',{a:'middle',c:'tt'})+TX(101,112,'programme',{a:'middle',c:'pin'});
+  s+=CELL(36,190,130,64,'',0)+TX(101,218,'RAM',{a:'middle',c:'tt'})+TX(101,238,'données',{a:'middle',c:'pin'});
+  s+=`<rect class="g gy" x="226" y="56" width="210" height="210" rx="10"/>`+TX(331,80,'CPU',{a:'middle',c:'yl'});
+  s+=CELL(240,92,86,70,'',0)+TX(283,116,'UC',{a:'middle',c:'tt'})+TX(283,134,'PC',{a:'middle',c:'tiny'})+TX(283,150,'décodeur',{a:'middle',c:'tiny'});
+  s+=`<path class="g" d="M340 92h82l-14 70h-54Z"/>`+TX(381,124,'UAL',{a:'middle',c:'tt'})+TX(381,144,'C Z N V',{a:'middle',c:'tiny'});
+  s+=CELL(240,176,182,74,'',0)+TX(331,208,'32 registres',{a:'middle',c:'tt'})+TX(331,228,'accumulateurs',{a:'middle',c:'tiny'});
+  s+=WR([[166,96],[226,96]],1)+TX(196,86,'bus instr.',{a:'middle',c:'tiny'})+WR([[166,222],[226,222]])+TX(196,212,'bus données',{a:'middle',c:'tiny'});
+  const P=['6 ADC 10 bits','6 PWM (MLI)','Timers T0 T1 T2','UART · I2C · SPI','Ports B · C · D'];
+  s+=WR([[436,160],[466,160]])+WR([[466,58],[466,282]]);P.forEach((t,i)=>{const y=46+i*50;s+=WR([[466,y+18],[480,y+18]])+CELL(480,y,134,36,t,i===4,12)});
+  return SV(640,324,s,'Architecture ATmega328P')})()},
+{t:"Le port B bit par bit : allumer la LED D13 (PB5)",c:"DDRB choisit le sens, PORTB écrit, PINB lit. On ne touche qu'au bit 5 avec |= (1<<PB5).",s:(()=>{let s='';const R=[['DDRB','00100000','sens (1 = sortie)'],['PORTB','00100000','écrire'],['PINB','00100000','lire']];
+  for(let b=7;b>=0;b--)s+=TX(124+(7-b)*48,30,'PB'+b,{a:'middle',c:b===5?'yl':'pin'});
+  s+=`<rect x="${100+2*48}" y="38" width="48" height="146" rx="8" fill="#ffd60a" fill-opacity=".07" stroke="#ffd60a" stroke-opacity=".5"/>`;
+  R.forEach(([n,v,d],r)=>{const y=44+r*46;s+=TX(92,y+25,n,{a:'end',c:'tt'});v.split('').forEach((c,i)=>{s+=CELL(104+i*48,y,40,36,c,c==='1',16)});s+=TX(500,y+24,d,{c:'tiny'})});
+  s+=WR([[220,184],[220,214],[540,214]],1)+LED(560,214,1)+TX(586,219,'D13',{c:'yl'});
+  s+=TX(30,250,'DDRB |= (1<<PB5);   PORTB |= (1<<PB5);',{c:'code'});
+  return SV(640,268,s,'Registres du port B')})()}];
 
 /* ================= BANQUE ================= */
 const B=[
@@ -522,6 +688,7 @@ function vFiches(m){
   const f=FICHES[FCH],n=CHK.indexOf(FCH)+1,g=GAMES.find(x=>x.c===FCH);
   m.innerHTML=`<h1>📖 Fiches de cours</h1><div class="tabs">${CHK.map((c,i)=>`<button data-c="${c}" class="${c===FCH?'on':''}">${S.fiches[c]?'✔ ':''}${i+1}</button>`).join('')}</div>
   <div class="card ${S.fiches[FCH]?'':'glowb'}"><div class="row"><span class="chip b">Chapitre ${n}</span>${n>=4?'<span class="chip p">Au QCM de demain</span>':''}${S.fiches[FCH]?'<span class="chip g">✔ Lue</span>':''}</div><h2 style="margin-top:10px">${f.t}</h2><ul class="md">${f.p.map(x=>`<li>${x}</li>`).join('')}</ul>${f.tb||''}</div>
+  ${(DIA[FCH]||[]).map(d=>`<div class="card schema"><h3>📐 ${d.t}</h3>${d.s}<p class="mut sm" style="margin:8px 0 0">${d.c}</p></div>`).join('')}
   <div class="row">${S.fiches[FCH]?'':'<button class="btn g" id="lu">✔ J\'ai lu et compris (+20 XP)</button>'}<button class="btn b" id="fq">⚡ 10 questions sur ce chapitre</button>${g?`<button class="btn ghost" id="fg">${g.i} ${g.t}</button>`:''}${n<9?`<button class="btn ghost" id="nx">Chapitre ${n+1} →</button>`:''}</div>`;
   $$('[data-c]').forEach(b=>b.onclick=()=>{FCH=b.dataset.c;render()});
   if($('#lu'))$('#lu').onclick=()=>{S.fiches[FCH]=1;addXp(20,'Fiche '+n);render()};
@@ -733,7 +900,7 @@ function route(){const h=location.hash.slice(1);if(NAV.some(n=>n[0]===h)&&h!==vi
 window.addEventListener('hashchange',route);
 const h0=location.hash.slice(1);if(NAV.some(n=>n[0]===h0))view=h0;
 dayTick();checkBadges();save();render();
-window.__test={B,G,sujet,randomQ,FICHES};
+window.__test={B,G,sujet,randomQ,FICHES,DIA};
 }
 </script>
 </body>

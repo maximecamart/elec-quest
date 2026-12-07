@@ -116,6 +116,26 @@ svg .g{fill:#0c1520;stroke:#2ee6ff;stroke-width:2.2;filter:url(#gl)}svg .g.gy{st
 svg .ledon{fill:#ffd60a;filter:url(#gl);animation:pul 1.6s infinite}svg .ledoff{fill:#1d1806;stroke:#3a3210;stroke-width:2}@keyframes pul{50%{opacity:.55}}
 svg .segon{fill:#ffd60a;filter:url(#gl)}svg .segoff{fill:#16202c}svg .ah{fill:#2ee6ff}svg .ahy{fill:#ffd60a}
 svg .hit{fill:transparent;cursor:pointer}svg .slot{fill:#0c1520;stroke:#ffd60a;stroke-width:2;stroke-dasharray:6 5}svg .w0{fill:none;stroke:#2b4360;stroke-width:2.2;stroke-linejoin:round}
+.segs{display:flex;gap:3px;margin:4px 0 10px}.segs i{flex:1;height:5px;border-radius:3px;background:#1d2b3d}.segs i.d{background:var(--pink)}.segs i.c{background:var(--blue);box-shadow:var(--glow-b)}
+.ece{border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#0d1726,#08101b);padding:12px 14px 14px;position:relative}
+.ece-top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
+.ece-num{font:700 1.5rem Rajdhani,system-ui;color:var(--mut)}
+.ece-tm{font:800 2.6rem/1 Rajdhani,system-ui;font-variant-numeric:tabular-nums;color:var(--blue);text-shadow:var(--glow-b);border:2px solid var(--blue);border-radius:12px;padding:4px 16px;background:#06101a}
+.ece-tm.warn{color:var(--amb);border-color:var(--amb);text-shadow:0 0 14px rgba(255,159,67,.7)}.ece-tm.bad{color:var(--red);border-color:var(--red);text-shadow:0 0 16px rgba(255,77,77,.8);animation:pulse 1s infinite}
+.ece-nb{justify-self:end;font:800 1.7rem/1 Rajdhani,system-ui;color:var(--grn);border:2px solid var(--grn);border-radius:12px;padding:6px 12px;box-shadow:0 0 14px rgba(61,255,154,.3)}.ece-nb span{display:inline-grid;place-items:center;width:1.2em;height:1.2em;border-radius:50%;background:var(--grn);color:#062;font-size:.75em;vertical-align:middle}
+.ece-body{display:grid;gap:14px;margin-top:12px}
+.ece-q{text-align:center}.ece-qt{font:700 1.35rem/1.3 Rajdhani,system-ui;margin:10px auto 0;max-width:40em}
+.ece-img{margin:10px auto 0;max-width:640px;background:#060b13;border:1px solid var(--line);border-radius:10px;padding:4px}.ece-img svg{display:block;width:100%;height:auto}
+.ans-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ans-grid.tf{grid-template-columns:1fr 1fr}
+.ans{display:flex;align-items:stretch;text-align:left;color:var(--txt);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;min-height:64px;padding:0;font:600 1.02rem/1.3 "Exo 2",system-ui;background:var(--card2);transition:transform .08s,border-color .15s}
+.ans:nth-child(odd){background:linear-gradient(90deg,rgba(46,230,255,.08),var(--card2))}.ans:nth-child(even){background:linear-gradient(90deg,rgba(255,214,10,.07),var(--card2))}
+.ans .lt{display:grid;place-items:center;min-width:52px;font:800 1.5rem Rajdhani,system-ui;color:var(--blue);border-right:1px solid var(--line);background:#07101b}.ans span{padding:12px 14px;align-self:center}
+.ans:hover:not([disabled]){border-color:var(--blue);transform:translateY(-1px)}
+.ans.sel{border-color:var(--pink);box-shadow:var(--glow-p)}.ans.sel .lt{background:var(--pink);color:#111}
+.ans.ok{border-color:var(--grn);box-shadow:0 0 14px rgba(61,255,154,.35)}.ans.ok .lt{background:var(--grn);color:#062}.ans.ko{border-color:var(--red);opacity:.85}.ans.ko .lt{background:var(--red);color:#fff}.ans[disabled]{cursor:default}
+@media(min-width:1100px){.ece.hasimg .ece-body{grid-template-columns:1.15fr 1fr;align-items:center}.ece.hasimg .ans-grid{grid-template-columns:1fr}}
+@media(max-width:620px){.ans-grid{grid-template-columns:1fr}.ans-grid.tf{grid-template-columns:1fr 1fr}.ece-tm{font-size:2rem;padding:3px 10px}.ece-num,.ece-nb{font-size:1.25rem}.ece-qt{font-size:1.15rem}}
+svg .dsh{stroke-dasharray:6 5}svg .off{stroke:#3a516c;fill:none}
 .tip{position:fixed;z-index:90;display:none;max-width:290px;background:#0b1320;border:1px solid var(--pink);box-shadow:var(--glow-p);border-radius:10px;padding:8px 12px;font-size:.88rem;line-height:1.4;pointer-events:none;color:var(--txt)}
 svg .hs{fill:transparent;stroke:transparent;cursor:help}svg .hs:hover{fill:rgba(255,214,10,.08);stroke:#ffd60a;stroke-dasharray:4 4}
 .md b[data-tip]{cursor:help;border-bottom:1px dashed var(--pink)}table.t tr[data-tip]{cursor:help}table.t tr[data-tip]:hover td{background:rgba(255,214,10,.07)}
@@ -152,7 +172,7 @@ svg .scan{stroke:#fff;stroke-opacity:.55;stroke-width:2;animation:scan 6s linear
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KEY='elecquest-v1';
-const blank=()=>({vids:{},voice:'',xp:0,scores:{},errs:[],fiches:{},games:{},badges:{},count:{q:0,ok:0},exams:0,day:'',streak:0,fixed:0});
+const blank=()=>({vids:{},voice:'',xp:0,scores:{},sc15:{},errs:[],fiches:{},games:{},badges:{},count:{q:0,ok:0},exams:0,day:'',streak:0,fixed:0});
 let S=blank();try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(blank(),JSON.parse(raw))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const CH={num:'Bases du numérique',comb:'Circuits combinatoires',cod:'Codage et décodage',mux:'Multiplexeurs',bas:'Verrous et bascules',reg:'Registres à décalage',asy:'Compteurs asynchrones',syn:'Compteurs synchrones',mic:'Microcontrôleurs AVR'};
@@ -883,8 +903,6 @@ function sujet(n){const r=rng(n*7919+13),used=new Set(),gu=new Set(),qs=[];
   return qs}
 function randomQ(c,r){const bank=B.filter(b=>c==='all'||b[0]===c),gens=G.filter(g=>c==='all'||g.c===c);const x=r()*(bank.length+gens.length*3);return x<bank.length?fromBank(pick(r,bank),r):fromGen(pick(r,gens),r)}
 const qid=q=>q.q+'|'+q.o[q.k];
-function addErr(q){const id=qid(q);if(!S.errs.some(e=>qid(e)===id)){S.errs.unshift({c:q.c,q:q.q,o:q.o,k:q.k,e:q.e});S.errs=S.errs.slice(0,300)}}
-function delErr(q){const id=qid(q),n=S.errs.length;S.errs=S.errs.filter(e=>qid(e)!==id);if(S.errs.length<n)S.fixed++}
 
 /* ================= XP, niveaux, badges ================= */
 const TITLES=['Apprenti électricien','Poseur de portes','Dompteur de Karnaugh','Maître des bascules','Pilote de registres','Seigneur des compteurs','Architecte AVR','Haute tension'];
@@ -905,9 +923,9 @@ const BADGES=[
 {id:'b2',i:'📚',t:'Programme du QCM',d:'Lire les fiches 4 à 9',f:()=>['mux','bas','reg','asy','syn','mic'].every(c=>S.fiches[c])},
 {id:'b3',i:'🧠',t:'Tout le cours',d:'Lire les 9 fiches',f:()=>CHK.every(c=>S.fiches[c])},
 {id:'b4',i:'⏱',t:'Premier QCM blanc',d:'Finir un QCM blanc',f:()=>S.exams>=1},
-{id:'b5',i:'🎯',t:'Mention bien',d:'16/20 à un QCM blanc',f:()=>Object.values(S.scores).some(v=>v>=16)},
-{id:'b6',i:'👑',t:'Sans faute',d:'20/20 à un QCM blanc',f:()=>Object.values(S.scores).some(v=>v>=20)},
-{id:'b7',i:'🔥',t:'Marathonien',d:'10 QCM blancs différents',f:()=>Object.keys(S.scores).length>=10},
+{id:'b5',i:'🎯',t:'Mention bien',d:'12/15 à un QCM blanc',f:()=>Object.values(S.sc15).some(v=>v>=12)},
+{id:'b6',i:'👑',t:'Sans faute',d:'15/15 à un QCM blanc',f:()=>Object.values(S.sc15).some(v=>v>=15)},
+{id:'b7',i:'🔥',t:'Marathonien',d:'10 QCM blancs différents',f:()=>Object.keys(S.sc15).length>=10},
 {id:'b8',i:'🎮',t:'Joueur',d:'Jouer à 3 jeux',f:()=>Object.keys(S.games).length>=3},
 {id:'b9',i:'🏆',t:'Champion des jeux',d:'Jouer à tous les jeux',f:()=>GAMES.every(g=>S.games[g.id])},
 {id:'b10',i:'🩹',t:'Réparateur',d:'Corriger 10 erreurs',f:()=>S.fixed>=10},
@@ -934,15 +952,15 @@ function render(){if(cleanup){cleanup();cleanup=null}renderTop();renderNav();con
 
 /* ================= QG ================= */
 function vQG(m){
-  const f6=['mux','bas','reg','asy','syn','mic'],fr6=f6.filter(c=>S.fiches[c]).length,ng=Object.keys(S.games).length,good=Object.values(S.scores).filter(v=>v>=14).length,l=lvlInfo(S.xp);
-  const steps=[[fr6>=6,`Lire les fiches 4 à 9 (${fr6}/6)`,'Environ 30 minutes, une fiche = 5 minutes.','fiches'],[ng>=3,`Jouer à 3 jeux (${Math.min(ng,3)}/3)`,'Pour fixer les bascules, compteurs, registres et PORTB.','jeux'],[good>=3,`Avoir 14/20 ou plus à 3 QCM blancs (${Math.min(good,3)}/3)`,'20 questions en 20 minutes, comme le vrai.','qcm'],[S.errs.length===0&&S.exams>0,`Vider la liste de tes erreurs (${S.errs.length} restantes)`,'Une erreur refaite juste sort de la liste.','erreurs']];
+  const f6=['mux','bas','reg','asy','syn','mic'],fr6=f6.filter(c=>S.fiches[c]).length,ng=Object.keys(S.games).length,good=Object.values(S.sc15).filter(v=>v>=11).length,l=lvlInfo(S.xp);
+  const steps=[[fr6>=6,`Lire les fiches 4 à 9 (${fr6}/6)`,'Environ 30 minutes, une fiche = 5 minutes.','fiches'],[ng>=3,`Jouer à 3 jeux (${Math.min(ng,3)}/3)`,'Pour fixer les bascules, compteurs, registres et PORTB.','jeux'],[good>=3,`Avoir 11/15 ou plus à 3 QCM blancs (${Math.min(good,3)}/3)`,'15 questions, 1 minute chacune, comme le vrai.','qcm'],[S.errs.length===0&&S.exams>0,`Vider la liste de tes erreurs (${S.errs.length} restantes)`,'Une erreur refaite juste sort de la liste.','erreurs']];
   m.innerHTML=`<div class="card glow"><i class="hz"></i><div class="row"><div class="hv"><svg viewBox="0 0 100 90" aria-hidden="true"><path d="M50 4 96 86H4Z" fill="#ffd60a" stroke="#111" stroke-width="5" stroke-linejoin="round"/><path d="M55 26 36 56h14l-6 22 22-34H52l8-18Z" fill="#111"/></svg></div><div class="sp"><h1 style="margin:0">QCM demain : du multiplexeur au microcontrôleur</h1><div class="mut">Chapitres 4 à 9 · Niveau ${l.l} · ${esc(l.title)}</div></div>${ring(steps.filter(s=>s[0]).length,4,steps.filter(s=>s[0]).length+'/4')}</div></div>
   <div class="card"><h2>Plan de ce soir</h2>${steps.map((s,i)=>`<div class="step ${s[0]?'done':''}"><div class="n">${s[0]?'✔':i+1}</div><div class="sp"><b>${s[1]}</b><div class="mut sm">${s[2]}</div></div><button class="btn ${s[0]?'ghost':'b'}" data-go="${s[3]}">${s[0]?'Revoir':'Y aller'}</button></div>`).join('')}</div>
   <div class="grid"><div class="card glowb"><h3>⏱ QCM blanc au hasard</h3><div class="mut sm">Un des 50 sujets que tu n'as pas encore fait.</div><br><button class="btn b" id="rnd">Lancer</button></div>
-  <div class="card"><h3>⚡ QCM éclair</h3><div class="mut sm">10 questions, correction tout de suite.</div><br><button class="btn" id="ecl">Lancer</button></div>
+  <div class="card"><h3>⚡ QCM éclair</h3><div class="mut sm">10 questions format ECE, correction tout de suite.</div><br><button class="btn" id="ecl">Lancer</button></div>
   <div class="card"><h3>🎲 Jeu au hasard</h3><div class="mut sm">Pour souffler entre deux QCM.</div><br><button class="btn g" id="rg">Jouer</button></div></div>`;
   $$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
-  $('#rnd').onclick=()=>{const todo=[];for(let n=1;n<=50;n++)if(S.scores[n]==null)todo.push(n);go('qcm',{exam:todo.length?pick(R,todo):ri(R,1,50)})};
+  $('#rnd').onclick=()=>{const todo=[];for(let n=1;n<=50;n++)if(S.sc15[n]==null)todo.push(n);go('qcm',{exam:todo.length?pick(R,todo):ri(R,1,50)})};
   $('#ecl').onclick=()=>go('qcm',{flash:'qcm'});
   $('#rg').onclick=()=>go('jeux',{g:pick(R,GAMES).id});
 }
@@ -965,60 +983,223 @@ function vFiches(m){
   attachTips(m);mountLesson(FCH);
 }
 
-/* ================= QCM ================= */
-let EX=null,FL=null;
+/* ================= QCM FORMAT ECE ================= */
+const VF=[
+['mux',"Un multiplexeur permet d'acheminer sur une seule ligne des informations venant de plusieurs sources.",1,"C'est la définition du cours : plusieurs entrées, une seule sortie, la sélection choisit qui passe."],
+['mux',"Un démultiplexeur a plusieurs entrées de données et une seule sortie.",0,"C'est l'inverse : le DEMUX a 1 entrée de données et 2ⁿ sorties. Plusieurs entrées vers 1 sortie, c'est le MUX."],
+['mux',"Un multiplexeur 16 vers 1 a 4 entrées de sélection.",1,"16 = 2⁴, donc 4 bits de sélection."],
+['mux',"Un multiplexeur 8 vers 1 a 8 entrées de sélection.",0,"8 entrées de données, mais seulement 3 bits de sélection (2³ = 8)."],
+['mux',"Le 74HC151 est un multiplexeur 8 vers 1.",1,"Oui. Le 74HC154, lui, est un démultiplexeur 1 vers 16."],
+['mux',"Le 74HC154 est un multiplexeur 16 vers 1.",0,"Le 74HC154 est un démultiplexeur 1 vers 16 (4 bits de sélection)."],
+['mux',"Avec un multiplexeur 8 vers 1, on peut réaliser n'importe quelle fonction logique de 3 variables.",1,"Les 3 variables vont sur la sélection, et on met le 0 ou le 1 de la table de vérité sur chaque entrée."],
+['mux',"Un démultiplexeur dont l'entrée de donnée est fixée à 1 fonctionne comme un décodeur.",1,"La sortie choisie passe à 1, les autres restent à 0 : c'est exactement un décodeur."],
+['mux',"Une entrée de validation barrée (Ē) est active à l'état haut.",0,"La barre veut dire active à l'état bas : il faut la mettre à 0 pour que le circuit marche."],
+['mux',"Un multiplexeur est un circuit séquentiel.",0,"Il est combinatoire : pas de mémoire, la sortie dépend seulement des entrées du moment."],
+['bas',"Un verrou est un composant logique bistable, c'est-à-dire qu'il peut avoir 2 états stables (Haut et Bas).",1,"Bistable = 2 états stables. Il mémorise un 0 ou un 1."],
+['bas',"Une bascule change d'état sur un front d'horloge.",1,"C'est ce qui la différencie du verrou, qui réagit au niveau."],
+['bas',"Un verrou réagit à un front d'horloge.",0,"Le verrou réagit au niveau (il est transparent quand il est validé). C'est la bascule qui réagit au front."],
+['bas',"Pour le verrou RS à portes NOR, l'état S = R = 1 est interdit.",1,"Les deux sorties passeraient à 0, donc Q = Q̄ : impossible."],
+['bas',"Pour le verrou R̄S̄ à portes NAND, l'état interdit est R̄ = S̄ = 1.",0,"Les entrées sont actives à 0 : l'interdit, c'est R̄ = S̄ = 0. Avec les deux à 1, il garde son état."],
+['bas',"Une bascule JK avec J = K = 1 inverse sa sortie à chaque front actif.",1,"C'est le mode TOGGLE : la bascule se comporte en bascule T."],
+['bas',"Une bascule JK avec J = 0 et K = 1 met Q à 1.",0,"J = 0, K = 1, c'est RESET : Q passe à 0."],
+['bas',"Une bascule D recopie son entrée D sur Q au front actif.",1,"Q(n+1) = D. C'est la case mémoire de base des registres."],
+['bas',"Les entrées PRESET et CLEAR agissent sans attendre l'horloge.",1,"Ce sont des entrées asynchrones : elles forcent Q tout de suite."],
+['bas',"Un petit rond devant le triangle de l'horloge veut dire que la bascule réagit au front montant.",0,"Le rond = inversion : elle réagit au front descendant."],
+['bas',"Une bascule T (JK avec J = K = 1) divise la fréquence de l'horloge par 2.",1,"Il faut 2 fronts pour que Q fasse une période complète."],
+['bas',"La sortie d'un circuit séquentiel dépend seulement des entrées du moment.",0,"Ça, c'est le combinatoire. Le séquentiel dépend aussi de l'état d'avant (il a une mémoire)."],
+['bas',"Le verrou D est transparent quand son entrée de validation est active.",1,"Tant qu'il est validé, Q suit D en direct. Quand on le dévalide, il fige la dernière valeur."],
+['reg',"Un registre sert à stocker et à déplacer des données.",1,"Stocker grâce aux bascules, déplacer grâce au décalage."],
+['reg',"Un registre à décalage est fait de bascules D en chaîne qui reçoivent toutes la même horloge.",1,"Chaque Q va sur le D de la suivante, et tout le monde avance au même front."],
+['reg',"Dans un registre à décalage de 3 bascules D, Q1 est relié à D3.",0,"Q1 va sur D2, et Q2 va sur D3. Chaque bascule alimente la suivante."],
+['reg',"Le 74HC164 est un registre 8 bits à entrée série et sorties parallèles.",1,"Un seul fil d'entrée, 8 sorties : pratique pour piloter 8 LED."],
+['reg',"Le 74HC194 ne peut décaler que vers la droite.",0,"Il est universel : décalage à droite (01), à gauche (10), chargement parallèle (11) ou rien (00)."],
+['reg',"Avec S1 S0 = 11, le 74HC194 charge ses 4 bits en parallèle.",1,"11 = chargement parallèle de D0 à D3 au front."],
+['reg',"Un compteur Johnson à n bascules a 2n états.",1,"On réinjecte Q̄ : les 1 entrent un par un, puis les 0. Modulo 2n."],
+['reg',"Un compteur en anneau à 4 bascules est un compteur modulo 16.",0,"Un seul 1 fait le tour : 4 bascules = 4 états, donc modulo 4."],
+['reg',"Dans un compteur Johnson, on renvoie Q̄ de la dernière bascule sur D de la première.",1,"C'est ce qui le distingue de l'anneau, où on renvoie Q."],
+['reg',"Pour faire entrer 4 bits en série dans un registre 4 bits, il faut 4 fronts d'horloge.",1,"Un bit avance d'une case par front."],
+['asy',"Un compteur asynchrone est aussi appelé diviseur de fréquence.",1,"Chaque bascule divise la fréquence par 2."],
+['asy',"Dans un compteur asynchrone, toutes les bascules reçoivent la même horloge.",0,"Seule la première reçoit l'horloge. Les autres reçoivent la sortie de la précédente."],
+['asy',"Dans un compteur asynchrone, les temps de propagation des bascules s'additionnent.",1,"La dernière bascule attend toutes les autres : c'est son gros défaut."],
+['asy',"Un compteur asynchrone est plus rapide qu'un compteur synchrone.",0,"C'est l'inverse : les retards s'additionnent, donc il est plus lent."],
+['asy',"Un compteur asynchrone de 4 bascules divise la fréquence d'horloge par 16.",1,"2⁴ = 16."],
+['asy',"Pour faire un compteur modulo 6, on remet à zéro quand le compteur atteint l'état 101.",0,"On détecte N lui-même : 6 = 110. Avec 101, on aurait un modulo 5."],
+['asy',"Dans un compteur modulo 6, l'état 110 est un état temporaire.",1,"Il ne dure que quelques ns : le temps de déclencher la remise à zéro."],
+['asy',"Avec des bascules sur front descendant, relier Q à l'horloge de la suivante donne un compteur.",1,"Q descend quand le bit passe de 1 à 0, ce qui fait avancer le bit suivant : on compte."],
+['asy',"Avec des bascules sur front descendant, relier Q à l'horloge de la suivante donne un décompteur.",0,"Avec Q, ça compte. C'est avec Q̄ qu'on obtient un décompteur."],
+['asy',"Le 74293 contient 4 bascules.",1,"Une bascule seule (CKA → QA) et un bloc de 3 (CKB → QB QC QD)."],
+['asy',"Sur le 74293, la remise à zéro se fait quand R01 et R02 valent 1 tous les deux.",1,"R01 et R02 entrent dans un ET : il faut les deux à 1."],
+['asy',"La fréquence maximale d'un compteur asynchrone de n bascules est 1 / (n × tpd).",1,"Il faut attendre n retards de bascule avant d'avoir le bon résultat."],
+['syn',"Dans un compteur synchrone, toutes les bascules reçoivent la même horloge.",1,"C'est la définition de synchrone."],
+['syn',"Un compteur synchrone fait apparaître des états parasites à cause des retards en cascade.",0,"Non, c'est le défaut de l'asynchrone. En synchrone, tout change au même instant."],
+['syn',"Un compteur synchrone est plus rapide qu'un compteur asynchrone de même taille.",1,"Son retard = 1 bascule + 1 porte, quel que soit le nombre de bascules."],
+['syn',"Dans un compteur synchrone binaire, la bascule B bascule seulement quand QA = 1.",1,"JB = KB = QA : comme une retenue."],
+['syn',"Table des transitions JK : pour passer de 0 à 1, il faut J = 1 et K = X.",1,"SET (1, 0) ou TOGGLE (1, 1) font monter Q : J = 1, K au choix."],
+['syn',"Table des transitions JK : pour passer de 1 à 0, il faut J = 0 et K = 0.",0,"J = K = 0, c'est la mémoire : Q resterait à 1. Il faut K = 1 et J = X."],
+['syn',"Un compteur synchrone utilise en général plus de portes logiques qu'un compteur asynchrone.",1,"Il faut des portes ET pour calculer les J et K : plus de composants, mais plus rapide."],
+['syn',"Un compteur synchrone peut compter dans n'importe quel ordre, par exemple en code Gray.",1,"La méthode (états, transitions, Karnaugh) marche pour n'importe quelle séquence."],
+['syn',"Pour concevoir un compteur synchrone à 3 bascules JK, il faut 3 tableaux de Karnaugh.",0,"Il en faut 6 : un pour chaque J et un pour chaque K."],
+['mic',"Un microcontrôleur réunit sur une seule puce un CPU, de la mémoire et des périphériques.",1,"C'est un ordinateur complet dans une puce."],
+['mic',"L'ATmega328P utilise une architecture Von Neumann.",0,"Il est en Harvard : mémoire programme et mémoire données séparées, avec deux bus."],
+['mic',"Dans l'architecture Harvard, le programme et les données ont des bus séparés.",1,"On peut donc lire l'instruction et la donnée en même temps."],
+['mic',"Les AVR sont des processeurs RISC qui exécutent la plupart des instructions en 1 cycle.",1,"131 instructions, 1 cycle pour la plupart. Un PIC met 4 cycles."],
+['mic',"Le registre DDRx sert à lire l'état des broches.",0,"DDRx choisit le sens (1 = sortie). C'est PINx qui lit."],
+['mic',"Mettre un bit de DDRB à 1 configure la broche en sortie.",1,"1 = sortie, 0 = entrée."],
+['mic',"La LED intégrée de l'Arduino (D13) est reliée au bit PB5.",1,"D8 à D13 = PB0 à PB5, donc D13 = PB5."],
+['mic',"PORTB |= (1<<PB5) met le bit 5 à 0.",0,"Le OU met le bit à 1. Pour le mettre à 0 : PORTB &= ~(1<<PB5)."],
+['mic',"PORTB &= ~(1<<PB5) met le bit 5 à 0 sans toucher aux autres bits.",1,"Le masque inversé vaut 1101 1111 : x ET 1 = x pour les autres bits."],
+['mic',"Le convertisseur analogique numérique de l'ATmega328P travaille sur 10 bits.",1,"Il donne une valeur de 0 à 1023."],
+['mic',"C'est l'UAL qui décode les instructions du programme.",0,"C'est l'unité de commande. L'UAL fait les calculs."],
+['mic',"Le compteur ordinal (PC) contient l'adresse de la prochaine instruction.",1,"Il pointe dans la mémoire programme."]];
+
+const MU2=[
+['mux',"Le multiplexeur 8 vers 1 (74HC151) :",["a 3 entrées de sélection","permet de réaliser n'importe quelle fonction de 3 variables"],["a 8 entrées de sélection","est un circuit séquentiel"],"3 bits de sélection pour 8 entrées. On met les variables sur la sélection et la table de vérité sur les entrées. C'est un circuit combinatoire."],
+['mux',"Le démultiplexeur :",["a 1 entrée de données et plusieurs sorties","sert de décodeur si sa donnée est fixée à 1"],["a plusieurs entrées et 1 sortie","garde en mémoire la dernière sortie choisie"],"DEMUX = 1 vers 2ⁿ. Donnée à 1 : la sortie choisie passe à 1, c'est un décodeur. Pas de mémoire, c'est du combinatoire."],
+['mux',"Multiplexeur 4 vers 1 :",["il a 2 bits de sélection","avec S1 S0 = 11, c'est I3 qui passe"],["il a 4 bits de sélection","avec S1 S0 = 10, c'est I1 qui passe"],"4 = 2², donc 2 bits. S1 S0 = 11 = 3 → I3, et 10 = 2 → I2."],
+['bas',"Bascule JK : quels couples (J, K) font passer Q de 0 à 1 ?",["J = 1, K = 0","J = 1, K = 1"],["J = 0, K = 1","J = 0, K = 0"],"SET (1, 0) met Q à 1, et TOGGLE (1, 1) l'inverse, donc 0 devient 1. D'où J = 1, K = X."],
+['bas',"Bascule JK : quels couples (J, K) font passer Q de 1 à 0 ?",["J = 0, K = 1","J = 1, K = 1"],["J = 1, K = 0","J = 0, K = 0"],"RESET (0, 1) met Q à 0, et TOGGLE (1, 1) inverse le 1. D'où K = 1, J = X."],
+['bas',"Verrou et bascule :",["le verrou réagit au niveau","la bascule réagit au front d'horloge"],["le verrou réagit au front d'horloge","la bascule n'a pas d'horloge"],"C'est la différence à connaître : niveau pour le verrou, front pour la bascule."],
+['bas',"Quelles entrées agissent sans attendre l'horloge ?",["PRESET","CLEAR"],["J","D"],"PRESET et CLEAR sont asynchrones. J, K et D ne sont lus qu'au front."],
+['bas',"Verrou RS à portes NOR :",["S = 1, R = 0 met Q à 1","S = R = 1 est interdit"],["S = R = 0 est interdit","R = 1, S = 0 met Q à 1"],"S = Set (Q = 1), R = Reset (Q = 0). 00 = mémoire, 11 = interdit."],
+['bas',"Bascule JK avec J = K = 1 :",["elle fonctionne comme une bascule T","elle divise la fréquence par 2"],["Q reste figé","Q passe à 1 à chaque front"],"TOGGLE : Q s'inverse à chaque front, donc il faut 2 fronts pour une période."],
+['reg',"Compteur Johnson à 4 bascules :",["il a 8 états","on renvoie Q̄4 sur D1"],["il a 16 états","on renvoie Q4 sur D1"],"Johnson = modulo 2n = 8, avec le complément Q̄ réinjecté. Renvoyer Q donnerait un anneau."],
+['reg',"Compteur en anneau à 4 bascules :",["il a 4 états","un seul 1 fait le tour des bascules"],["il a 8 états","on renvoie Q̄ de la dernière bascule"],"Anneau = modulo n. On renvoie Q, et on part d'un seul 1 (avec PRESET)."],
+['reg',"Le 74HC194 :",["peut décaler à droite et à gauche","peut charger 4 bits en parallèle"],["est un registre 8 bits","est un compteur asynchrone"],"C'est le registre universel 4 bits du cours, piloté par S1 S0."],
+['reg',"Le registre à décalage :",["stocke des données","déplace des données"],["compte les fronts de façon aléatoire","multiplie la fréquence"],"Ses deux fonctions : stocker et déplacer."],
+['asy',"Inconvénients d'un compteur asynchrone :",["les retards des bascules s'additionnent","des états transitoires non souhaités peuvent apparaître"],["toutes les bascules sont synchronisées","il compte de manière aléatoire"],"Chaque bascule attend la précédente : retards cumulés et états parasites."],
+['asy',"Compteur asynchrone de 4 bascules :",["il compte de 0 à 15","il divise la fréquence par 16"],["il compte de 0 à 16","il divise la fréquence par 4"],"4 bits = 16 états (0 à 15) et f/2⁴ = f/16."],
+['asy',"Compteur asynchrone modulo 10 :",["il faut 4 bascules","on détecte l'état 1010 pour la remise à zéro"],["il faut 10 bascules","on détecte l'état 1001 pour la remise à zéro"],"10 états demandent 4 bits (2³ = 8 < 10). On détecte N = 10 = 1010."],
+['asy',"74293 câblé en modulo 16 :",["QA est relié à CKB","l'horloge arrive sur CKA"],["QD est relié à CKA","l'horloge arrive sur R01"],"H → CKA → QA, puis QA → CKB → QB QC QD."],
+['asy',"Un compteur asynchrone :",["est aussi appelé diviseur de fréquence","n'envoie l'horloge que sur la première bascule"],["est plus rapide qu'un synchrone","envoie la même horloge à toutes les bascules"],"Chaque sortie sert d'horloge à la suivante, et chaque bascule divise f par 2."],
+['syn',"Compteur synchrone :",["toutes les bascules reçoivent la même horloge","il est plus rapide qu'un compteur asynchrone"],["chaque bascule prend le Q de la précédente comme horloge","les retards de toutes les bascules s'additionnent"],"Même horloge pour tous, retard = 1 bascule + 1 porte."],
+['syn',"Compteur synchrone binaire 3 bits (bascules A, B, C) :",["JA = KA = 1","JC = KC = QA·QB"],["JB = KB = QB","JC = KC = QA + QB"],"A bascule toujours. B bascule si QA = 1. C bascule si QA et QB valent 1 (un ET, pas un OU)."],
+['syn',"Pour concevoir un compteur synchrone, on :",["fait le diagramme des états","simplifie les J et K avec Karnaugh"],["relie chaque Q à l'horloge suivante","détecte l'état N avec une NAND"],"États → table des états suivants → transitions → Karnaugh → circuit. Les deux autres réponses parlent de l'asynchrone."],
+['mic',"Architecture Harvard :",["mémoires programme et données séparées","on lit l'instruction et la donnée en même temps"],["un seul bus pour tout","plus lente que Von Neumann"],"Deux mémoires, deux bus, donc plus rapide. C'est celle de l'AVR."],
+['mic',"Registres d'un port AVR :",["DDRx choisit le sens des broches","PINx lit l'état des broches"],["PORTx lit l'état des broches","PINx choisit le sens des broches"],"DDR = sens, PORT = écriture, PIN = lecture."],
+['mic',"Pour allumer la LED D13 (PB5) :",["DDRB |= (1<<PB5)","PORTB |= (1<<PB5)"],["PINB |= (1<<PB5)","PORTB &= ~(1<<PB5)"],"D'abord la broche en sortie (DDRB), puis à 1 (PORTB). Le &= ~ éteindrait la LED."],
+['mic',"Le CPU d'un microcontrôleur contient :",["l'unité de commande","l'unité arithmétique et logique (UAL)"],["le convertisseur analogique numérique","les broches d'entrée/sortie"],"Le CAN et les broches sont des périphériques, autour du CPU."],
+['mic',"Les AVR (ATmega328P) :",["sont des processeurs RISC","exécutent la plupart des instructions en 1 cycle"],["exécutent chaque instruction en 4 cycles","utilisent une architecture Von Neumann"],"RISC, 1 cycle, Harvard. Les 4 cycles, c'est le PIC."]];
+
+/* --- schémas des questions --- */
+const MK2='<defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2ee6ff"/></marker><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ffd60a"/></marker></defs>';
+function CHAIN(kind,n){const W=660,H=270,gap=(W-70)/n,bw=86,bh=110,by=78,bx=i=>50+i*gap+(gap-bw)/2,jk=kind!=='d'&&kind!=='j';let s='';
+  for(let i=0;i<n;i++){const x=bx(i);s+=FF(x,by,bw,bh,String(i+1),jk?[['J',28],['',55,'f'],['K',82]]:[['D',28],['',55,1]],[['Q',28],['Q̄',82]]);
+    s+=TX(x+bw+5,by+20,'Q'+(i+1),{c:'tiny'})}
+  const ce=jk?10:0;
+  if(kind==='d'||kind==='j'||kind==='s'){const cx=i=>bx(i)-(kind==='s'?66:26);s+=TX(14,250,'H',{c:'yl'})+WR([[26,246],[cx(n-1),246]]);
+    for(let i=0;i<n;i++)s+=WR([[cx(i),246],[cx(i),by+55],[bx(i)-ce,by+55]])+(i<n-1?DOT(cx(i),246):'')}
+  if(kind==='d'||kind==='j'){for(let i=0;i<n-1;i++)s+=WR([[bx(i)+bw,by+28],[bx(i+1),by+28]]);
+    if(kind==='d')s+=TX(14,by+32,'E',{c:'yl'})+WR([[28,by+28],[bx(0),by+28]]);
+    else{const L=bx(n-1)+bw;s+=WR([[L,by+82],[L+16,by+82],[L+16,40],[bx(0)-14,40],[bx(0)-14,by+28],[bx(0),by+28]])}}
+  if(kind==='s'){for(let i=0;i<n;i++){const lab=i===0?'1':Array.from({length:i},(_,k)=>'Q'+(k+1)).join('·');s+=TX(bx(i)-8,by+32,lab,{a:'end',c:'yl'})+TX(bx(i)-8,by+86,lab,{a:'end',c:'yl'})}}
+  if(kind==='a'||kind==='down'){const sy=kind==='a'?by+28:by+82;s+=TX(14,by+59,'H',{c:'yl'})+WR([[28,by+55],[bx(0)-ce,by+55]]);
+    for(let i=0;i<n;i++)s+=TX(bx(i)-8,by+32,'1',{a:'end',c:'yl'})+TX(bx(i)-8,by+86,'1',{a:'end',c:'yl'});
+    for(let i=1;i<n;i++)s+=WR([[bx(i-1)+bw,sy],[bx(i)-34,sy],[bx(i)-34,by+55],[bx(i)-ce,by+55]])+DOT(bx(i-1)+bw+8,sy)}
+  return SV(W,H,s,'Montage à bascules')}
+function GRAPH(N){const cx=330,cy=140,R=100,P=i=>[cx+R*Math.sin(i/8*2*Math.PI),cy-R*Math.cos(i/8*2*Math.PI)];let s=MK2;
+  const edge=(a,b,cl,mk)=>{const [x1,y1]=P(a),[x2,y2]=P(b),d=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/d,uy=(y2-y1)/d;return `<path d="M${x1+ux*24} ${y1+uy*24}L${x2-ux*26} ${y2-uy*26}" class="${cl}" marker-end="url(#${mk})"/>`};
+  for(let i=0;i<N;i++)s+=edge(i,(i+1)%N===0?N:i+1,'w'+((i+1)%N===0?' dsh':''),'ah2');
+  if(N<8)s+=edge(N,0,'w y dsh','ah3');
+  for(let i=0;i<8;i++){const [x,y]=P(i),st=i<N?'':i===N?' dsh gy':' dsh off';s+=`<circle class="g${st}" cx="${x}" cy="${y}" r="22"/>`+TX(x,y+5,bin(i,3),{a:'middle',c:i<N?'bv':i===N?'by':'tiny'})}
+  s+=TX(cx,cy-R-32,'C B A',{a:'middle',c:'tiny'})+TX(cx,cy+5,'Graphe des états',{a:'middle',c:'tiny'});
+  return SV(660,280,s,'Graphe des états')}
+function MUXS(I,sv){let s=`<path class="g" d="M240 30L330 70V200L240 240Z"/>`+TX(285,140,'MUX',{a:'middle',c:'tt'});
+  I.forEach((v,i)=>{const y=60+i*50;s+=WR([[130,y],[240,y]],v)+TX(120,y+5,`I${i} = ${v}`,{a:'end',c:v?'yl':'pin'})+TX(246,y+4,'I'+i,{c:'pin'})});
+  [1,0].forEach((b,k)=>{const x=262+k*48,v=sv>>b&1;s+=WR([[x,230],[x,262]],v)+TX(x,277,`S${b}=${v}`,{a:'middle',c:v?'yl':'pin'})});
+  s+=WR([[330,135],[440,135]])+TX(452,140,'Y = ?',{c:'tt'});return SV(560,290,s,'Multiplexeur 4 vers 1')}
+const SCH={
+reg:[r=>{const n=pick(r,[3,4]),opts=[['Q1 = D2',1],['Q2 = D3',1],['Q1 = D3',0],['Q3 = D2',0],['Q2 = D1',0]];const o=shuf(r,[opts[0],opts[1],...shuf(r,opts.slice(2)).slice(0,2)]);
+    return {c:'reg',q:'Dans ce montage, on a :',o:o.map(x=>x[0]),ks:o.map((x,i)=>x[1]?i:-1).filter(i=>i>=0),e:"C'est un registre à décalage : chaque Q va sur le D de la bascule suivante. Donc Q1 = D2 et Q2 = D3.",img:CHAIN('d',n)}},
+  r=>{const n=pick(r,[3,4]),o=shuf(r,[['Un compteur Johnson',1],[`Un compteur modulo ${2*n}`,1],[`Un compteur en anneau modulo ${n}`,0],[`Un compteur asynchrone modulo ${2**n}`,0]]);
+    return {c:'reg',q:'Ce montage est :',o:o.map(x=>x[0]),ks:o.map((x,i)=>x[1]?i:-1).filter(i=>i>=0),e:`Registre à décalage avec Q̄${n} renvoyé sur D1 : c'est un compteur Johnson, modulo 2n = ${2*n}. Avec Q${n}, ce serait un anneau modulo ${n}.`,img:CHAIN('j',n)}},
+  r=>{const n=pick(r,[3,4]),o=shuf(r,[['Un registre à décalage',1],['Un compteur Johnson',0],['Un compteur asynchrone',0],['Un compteur synchrone',0]]);
+    return {c:'reg',q:'Ce montage est :',o:o.map(x=>x[0]),ks:[o.findIndex(x=>x[1])],e:"Bascules D, même horloge, chaque Q sur le D suivant, et une entrée E au début : registre à décalage. Pas de retour de la dernière bascule, donc pas Johnson.",img:CHAIN('d',n)}}],
+asy:[r=>{const n=pick(r,[3,4]),M=2**n,o=shuf(r,[[`C'est un compteur asynchrone de ${n} bits`,1],[`C'est un compteur asynchrone modulo ${M}`,1],[`C'est un décompteur synchrone modulo ${M}`,0],[`C'est un compteur synchrone modulo ${M}`,0]]);
+    return {c:'asy',q:'Dans ce montage :',o:o.map(x=>x[0]),ks:o.map((x,i)=>x[1]?i:-1).filter(i=>i>=0),e:`Chaque Q va sur l'horloge de la bascule suivante : asynchrone. ${n} bascules = ${n} bits = modulo ${M}. Avec Q et des fronts descendants, ça compte (ça ne décompte pas).`,img:CHAIN('a',n)}},
+  r=>{const n=pick(r,[3,4]),M=2**n,o=shuf(r,[[`C'est un décompteur asynchrone modulo ${M}`,1],[`C'est un compteur asynchrone modulo ${M}`,0],[`C'est un compteur synchrone modulo ${M}`,0],[`C'est un décompteur asynchrone modulo ${n}`,0]]);
+    return {c:'asy',q:'Dans ce montage :',o:o.map(x=>x[0]),ks:[o.findIndex(x=>x[1])],e:`Asynchrone (chaque bascule prend l'horloge sur la précédente), mais c'est Q̄ qui sert d'horloge : avec des fronts descendants, ça décompte. ${n} bascules = modulo ${M}.`,img:CHAIN('down',n)}},
+  r=>{const N=pick(r,[5,6,6,7]),t=bin(N,3),opts=[[`L'état ${t} s'appelle état temporaire`,1],[`L'état ${t} est un état valide`,0],[`L'état ${bin(N-1,3)} déclenche la remise à zéro (RAZ)`,0]];
+    if(N<7)opts.push([`L'état 111 est un état supprimé`,1],[`L'état 111 permet de faire la remise à zéro (RAZ)`,0]);else opts.push([`L'état 000 est un état temporaire`,0]);
+    const o=shuf(r,N<7?[opts[0],opts[3],...shuf(r,[opts[1],opts[2],opts[4]]).slice(0,2)]:opts);
+    return {c:'asy',q:`Graphe des états d'un compteur modulo ${N} :`,o:o.map(x=>x[0]),ks:o.map((x,i)=>x[1]?i:-1).filter(i=>i>=0),e:`Le compteur va de 000 à ${bin(N-1,3)}. L'état ${t} (= ${N}) apparaît quelques ns : il déclenche la RAZ, c'est l'état temporaire.${N<7?' Les états au-delà (comme 111) ne sont jamais atteints : ce sont des états supprimés.':''}`,img:GRAPH(N)}}],
+syn:[r=>{const n=3,M=8,o=shuf(r,[["C'est un compteur synchrone",1],[`C'est un compteur modulo ${M}`,1],[`C'est un compteur asynchrone de ${n} bits`,0],["C'est un registre à décalage",0]]);
+    return {c:'syn',q:'Dans ce montage :',o:o.map(x=>x[0]),ks:o.map((x,i)=>x[1]?i:-1).filter(i=>i>=0),e:"La même horloge H va sur les 3 bascules : synchrone. J = K = 1, puis Q1, puis Q1·Q2 : c'est le compteur binaire 3 bits, modulo 8.",img:CHAIN('s',n)}}],
+mux:[r=>{const I=[0,1,2,3].map(()=>ri(r,0,1));let sv=ri(r,0,3);const y=I[sv],w=[0,1,2,3].filter(i=>i!==sv),o=shuf(r,[[`Y = I${sv}`,1],[`Y = ${y}`,1],[`Y = I${pick(r,w)}`,0],[`Y = ${1-y}`,0]]);
+    return {c:'mux',q:'Dans ce montage, on a :',o:o.map(x=>x[0]),ks:o.map((x,i)=>x[1]?i:-1).filter(i=>i>=0),e:`S1 S0 = ${bin(sv,2)} = ${sv} : Y recopie I${sv}, qui vaut ${y}.`,img:MUXS(I,sv)}}]};
+
+const asQ=q=>({...q,ks:q.ks||[q.k]});
+const fromVF=(v,r)=>({c:v[0],q:v[1],o:['Vrai','Faux'],ks:[v[2]?0:1],e:v[3],tf:1});
+const fromMU=(m,r)=>{const o=shuf(r,[...m[2].map(t=>[t,1]),...m[3].map(t=>[t,0])]);return {c:m[0],q:m[1],o:o.map(x=>x[0]),ks:o.map((x,i)=>x[1]?i:-1).filter(i=>i>=0),e:m[4]}};
+function genQ(c,type,r){
+  if(type==='vf'){const L=VF.filter(v=>v[0]===c);if(L.length)return fromVF(pick(r,L),r)}
+  if(type==='mu'){const L=MU2.filter(v=>v[0]===c);if(L.length)return fromMU(pick(r,L),r)}
+  if(type==='sch'&&SCH[c])return pick(r,SCH[c])(r);
+  return asQ(randomQ(c,r))}
+const PLAN15=['mux','mux','bas','bas','bas','reg','reg','asy','asy','asy','syn','syn','mic','mic','mic'];
+function sujet15(n){const r=rng(n*104729+7),qs=[],seen=new Set();
+  const types=shuf(r,['vf','vf','vf','vf','mu','mu','mu','mu','sch','sch','sch','s','s','s','s']);
+  const order=shuf(r,PLAN15.map((c,i)=>i));
+  for(const i of order){const c=PLAN15[i];let t=types[qs.length],q,k=0;
+    if(t==='sch'&&!SCH[c])t='mu';
+    do{q=genQ(c,k>4?'s':t,r);k++}while(seen.has(q.q+'|'+q.o.join())&&k<12);seen.add(q.q+'|'+q.o.join());qs.push(q)}
+  return qs}
+function randomQ15(c,r){const t=pick(r,['vf','vf','mu','mu','sch','s','s']);return genQ(c==='qcm'?pick(r,PLAN15):c,t,r)}
+
+/* --- lecteur --- */
+const QT=60;let P=null;
+const same=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x));
+function startExam(n){P={mode:'exam',n,qs:sujet15(n),i:0,ans:[],sel:[],end:Date.now()+QT*1e3,start:Date.now(),done:false}}
+function startFlash(c){let qs=[];
+  if(c==='errs')qs=shuf(R,S.errs).slice(0,10).map(e=>{const q=asQ(e),o=shuf(R,q.o.map((t,i)=>[t,q.ks.includes(i)]));return {...q,o:o.map(x=>x[0]),ks:o.map((x,i)=>x[1]?i:-1).filter(i=>i>=0),fromErr:1}});
+  else for(let i=0;i<10;i++)qs.push(randomQ15(c,R));
+  P={mode:'flash',c,qs,i:0,ans:[],sel:[],end:Date.now()+QT*1e3,shown:false,ok:0,done:false}}
+const qidE=q=>q.q+'|'+(q.ks||[q.k]).map(k=>q.o[k]).join('+')+'|'+(q.img?q.img.length:0);
+function addErr(q){const id=qidE(q);if(!S.errs.some(e=>qidE(e)===id)){S.errs.unshift({c:q.c,q:q.q,o:q.o,ks:q.ks||[q.k],k:(q.ks||[q.k])[0],e:q.e,img:q.img||'',tf:q.tf||0});S.errs=S.errs.slice(0,200)}}
+function delErr(q){const id=qidE(q),n=S.errs.length;S.errs=S.errs.filter(e=>qidE(e)!==id);if(S.errs.length<n)S.fixed++}
+function eceAns(q,sel,reveal){return `<div class="ans-grid ${q.o.length<3?'tf':''}">${q.o.map((t,j)=>{let cl='ans';if(sel.includes(j))cl+=' sel';if(reveal&&q.ks.includes(j))cl+=' ok';if(reveal&&sel.includes(j)&&!q.ks.includes(j))cl+=' ko';
+  return `<button class="${cl}" data-j="${j}" ${reveal?'disabled':''}><b class="lt">${'ABCD'[j]}</b><span>${esc(t)}</span></button>`}).join('')}</div>`}
+function eceScreen(q,i,n,sel,reveal,timer){return `<div class="ece ${q.img?'hasimg':''}">
+  <div class="ece-top"><div class="ece-num">${i+1}/${n}</div><div class="ece-tm" id="tm">${timer}</div><div class="ece-nb" title="Nombre de bonnes réponses">${q.ks.length} <span>✔</span></div></div>
+  <div class="ece-body"><div class="ece-q"><span class="chip b">${CHN(q.c)} · ${esc(CH[q.c])}</span><div class="ece-qt">${esc(q.q)}</div>${q.img?`<div class="ece-img">${q.img}</div>`:''}</div>${eceAns(q,sel,reveal)}</div></div>`}
+function playView(m){const q=P.qs[P.i],n=P.qs.length,fl=P.mode==='flash',rev=fl&&P.shown;
+  m.innerHTML=`<div class="row" style="margin-bottom:8px"><span class="chip p">${fl?'⚡ QCM éclair':'⏱ Sujet '+P.n}</span>${fl?`<span class="chip g">${P.ok} ✔</span>`:''}<div class="sp"></div><button class="btn ghost" id="quit">${fl?'Quitter':'Abandonner'}</button></div>
+  <div class="segs">${P.qs.map((_,k)=>`<i class="${k<P.i?'d':k===P.i?'c':''}"></i>`).join('')}</div>
+  ${eceScreen(q,P.i,n,P.sel,rev,mmss(QT))}
+  ${rev?`<div class="why ${same(P.sel,q.ks)?'':'bad'}"><b>${same(P.sel,q.ks)?'✔ Juste !':P.sel.length?'✘ Faux.':'⏱ Temps écoulé.'}</b> Bonne réponse : <b>${q.ks.map(k=>'ABCD'[k]).join(' et ')}</b>. ${esc(q.e)}</div>`:''}
+  <div class="row" style="margin-top:12px"><div class="sp mut sm">${rev?'':`Coche ${q.ks.length>1?'les '+q.ks.length+' bonnes réponses':'la bonne réponse'}. ${fl?'':'Pas de retour en arrière, comme le vrai.'}`}</div><button class="btn ${rev?'b':'g'}" id="val">${rev?(P.i<n-1?'Suivante →':'Résultat'):P.i<n-1||fl?'Valider →':'Valider et rendre'}</button></div>`;
+  let q2=false;$('#quit').onclick=()=>{if(!fl&&!q2){q2=true;$('#quit').textContent='Sûr ? Re-clique';return}P=null;render()};
+  if(!rev)$$('#main .ans').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;if(q.ks.length===1)P.sel=[j];else P.sel=P.sel.includes(j)?P.sel.filter(x=>x!==j):[...P.sel,j];$$('#main .ans').forEach(x=>x.classList.toggle('sel',P.sel.includes(+x.dataset.j)))});
+  const commit=()=>{if(fl){P.shown=true;S.count.q++;if(same(P.sel,q.ks)){P.ok++;S.count.ok++;if(q.fromErr)delErr(q);addXp(4,'Bonne réponse')}else{addErr(q);save()}render();return}
+    P.ans[P.i]=P.sel;P.sel=[];if(P.i<n-1){P.i++;P.end=Date.now()+QT*1e3;render();(()=>{try{window.scrollTo(0,0)}catch(e){}})()}else finishExam()};
+  $('#val').onclick=()=>{if(rev){P.i++;P.sel=[];P.shown=false;P.end=Date.now()+QT*1e3;if(P.i>=n)P.done=true;render();(()=>{try{window.scrollTo(0,0)}catch(e){}})();return}commit()};
+  if(rev)return;
+  const tick=()=>{const left=(P.end-Date.now())/1000,t=$('#tm');if(!t)return;t.textContent=mmss(left);t.className='ece-tm'+(left<=20?' warn':'')+(left<=10?' bad':'');if(left<=0){clearInterval(iv);commit()}};
+  const iv=setInterval(tick,250);tick();cleanup=()=>clearInterval(iv)}
+function finishExam(){P.done=true;P.used=(Date.now()-P.start)/1000;let sc=0;P.qs.forEach((q,i)=>{const ok=same(P.ans[i]||[],q.ks);S.count.q++;if(ok){sc++;S.count.ok++}else addErr(q)});P.sc=sc;
+  const prev=S.sc15[P.n];S.sc15[P.n]=Math.max(prev||0,sc);S.exams++;addXp(sc*6+(sc>=12?40:0)+(prev==null?20:0),'Sujet '+P.n+' : '+sc+'/15');render();(()=>{try{window.scrollTo(0,0)}catch(e){}})()}
+function resultView(m){
+  if(P.mode==='flash'){const n=P.qs.length;m.innerHTML=`<div class="card glow"><i class="hz"></i><div class="row">${ring(P.ok,n,P.ok+'/'+n)}<div class="sp"><h1 style="margin:0">QCM éclair terminé</h1><div class="mut">${P.c==='errs'?'Mes erreurs':P.c==='qcm'?'Chapitres 4 à 9':CHN(P.c)+' · '+CH[P.c]}</div></div></div><div class="row" style="margin-top:12px"><button class="btn" id="ag">Encore 10</button><button class="btn ghost" id="bk">Retour aux QCM</button></div></div>`;
+    $('#ag').onclick=()=>{startFlash(P.c);render()};$('#bk').onclick=()=>{P=null;render()};return}
+  const per={};P.qs.forEach((q,i)=>{per[q.c]=per[q.c]||[0,0];per[q.c][1]++;if(same(P.ans[i]||[],q.ks))per[q.c][0]++});
+  const sc=P.sc,msg=sc>=13?'Très solide, tu es prêt.':sc>=11?'Bien. Revois les chapitres en orange.':sc>=8?'La moyenne. Relis les fiches des chapitres faibles.':'Relis les fiches, puis refais tes erreurs.';
+  m.innerHTML=`<div class="card glow"><i class="hz"></i><div class="row">${ring(sc,15,sc+'/15')}<div class="sp"><h1 style="margin:0">Sujet ${P.n} : ${sc}/15</h1><div class="mut">Temps : ${mmss(P.used)} · ${msg}</div></div></div>
+  ${Object.keys(per).map(c=>{const [a,b]=per[c];return `<div class="row sm" style="margin:8px 0"><span style="width:12em">${CHN(c)} · ${esc(CH[c])}</span><div class="sp"><div class="bar g"><i style="width:${a/b*100}%"></i></div></div><b>${a}/${b}</b></div>`}).join('')}
+  <div class="row" style="margin-top:12px"><button class="btn" id="re">Refaire ce sujet</button>${P.n<50?`<button class="btn b" id="nx">Sujet ${P.n+1}</button>`:''}<button class="btn ghost" id="ls">Tous les sujets</button>${S.errs.length?'<button class="btn g" id="er">🩹 Refaire mes erreurs</button>':''}</div></div>
+  <h2>Correction</h2>${P.qs.map((q,i)=>{const a=P.ans[i]||[],ok=same(a,q.ks);return `<div class="card">${eceScreen(q,i,P.qs.length,a,true,ok?'✔':'✘')}<div class="why ${ok?'':'bad'}"><b>${ok?'✔ Juste !':a.length?'✘ Faux.':'⏱ Pas de réponse.'}</b> Bonne réponse : <b>${q.ks.map(k=>'ABCD'[k]).join(' et ')}</b>. ${esc(q.e)}</div></div>`}).join('')}`;
+  $('#re').onclick=()=>{startExam(P.n);render()};if($('#nx'))$('#nx').onclick=()=>{startExam(P.n+1);render();(()=>{try{window.scrollTo(0,0)}catch(e){}})()};
+  $('#ls').onclick=()=>{P=null;render()};if($('#er'))$('#er').onclick=()=>{startFlash('errs');render()}}
 function vQCM(m){
   if(sub&&sub.exam){startExam(sub.exam);sub=null}
   if(sub&&sub.flash){startFlash(sub.flash);sub=null}
-  if(EX&&!EX.done)return examView(m);
-  if(EX&&EX.done)return examResult(m);
-  if(FL)return flashView(m);
-  const best=Object.values(S.scores),avg=best.length?Math.round(best.reduce((a,b)=>a+b,0)/best.length*10)/10:null;
-  m.innerHTML=`<h1>⏱ QCM blancs</h1><p class="mut">50 sujets sur les chapitres 4 à 9. 20 questions en 20 minutes, la copie est rendue toute seule à 0. Correction expliquée après.</p>
-  <div class="card row"><div class="sp"><b>${best.length}/50 sujets faits</b>${avg!=null?` · moyenne de tes meilleurs scores : <b>${String(avg).replace('.',',')}/20</b>`:''}</div><button class="btn b" id="fl">⚡ QCM éclair (10 questions)</button></div>
-  <div class="grid">${Array.from({length:50},(_,i)=>{const n=i+1,s=S.scores[n];return `<div class="card ${s==null?'':s>=16?'glowb':''}"><div class="row"><b>Sujet ${n}</b><div class="sp"></div>${s!=null?`<span class="chip ${s>=16?'g':s>=10?'a':'r'}">${s}/20</span>`:'<span class="chip">nouveau</span>'}</div><br><button class="btn ${s==null?'':'ghost'}" data-s="${n}">${s==null?'Commencer':'Refaire'}</button></div>`}).join('')}</div>`;
+  if(P&&P.mode==='flash'&&!P.qs.length){m.innerHTML=`<div class="card"><p>Aucune erreur à refaire. 🎉</p><button class="btn" id="bk">Retour</button></div>`;$('#bk').onclick=()=>{P=null;render()};return}
+  if(P&&P.done)return resultView(m);
+  if(P)return playView(m);
+  const best=Object.values(S.sc15),avg=best.length?Math.round(best.reduce((a,b)=>a+b,0)/best.length*10)/10:null;
+  m.innerHTML=`<h1>⏱ QCM blancs format ECE</h1><p class="mut">50 sujets comme le vrai : 15 questions, 1 minute chacune, pas de retour en arrière. Vrai/faux, questions à plusieurs bonnes réponses (le nombre est affiché en haut à droite) et schémas à reconnaître. Une question compte seulement si tout est juste.</p>
+  <div class="card row"><div class="sp"><b>${best.length}/50 sujets faits</b>${avg!=null?` · moyenne de tes meilleurs scores : <b>${String(avg).replace('.',',')}/15</b>`:''}</div><button class="btn b" id="fl">⚡ QCM éclair (10 questions)</button></div>
+  <div class="grid">${Array.from({length:50},(_,i)=>{const n=i+1,s=S.sc15[n];return `<div class="card ${s==null?'':s>=12?'glowb':''}"><div class="row"><b>Sujet ${n}</b><div class="sp"></div>${s!=null?`<span class="chip ${s>=12?'g':s>=8?'a':'r'}">${s}/15</span>`:'<span class="chip">nouveau</span>'}</div><br><button class="btn ${s==null?'':'ghost'}" data-s="${n}">${s==null?'Commencer':'Refaire'}</button></div>`}).join('')}</div>`;
   $('#fl').onclick=()=>{startFlash('qcm');render()};
   $$('[data-s]').forEach(b=>b.onclick=()=>{startExam(+b.dataset.s);render();(()=>{try{window.scrollTo(0,0)}catch(e){}})()});
-}
-function startExam(n){FL=null;EX={n,qs:sujet(n),ans:Array(20).fill(-1),end:Date.now()+1200e3,start:Date.now(),done:false}}
-function examView(m){
-  m.innerHTML=`<div class="stick row"><span class="chip p">Sujet ${EX.n}</span><div class="timer" id="tm">20:00</div><div class="sp"></div><span class="sm mut" id="cnt"></span><button class="btn g" id="fin">Rendre</button></div>${EX.qs.map((q,i)=>qHTML(q,i,EX.ans[i],false)).join('')}
-  <div class="card row"><div class="sp mut">Vérifie tes réponses, puis rends ta copie.</div><button class="btn g" id="fin2">Rendre ma copie</button><button class="btn ghost" id="quit">Abandonner</button></div>`;
-  const cnt=()=>{const a=EX.ans.filter(x=>x>=0).length;$('#cnt').textContent=a+'/20 répondues'};cnt();
-  $$('#main .opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,j=+b.dataset.j;EX.ans[i]=j;$$(`#q${i} .opt`).forEach(x=>x.classList.toggle('sel',x===b));cnt()});
-  const arm=b=>{let a=false;b.onclick=()=>{const left=EX.ans.filter(x=>x<0).length;if(left&&!a){a=true;b.textContent=`${left} sans réponse : re-clique`;setTimeout(()=>{a=false;b.textContent='Rendre'},4000);return}finishExam(false)}};arm($('#fin'));arm($('#fin2'));
-  let q=false;$('#quit').onclick=()=>{if(!q){q=true;$('#quit').textContent='Sûr ? Re-clique';return}EX=null;render()};
-  const tick=()=>{const left=(EX.end-Date.now())/1000,t=$('#tm');if(!t)return;t.textContent=mmss(left);t.className='timer'+(left<300?' warn':'')+(left<60?' bad':'');if(left<=0)finishExam(true)};
-  tick();const iv=setInterval(tick,1000);cleanup=()=>clearInterval(iv);
-}
-function finishExam(auto){if(!EX||EX.done)return;EX.done=true;EX.auto=auto;EX.used=Math.min(1200,(Date.now()-EX.start)/1000);
-  let sc=0;EX.qs.forEach((q,i)=>{const ok=EX.ans[i]===q.k;S.count.q++;if(ok){sc++;S.count.ok++}else addErr(q)});EX.sc=sc;
-  const prev=S.scores[EX.n];S.scores[EX.n]=Math.max(prev||0,sc);S.exams++;
-  addXp(sc*5+(sc>=16?40:0)+(prev==null?20:0),'Sujet '+EX.n+' : '+sc+'/20');render();(()=>{try{window.scrollTo(0,0)}catch(e){}})()}
-function examResult(m){
-  const per={};EX.qs.forEach((q,i)=>{per[q.c]=per[q.c]||[0,0];per[q.c][1]++;if(EX.ans[i]===q.k)per[q.c][0]++});
-  const sc=EX.sc,msg=sc>=17?'Très solide, tu es prêt.':sc>=14?'Bien. Revois les chapitres en orange.':sc>=10?'La moyenne. Relis les fiches des chapitres faibles.':'Relis les fiches, puis refais tes erreurs.';
-  m.innerHTML=`<div class="card glow"><i class="hz"></i><div class="row">${ring(sc,20,sc+'/20')}<div class="sp"><h1 style="margin:0">Sujet ${EX.n} : ${sc}/20</h1><div class="mut">${EX.auto?'Temps écoulé, copie rendue automatiquement. ':''}Temps : ${mmss(EX.used)} · ${msg}</div></div></div>
-  ${Object.keys(per).map(c=>{const [a,b]=per[c];return `<div class="row sm" style="margin:8px 0"><span style="width:12em">${CHN(c)} · ${esc(CH[c])}</span><div class="sp"><div class="bar g"><i style="width:${a/b*100}%"></i></div></div><b>${a}/${b}</b></div>`}).join('')}
-  <div class="row" style="margin-top:12px"><button class="btn" id="re">Refaire ce sujet</button>${EX.n<50?`<button class="btn b" id="nx">Sujet ${EX.n+1}</button>`:''}<button class="btn ghost" id="ls">Tous les sujets</button>${S.errs.length?'<button class="btn g" id="er">🩹 Refaire mes erreurs</button>':''}</div></div>
-  <h2>Correction</h2>${EX.qs.map((q,i)=>qHTML(q,i,EX.ans[i],true)).join('')}`;
-  $('#re').onclick=()=>{startExam(EX.n);render()};if($('#nx'))$('#nx').onclick=()=>{startExam(EX.n+1);render();(()=>{try{window.scrollTo(0,0)}catch(e){}})()};
-  $('#ls').onclick=()=>{EX=null;render()};if($('#er'))$('#er').onclick=()=>{EX=null;startFlash('errs');go('qcm')};
-}
-function startFlash(c){EX=null;let list=[];
-  if(c==='errs'){list=shuf(R,S.errs).slice(0,10).map(e=>{const o=shuf(R,e.o);return {c:e.c,q:e.q,o,k:o.indexOf(e.o[e.k]),e:e.e,fromErr:1}})}
-  else{const ch=c==='qcm'?null:c;for(let i=0;i<10;i++)list.push(ch?randomQ(ch,R):randomQ(pick(R,PLAN),R))}
-  FL={c,list,i:0,ans:-1,ok:0}}
-function flashView(m){
-  if(!FL.list.length){m.innerHTML=`<div class="card"><p>Aucune erreur à refaire. 🎉</p><button class="btn" id="bk">Retour</button></div>`;$('#bk').onclick=()=>{FL=null;render()};return}
-  if(FL.i>=FL.list.length){const n=FL.list.length;m.innerHTML=`<div class="card glow"><i class="hz"></i><div class="row">${ring(FL.ok,n,FL.ok+'/'+n)}<div class="sp"><h1 style="margin:0">QCM éclair terminé</h1><div class="mut">${FL.c==='errs'?'Mes erreurs':FL.c==='qcm'?'Chapitres 4 à 9':CHN(FL.c)+' · '+CH[FL.c]}</div></div></div><div class="row" style="margin-top:12px"><button class="btn" id="ag">Encore 10</button><button class="btn ghost" id="bk">Retour aux QCM</button></div></div>`;
-    $('#ag').onclick=()=>{startFlash(FL.c);render()};$('#bk').onclick=()=>{FL=null;render()};return}
-  const q=FL.list[FL.i],done=FL.ans>=0;
-  m.innerHTML=`<div class="stick row"><span class="chip p">⚡ Éclair</span><span class="mut sm">${FL.c==='errs'?'Mes erreurs':FL.c==='qcm'?'Ch. 4 à 9':CH[FL.c]}</span><div class="sp"></div><b>${FL.i+1}/${FL.list.length}</b><span class="chip g">${FL.ok} ✔</span><button class="btn ghost" id="bk">Quitter</button></div>
-  <div class="bar"><i style="width:${FL.i/FL.list.length*100}%"></i></div>${qHTML(q,0,FL.ans,done)}${done?'<button class="btn b" id="nx">Suivante →</button>':''}`;
-  $('#bk').onclick=()=>{FL=null;render()};
-  if(!done)$$('#main .opt').forEach(b=>b.onclick=()=>{FL.ans=+b.dataset.j;S.count.q++;if(FL.ans===q.k){FL.ok++;S.count.ok++;if(q.fromErr)delErr(q);addXp(4,'Bonne réponse')}else{addErr(q);save()}render()});
-  else $('#nx').onclick=()=>{FL.i++;FL.ans=-1;render();(()=>{try{window.scrollTo(0,0)}catch(e){}})()};
 }
 
 /* ================= ERREURS ================= */
@@ -1026,7 +1207,7 @@ function vErr(m){
   if(!S.errs.length){m.innerHTML=`<h1>🩹 Mes erreurs</h1><div class="card"><p>Aucune erreur enregistrée. Chaque question ratée (QCM blanc ou éclair) arrive ici, avec son explication.</p><button class="btn" data-go="qcm">Faire un QCM</button></div>`;$('[data-go]').onclick=()=>go('qcm');return}
   const by={};S.errs.forEach(e=>{by[e.c]=(by[e.c]||0)+1});
   m.innerHTML=`<h1>🩹 Mes erreurs</h1><div class="card glowb row"><div class="sp"><b>${S.errs.length} question(s) à retravailler</b><div class="mut sm">${Object.entries(by).map(([c,n])=>CHN(c)+' : '+n).join(' · ')}</div></div><button class="btn g" id="rf">Refaire (10 au hasard)</button><button class="btn ghost" id="cl">Vider</button></div>
-  ${S.errs.map(e=>`<div class="card"><div class="row"><span class="chip b">${CHN(e.c)}</span><span class="mut sm">${esc(CH[e.c])}</span></div><h3 style="margin:8px 0">${esc(e.q)}</h3><div class="opt ok" style="cursor:default"><kbd>✔</kbd><span>${esc(e.o[e.k])}</span></div><div class="why">${esc(e.e)}</div></div>`).join('')}`;
+  ${S.errs.map(e=>`<div class="card"><div class="row"><span class="chip b">${CHN(e.c)}</span><span class="mut sm">${esc(CH[e.c])}</span></div><h3 style="margin:8px 0">${esc(e.q)}</h3>${e.img?`<div class="ece-img">${e.img}</div>`:''}${(e.ks||[e.k]).map(k=>`<div class="opt ok" style="cursor:default"><kbd>✔</kbd><span>${esc(e.o[k])}</span></div>`).join('')}<div class="why">${esc(e.e)}</div></div>`).join('')}`;
   $('#rf').onclick=()=>{startFlash('errs');go('qcm')};
   let a=false;$('#cl').onclick=()=>{if(!a){a=true;$('#cl').textContent='Sûr ? Re-clique';return}S.errs=[];save();render()};
 }
@@ -1269,7 +1450,7 @@ function route(){const h=location.hash.slice(1);if(NAV.some(n=>n[0]===h)&&h!==vi
 window.addEventListener('hashchange',route);
 const h0=location.hash.slice(1);if(NAV.some(n=>n[0]===h0))view=h0;
 dayTick();checkBadges();save();render();
-window.__test={B,G,sujet,randomQ,FICHES,DIA};
+window.__test={B,G,sujet,sujet15,randomQ,randomQ15,VF,MU2,SCH,FICHES,DIA};
 }
 </script>
 </body>

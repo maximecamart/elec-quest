@@ -115,6 +115,7 @@ svg .flow{fill:none;stroke:#fff;stroke-width:2.4;stroke-dasharray:3 15;stroke-li
 svg .g{fill:#0c1520;stroke:#2ee6ff;stroke-width:2.2;filter:url(#gl)}svg .g.gy{stroke:#ffd60a}
 svg .ledon{fill:#ffd60a;filter:url(#gl);animation:pul 1.6s infinite}svg .ledoff{fill:#1d1806;stroke:#3a3210;stroke-width:2}@keyframes pul{50%{opacity:.55}}
 svg .segon{fill:#ffd60a;filter:url(#gl)}svg .segoff{fill:#16202c}svg .ah{fill:#2ee6ff}svg .ahy{fill:#ffd60a}
+svg .hit{fill:transparent;cursor:pointer}svg .slot{fill:#0c1520;stroke:#ffd60a;stroke-width:2;stroke-dasharray:6 5}svg .w0{fill:none;stroke:#2b4360;stroke-width:2.2;stroke-linejoin:round}
 svg .scan{stroke:#fff;stroke-opacity:.55;stroke-width:2;animation:scan 6s linear infinite}@keyframes scan{to{transform:translateX(var(--d))}}
 @media(max-width:560px){.hv{width:52px}.hv svg{width:50px;height:46px}.card.glow h1{font-size:1.25rem}.card.glow .ring{width:70px;height:70px}.card.glow .ring b{font-size:1rem}.card.glow .ring::after{inset:7px}}
 </style>
@@ -628,6 +629,9 @@ function delErr(q){const id=qid(q),n=S.errs.length;S.errs=S.errs.filter(e=>qid(e
 const TITLES=['Apprenti électricien','Poseur de portes','Dompteur de Karnaugh','Maître des bascules','Pilote de registres','Seigneur des compteurs','Architecte AVR','Haute tension'];
 function lvlInfo(x){let l=1,need=120;while(x>=need){x-=need;l++;need=120+40*(l-1)}return {l,cur:x,need,title:TITLES[Math.min(l-1,TITLES.length-1)]}}
 const GAMES=[
+{id:'atelier',i:'🔧',t:'Atelier logique',c:'comb',n:1,d:'Clique sur les portes pour changer leur type et répare le circuit. 7 niveaux, du XOR à l\'additionneur complet.'},
+{id:'feu',i:'🚦',t:'Le feu tricolore',c:'reg',n:1,d:'Câble les entrées D de 3 bascules pour faire marcher un vrai feu, un clignotant, puis un compteur Johnson.'},
+{id:'chrono',i:'📈',t:'Trace le chronogramme',c:'bas',n:1,d:'Clique sur la ligne Q pour la tracer front après front, comme en TD.'},
 {id:'porte',i:'💡',t:'Devine la porte',c:'comb',d:'Une porte cachée. Joue avec les interrupteurs A et B, regarde la LED, et trouve laquelle c\'est.'},
 {id:'conv',i:'⚡',t:'Conversion express',c:'num',d:'60 secondes pour convertir un maximum de nombres entre décimal, binaire et hexa.'},
 {id:'mux',i:'🔀',t:'Aiguilleur MUX',c:'mux',d:'Règle S1 et S0 pour envoyer la bonne entrée sur la sortie, le plus vite possible.'},
@@ -644,7 +648,7 @@ const BADGES=[
 {id:'b6',i:'👑',t:'Sans faute',d:'20/20 à un QCM blanc',f:()=>Object.values(S.scores).some(v=>v>=20)},
 {id:'b7',i:'🔥',t:'Marathonien',d:'10 QCM blancs différents',f:()=>Object.keys(S.scores).length>=10},
 {id:'b8',i:'🎮',t:'Joueur',d:'Jouer à 3 jeux',f:()=>Object.keys(S.games).length>=3},
-{id:'b9',i:'🏆',t:'Champion des jeux',d:'Jouer aux 7 jeux',f:()=>GAMES.every(g=>S.games[g.id])},
+{id:'b9',i:'🏆',t:'Champion des jeux',d:'Jouer à tous les jeux',f:()=>GAMES.every(g=>S.games[g.id])},
 {id:'b10',i:'🩹',t:'Réparateur',d:'Corriger 10 erreurs',f:()=>S.fixed>=10},
 {id:'b11',i:'⚡',t:'200 réponses',d:'Répondre à 200 questions',f:()=>S.count.q>=200},
 {id:'b12',i:'📅',t:'Régulier',d:'Réviser 3 jours de suite',f:()=>S.streak>=3}];
@@ -776,7 +780,7 @@ function vMe(m){const l=lvlInfo(S.xp);
 function vJeux(m){
   if(sub&&sub.g){const g=GAMES.find(x=>x.id===sub.g);return GAMEFN[g.id](m,g)}
   m.innerHTML=`<h1>🎮 Jeux éducatifs</h1><p class="mut">Chaque jeu reprend un point du cours. Tu gagnes de l'XP, et ton meilleur score est gardé.</p>
-  <div class="grid">${GAMES.map(g=>{const s=S.games[g.id];return `<div class="card ${s?'':'glowb'}" data-g="${g.id}" style="cursor:pointer"><div class="row"><span style="font-size:1.8rem">${g.i}</span><div class="sp"></div><span class="chip b">${CHN(g.c)}</span></div><h3 style="margin:8px 0 4px">${g.t}</h3><div class="mut sm">${g.d}</div>${s?`<br><span class="chip g">Record : ${s}</span>`:''}</div>`}).join('')}</div>`;
+  <div class="grid">${GAMES.map(g=>{const s=S.games[g.id];return `<div class="card ${s?'':'glowb'}" data-g="${g.id}" style="cursor:pointer"><div class="row"><span style="font-size:1.8rem">${g.i}</span><div class="sp"></div>${g.n?'<span class="chip p">NOUVEAU</span>':''}<span class="chip b">${CHN(g.c)}</span></div><h3 style="margin:8px 0 4px">${g.t}</h3><div class="mut sm">${g.d}</div>${s?`<br><span class="chip g">Record : ${s}</span>`:''}</div>`}).join('')}</div>`;
   $$('[data-g]').forEach(c=>c.onclick=()=>{sub={g:c.dataset.g};render();(()=>{try{window.scrollTo(0,0)}catch(e){}})()});
 }
 function gameHead(g,extra){return `<div class="row"><button class="btn ghost" id="gbk">← Jeux</button><div class="sp"></div><span class="chip b">${CHN(g.c)} · ${esc(CH[g.c])}</span>${S.games[g.id]?`<span class="chip g">Record : ${S.games[g.id]}</span>`:''}</div><div class="card glow"><i class="hz"></i><h1>${g.i} ${g.t}</h1><p class="mut" style="margin:0">${g.d}</p>${extra||''}</div>`}
@@ -893,6 +897,107 @@ GAMEFN.port=(m,g)=>{
     bindBack();$$('[data-o]').forEach(b=>b.onclick=()=>{st.op=b.dataset.o;draw()});
     $$('[data-b]').forEach(b=>b.onclick=()=>{const k=+b.dataset.b,mk=1<<k;st.cur=st.op==='|='?st.cur|mk:st.op==='^='?st.cur^mk:st.cur&~mk&255;st.moves++;st.log.push(`PORTB ${st.op==='&=~'?'&= ~':st.op} (1&lt;&lt;${k});  // ${b8(st.cur)}`);
       if(st.cur===st.tgt){const pts=Math.max(20,100-(st.moves-st.par)*20);st.score+=pts;toast(`✔ Niveau ${st.lvl} réussi en ${st.moves} instruction(s)`);st.lvl++;newL()}draw()})};
+  draw()};
+
+/* ================= NOUVEAUX JEUX : circuits à modifier ================= */
+const GF={ET:(a,b)=>a&b,OU:(a,b)=>a|b,XOR:(a,b)=>a^b,NAND:(a,b)=>1-(a&b),NOR:(a,b)=>1-(a|b),XNOR:(a,b)=>1-(a^b)};
+const W0=(p,on)=>on?WR(p,1):`<path class="w0" d="${PTH(p)}"/>`;
+const elbow=(p,q,k)=>{const mx=q[0]-16-(k||0)*8;return [p,[mx,p[1]],[mx,q[1]],q]};
+
+/* --- Atelier logique --- */
+const ATL=[
+{t:"Le OU exclusif",d:"La LED doit s'allumer seulement quand A et B sont différents.",ins:['A','B'],sl:[{i:['A','B'],x:300,y:120}],out:[['LED',0]],tg:[v=>v.A^v.B]},
+{t:"Personne à la maison",d:"La lampe du couloir s'allume seulement quand aucun bouton n'est appuyé.",ins:['A','B'],sl:[{i:['A','B'],x:300,y:120}],out:[['LED',0]],tg:[v=>1-(v.A|v.B)]},
+{t:"L'alarme",d:"L'alarme sonne si les deux capteurs A et B détectent quelque chose, ou si on appuie sur le bouton panique C.",ins:['A','B','C'],sl:[{i:['A','B'],x:240,y:80},{i:[0,'C'],x:420,y:140}],out:[['ALARME',1]],tg:[v=>(v.A&v.B)|v.C]},
+{t:"Le demi-additionneur",d:"Fabrique S (la somme) et C (la retenue) de A + B.",ins:['A','B'],sl:[{i:['A','B'],x:320,y:75},{i:['A','B'],x:320,y:180}],out:[['S',0],['C',1]],tg:[v=>v.A^v.B,v=>v.A&v.B]},
+{t:"Que des NAND",d:"Fais une porte ET avec seulement des NAND (ou des NOR). Indice : une NAND dont les deux entrées sont reliées est un inverseur.",ins:['A','B'],sl:[{i:['A','B'],x:240,y:120},{i:[0,0],x:430,y:120}],out:[['LED',1]],tg:[v=>v.A&v.B],allow:['NAND','NOR']},
+{t:"La retenue",d:"Cout vaut 1 quand au moins deux entrées sur trois valent 1. C'est la retenue de l'additionneur complet.",ins:['A','B','C'],sl:[{i:['A','B'],x:230,y:60},{i:['A','B'],x:230,y:160},{i:[1,'C'],x:390,y:190},{i:[0,2],x:520,y:120}],out:[['Cout',3]],tg:[v=>(v.A&v.B)|(v.A&v.C)|(v.B&v.C)]},
+{t:"L'additionneur complet",d:"Le boss final : S = A ⊕ B ⊕ Cin et Cout = la retenue. 5 portes à régler.",ins:['A','B','C'],sl:[{i:['A','B'],x:210,y:70},{i:[0,'C'],x:380,y:80},{i:['A','B'],x:210,y:170},{i:[0,'C'],x:380,y:200},{i:[2,3],x:510,y:185}],out:[['S',1],['Cout',4]],tg:[v=>v.A^v.B^v.C,v=>(v.A&v.B)|(v.C&(v.A^v.B))]}];
+GAMEFN.atelier=(m,g)=>{
+  let st={lv:0,ty:[],val:{A:0,B:0,C:0},msg:''};
+  const load=i=>{st.lv=i;st.ty=ATL[i].sl.map(()=>null);st.val={A:0,B:0,C:0};st.msg=''};load(Math.min(S.games.atelier||0,ATL.length-1));
+  const run=(L,ty,val)=>{const o=[];L.sl.forEach((s,k)=>{const x=s.i.map(src=>typeof src==='number'?o[src]:val[src]);o.push(ty[k]?GF[ty[k]](x[0],x[1]):0)});return o};
+  const draw=()=>{const L=ATL[st.lv],o=run(L,st.ty,st.val),Y={},n=L.ins.length;
+    L.ins.forEach((nm,i)=>{Y[nm]=n===2?(i?170:70):50+i*95});
+    let s='';
+    L.ins.forEach(nm=>{const y=Y[nm],v=st.val[nm];s+=`<g data-in="${nm}" style="cursor:pointer"><rect class="g${v?' gy':''}" x="14" y="${y-22}" width="56" height="44" rx="8"/>`+TX(42,y+7,v,{a:'middle',c:v?'by':'bv',s:20})+TX(42,y-28,nm,{a:'middle',c:'tt'})+`</g>`});
+    const G=L.sl.map((sl,k)=>{const t=st.ty[k];return t?GATE(t,sl.x,sl.y,o[k]):{s:`<rect class="slot" x="${sl.x}" y="${sl.y-24}" width="52" height="48" rx="8"/>`+TX(sl.x+26,sl.y+7,'?',{a:'middle',c:'yl',s:22}),a:[sl.x,sl.y-11],b:[sl.x,sl.y+11],o:[sl.x+52,sl.y]}});
+    L.sl.forEach((sl,k)=>{sl.i.forEach((src,j)=>{const p=typeof src==='number'?G[src].o:[70,Y[src]],v=typeof src==='number'?o[src]:st.val[src],q=j?G[k].b:G[k].a;s+=W0(elbow(p,q,j),v)})});
+    L.out.forEach(([nm,k],i)=>{const p=G[k].o,y=L.out.length>1?[80,190][i]:G[k].o[1];s+=W0([p,[560,p[1]],[560,y],[588,y]],o[k])+LED(604,y,o[k])+TX(604,y+32,nm,{a:'middle',c:o[k]?'yl':'pin'})});
+    G.forEach((gg,k)=>{const sl=L.sl[k];s+=gg.s+`<rect class="hit" data-sl="${k}" x="${sl.x-8}" y="${sl.y-30}" width="76" height="60"/>`+TX(sl.x+26,sl.y-32,st.ty[k]||'à choisir',{a:'middle',c:'tiny'})});
+    const done=S.games.atelier||0;
+    m.innerHTML=gameHead(g)+`<div class="tabs">${ATL.map((l,i)=>`<button data-lv="${i}" class="${i===st.lv?'on':''}">${i<done?'✔ ':''}${i+1}</button>`).join('')}</div>
+    <div class="card schema"><div class="row"><span class="chip p">Niveau ${st.lv+1}/${ATL.length}</span><h3 style="margin:0">${L.t}</h3></div><p>${L.d}</p>${SV(660,260,s,'Circuit à réparer')}
+    <p class="mut sm">Clique sur une porte pour changer son type${L.allow?' (ici : '+L.allow.join(' ou ')+')':''}. Clique sur A, B${n>2?', C':''} pour tester. Les fils jaunes sont à 1.</p>
+    <div class="row"><button class="btn g" id="chk">⚡ Tester toutes les combinaisons</button><button class="btn ghost" id="rz">Tout effacer</button></div>${st.msg}</div>`;
+    bindBack();
+    $$('[data-lv]').forEach(b=>b.onclick=()=>{load(+b.dataset.lv);draw()});
+    $$('[data-in]').forEach(b=>b.onclick=()=>{st.val[b.dataset.in]^=1;draw()});
+    $$('[data-sl]').forEach(b=>b.onclick=()=>{const k=+b.dataset.sl,al=L.allow||['ET','OU','XOR','NAND','NOR'],c=st.ty[k];st.ty[k]=al[(al.indexOf(c)+1)%al.length];st.msg='';draw()});
+    $('#rz').onclick=()=>{load(st.lv);draw()};
+    $('#chk').onclick=()=>{let ok=true,rows='';for(let c=0;c<2**n;c++){const v={};L.ins.forEach((nm,i)=>v[nm]=c>>(n-1-i)&1);const oo=run(L,st.ty,v);const res=L.out.map(([nm,k],j)=>[L.tg[j](v),oo[k]]);const good=res.every(([a,b])=>a===b);if(!good)ok=false;
+        rows+=`<tr><td>${L.ins.map(nm=>v[nm]).join(' ')}</td><td>${res.map(r=>r[0]).join(' ')}</td><td style="color:${good?'var(--grn)':'var(--red)'}">${res.map(r=>r[1]).join(' ')} ${good?'✔':'✘'}</td></tr>`}
+      st.msg=`<div class="why ${ok?'':'bad'}"><b>${ok?'⚡ Circuit réparé !':'Pas encore : regarde les lignes en rouge.'}</b></div><div class="tw"><table class="t"><tr><th>${L.ins.join(' ')}</th><th>Attendu (${L.out.map(x=>x[0]).join(', ')})</th><th>Ton circuit</th></tr>${rows}</table></div>`;
+      if(ok&&st.lv+1>(S.games.atelier||0)){S.games.atelier=st.lv+1;addXp(25+st.lv*10,'Atelier niveau '+(st.lv+1))}
+      if(ok&&st.lv<ATL.length-1)st.msg+=`<button class="btn b" id="nxl">Niveau ${st.lv+2} →</button>`;
+      draw();if($('#nxl'))$('#nxl').onclick=()=>{load(st.lv+1);draw()}};
+  };
+  draw()};
+
+/* --- Le feu tricolore (3 bascules D) --- */
+const FEU=[
+{t:"Le vrai feu",d:"Départ : rouge allumé (Q0 = 1). Câble les entrées D pour obtenir rouge → vert → orange → rouge…, un seul feu à la fois.",start:[1,0,0],ok:seq=>{const want=['100','001','010','100'];return want.every((w,i)=>seq[i]===w)}},
+{t:"Le clignotant orange",d:"Départ : tout éteint. L'orange doit clignoter (allumé, éteint, allumé…) et les deux autres rester éteints.",start:[0,0,0],ok:seq=>seq.slice(0,6).every((w,i)=>w===(i%2?'010':'000'))},
+{t:"Compteur Johnson 3 bits",d:"Départ : 000. Fabrique un compteur Johnson : 6 états différents avant de revenir à 000 (Q̄ de la dernière bascule revient au début).",start:[0,0,0],ok:seq=>new Set(seq.slice(0,6)).size===6&&seq[6]==='000'}];
+const SRC=['Q0','Q1','Q2','Q̄0','Q̄1','Q̄2','0','1'];
+GAMEFN.feu=(m,g)=>{
+  let st={lv:Math.min(S.games.feu||0,FEU.length-1),d:['0','0','0'],q:[0,0,0],seq:[],run:false,msg:''};
+  const val=(src,q)=>src==='0'?0:src==='1'?1:src[0]==='Q'&&src.length===2?q[+src[1]]:1-q[+src.slice(-1)];
+  const nxt=q=>st.d.map(s=>val(s,q));
+  const draw=()=>{const L=FEU[st.lv],q=st.q;
+    let s=`<rect x="30" y="20" width="90" height="230" rx="18" fill="#0a0a0a" stroke="#2b4360" stroke-width="3"/>`;
+    [['#ff3b3b',0],['#ff9f1c',1],['#2bff88',2]].forEach(([c,i],k)=>{const y=62+k*72;s+=`<circle cx="75" cy="${y}" r="26" fill="${q[i]?c:'#1a1a1a'}" ${q[i]?`style="filter:drop-shadow(0 0 14px ${c})"`:''}/>`});
+    s+=TX(75,272,'Q0 · Q1 · Q2',{a:'middle',c:'tiny'});
+    [0,1,2].forEach(i=>{const x=200+i*150;s+=FF(x,70,100,100,'D'+i,[['D',30],['C',70,'r']],[['Q'+i,30]],null,null,q[i]);s+=TX(x+50,58,['rouge','orange','vert'][i],{a:'middle',c:q[i]?'yl':'pin'});
+      s+=W0([[x-40,100],[x,100]],val(st.d[i],q))+TX(x-20,90,st.d[i],{a:'middle',c:'yl',s:15});s+=WR([[x-20,220],[x-20,140],[x,140]],st.run)});
+    s+=WR([[170,220],[640,220]],st.run)+TX(176,240,'H commune',{c:'tiny'});
+    m.innerHTML=gameHead(g)+`<div class="tabs">${FEU.map((l,i)=>`<button data-lv="${i}" class="${i===st.lv?'on':''}">${i<(S.games.feu||0)?'✔ ':''}${i+1}</button>`).join('')}</div>
+    <div class="card schema"><div class="row"><span class="chip p">Niveau ${st.lv+1}/${FEU.length}</span><h3 style="margin:0">${L.t}</h3></div><p>${L.d}</p>${SV(660,285,s,'Feu tricolore à bascules D')}
+    ${[0,1,2].map(i=>`<div class="row sm" style="margin:6px 0"><b style="width:3.2em">D${i} =</b>${SRC.map(x=>`<button class="chip ${st.d[i]===x?'p':''}" data-d="${i}" data-s="${x}" style="cursor:pointer;min-height:34px">${x}</button>`).join('')}</div>`).join('')}
+    <div class="row" style="margin-top:10px"><button class="btn g" id="go">▶ Lancer l'horloge</button></div>${st.seq.length?`<div class="log" style="margin-top:10px">Q0 Q1 Q2 : ${st.seq.join(' → ')}</div>`:''}${st.msg}</div>`;
+    bindBack();$$('[data-lv]').forEach(b=>b.onclick=()=>{st.lv=+b.dataset.lv;st.d=['0','0','0'];st.q=FEU[st.lv].start.slice();st.seq=[];st.msg='';draw()});
+    $$('[data-d]').forEach(b=>b.onclick=()=>{if(st.run)return;st.d[+b.dataset.d]=b.dataset.s;st.seq=[];st.msg='';st.q=L.start.slice();draw()});
+    $('#go').onclick=()=>{if(st.run)return;st.run=true;st.q=L.start.slice();st.seq=[st.q.join('')];st.msg='';let k=0;
+      const iv=setInterval(()=>{st.q=nxt(st.q);st.seq.push(st.q.join(''));k++;draw();if(k>=7){clearInterval(iv);cleanup=null;st.run=false;const ok=L.ok(st.seq);
+        st.msg=`<div class="why ${ok?'':'bad'}"><b>${ok?'🚦 Ça marche !':'Pas encore.'}</b> ${ok?'Ta séquence est la bonne.':'Regarde la séquence obtenue et compare avec l\'objectif. Rappel : au front, Q prend la valeur de D.'}</div>`;
+        if(ok&&st.lv+1>(S.games.feu||0)){S.games.feu=st.lv+1;addXp(35+st.lv*10,'Feu niveau '+(st.lv+1))}draw()}},650);
+      cleanup=()=>{clearInterval(iv);st.run=false};draw()};
+  };
+  st.q=FEU[st.lv].start.slice();draw()};
+
+/* --- Trace le chronogramme --- */
+GAMEFN.chrono=(m,g)=>{
+  let st={round:1,score:0,mk:null,pl:[],checked:false};
+  const newR=()=>{const D=R()<.4,P=8,J=[],K=[],Dv=[];for(let p=0;p<P;p++){J.push(ri(R,0,1));K.push(ri(R,0,1));Dv.push(ri(R,0,1))}
+    let q=0;const Q=[];for(let p=0;p<P;p++){q=D?Dv[p]:J[p]&&K[p]?1-q:J[p]?1:K[p]?0:q;Q.push(q)}st.mk={D,J,K,Dv,Q};st.pl=Array(P).fill(0);st.checked=false};newR();
+  const draw=()=>{
+    if(st.round>3){m.innerHTML=gameHead(g)+endGame(g,st.score,st.score*2,st.score+' / 24 segments justes');bindBack();$('#again').onclick=()=>GAMEFN.chrono(m,g);return}
+    const M=st.mk,n=16,x0=70,w=560,stp=w/n,H=[],rows=[];for(let i=0;i<n;i++)H.push(i%2===0?1:0);
+    const ex=a=>a.flatMap(v=>[v,v]);rows.push({l:'H',v:H});if(M.D)rows.push({l:'D',v:ex(M.Dv).slice(0,n)});else{rows.push({l:'J',v:ex(M.J)});rows.push({l:'K',v:ex(M.K)})}
+    const Qp=[0].concat(st.pl.flatMap((v,p)=>p<7?[v,v]:[v]));rows.push({l:'Q',v:Qp,y:1});
+    let s=CHR(x0,20,w,rows,n,{marks:[1,3,5,7,9,11,13,15]});
+    const yq=20+(rows.length-1)*34;
+    st.pl.forEach((v,p)=>{const x=x0+(2*p+1)*stp,wd=(p<7?2:1)*stp,bad=st.checked&&v!==M.Q[p];s+=`<rect class="hit" data-p="${p}" x="${x}" y="${yq}" width="${wd}" height="34" style="${bad?'fill:rgba(255,77,77,.25)':''}"/>`;
+      if(st.checked&&bad){const y0=yq+27,yy=y0-M.Q[p]*19;s+=`<path d="M${x} ${yy}H${x+wd}" stroke="#3dff9a" stroke-width="2" stroke-dasharray="5 4"/>`}});
+    m.innerHTML=gameHead(g)+`<div class="card schema"><div class="row"><span class="chip p">Chronogramme ${st.round}/3</span><span class="chip g">Score ${st.score}</span><span class="chip b">Bascule ${M.D?'D':'JK'} · front descendant</span></div>
+    <p>Clique sur chaque morceau de la ligne <b style="color:var(--pink)">Q</b> (entre deux traits jaunes) pour le mettre à 0 ou à 1. Au départ, Q = 0.</p>${SV(660,40+rows.length*34,s,'Chronogramme à compléter')}
+    <div class="row" style="margin-top:10px">${st.checked?'<button class="btn b" id="nx">Suivant →</button>':'<button class="btn g" id="ok">Vérifier</button>'}</div>
+    ${st.checked?`<div class="why">${M.D?'Bascule D : à chaque front, Q prend la valeur de D juste avant le front.':'JK : 00 mémoire, 01 RESET, 10 SET, 11 TOGGLE. On lit J et K juste avant chaque front.'} Les pointillés verts montrent la bonne valeur là où tu t'es trompé.</div>`:''}</div>`;
+    bindBack();
+    if(!st.checked)$$('[data-p]').forEach(b=>b.onclick=()=>{st.pl[+b.dataset.p]^=1;draw()});
+    if($('#ok'))$('#ok').onclick=()=>{st.checked=true;const good=st.pl.filter((v,p)=>v===M.Q[p]).length;st.score+=good;toast(`${good}/8 segments justes`);draw()};
+    if($('#nx'))$('#nx').onclick=()=>{st.round++;newR();draw()};
+  };
   draw()};
 
 /* ================= routage ================= */

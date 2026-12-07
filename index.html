@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Élec Quest Haute Tension</title>
+<meta name="claude:search" content="Jeu de révision d'électronique numérique au style électricien néon (haute tension, circuit imprimé, tableau électrique) : fiches de cours des chapitres 1 à 9, jeux éducatifs (portes logiques, bascules, compteurs, registres, PORTB), 50 QCM blancs chronométrés avec correction expliquée, XP, niveaux et badges. Couvre bases du numérique, circuits combinatoires, codage, multiplexeurs, bascules, registres, compteurs et microcontrôleurs AVR.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#05080e">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Exo+2:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: un jeu de révision, énergique mais lisible ; IDEA: un banc de test néon, des LED et des signaux carrés
+   PICTURE: chaque jeu est un petit circuit qu'on manipule (interrupteurs, LED, cases de registre)
+   COLOUR+TYPE: nuit violette, néons rose / cyan / vert, comme C Quest Néon ; police système
+   LAYOUT: barre du haut avec niveau et XP, contenu centré, navigation en bas sur mobile et à gauche sur grand écran */
+:root{--bg:#05080e;--bg2:#0a1019;--card:#0e1622;--card2:#132031;--line:#22354d;--txt:#eaf4ff;--mut:#8ea3bd;--pink:#ffd60a;--blue:#2ee6ff;--red:#ff4d4d;--vio:#3b82f6;--grn:#3dff9a;--amb:#ff9f43;--cu:#ff9f43;--glow-p:0 0 18px rgba(255,214,10,.45);--glow-b:0 0 18px rgba(46,230,255,.42);--r:14px;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:radial-gradient(1000px 500px at 90% -10%,rgba(255,214,10,.10),transparent 60%),radial-gradient(900px 500px at -5% 25%,rgba(46,230,255,.10),transparent 60%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cg fill='none' stroke='%232ee6ff' stroke-opacity='.07' stroke-width='2'%3E%3Cpath d='M0 40h50l20 20h40l20-20h30M40 160v-50l20-20v-30M120 0v30l-20 20H70M160 120h-40l-20 20v20'/%3E%3C/g%3E%3Cg fill='%232ee6ff' fill-opacity='.12'%3E%3Ccircle cx='50' cy='40' r='4'/%3E%3Ccircle cx='60' cy='60' r='4'/%3E%3Ccircle cx='120' cy='30' r='4'/%3E%3Ccircle cx='120' cy='120' r='4'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(rgba(46,230,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(46,230,255,.035) 1px,transparent 1px),var(--bg);background-size:auto,auto,160px 160px,32px 32px,32px 32px,auto;color:var(--txt);font:15px/1.55 "Exo 2",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right));padding-bottom:90px;overflow-x:clip}
+code,.mono{font-family:ui-monospace,"Cascadia Code",Consolas,Menlo,monospace}
+h1,h2,h3{line-height:1.2;margin:0 0 .5em;text-wrap:balance}h1{font-size:1.6rem}h2{font-size:1.2rem}h3{font-size:1.02rem}
+.wrap{max-width:1060px;margin:0 auto}
+button{font:inherit;color:inherit}button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:20;background:rgba(10,10,20,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin:0 calc(-1*max(16px,env(safe-area-inset-left)));padding:10px max(16px,env(safe-area-inset-left));padding-top:max(10px,env(safe-area-inset-top))}
+.top .in{max-width:1060px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.logo{font-weight:800;letter-spacing:.5px;font-size:1.05rem;white-space:nowrap}.logo b{color:var(--pink);text-shadow:var(--glow-p)}.logo i{font-style:normal;color:var(--blue);text-shadow:var(--glow-b)}
+.lvl{flex:1;display:flex;align-items:center;gap:10px;justify-content:flex-end}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:.8rem;white-space:nowrap}
+.chip.p{border-color:var(--pink);color:var(--pink);box-shadow:var(--glow-p)}.chip.b{border-color:var(--blue);color:var(--blue)}.chip.g{border-color:var(--grn);color:var(--grn)}.chip.a{border-color:var(--amb);color:var(--amb)}.chip.r{border-color:var(--red);color:var(--red)}
+.xpbar{flex:1;max-width:240px;min-width:70px}
+.bar{height:10px;border-radius:99px;background:#0b0b1a;border:1px solid var(--line);overflow:hidden}.bar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--pink),var(--vio),var(--blue));box-shadow:0 0 12px rgba(168,85,247,.6);transition:width .5s}.bar.g>i{background:linear-gradient(90deg,var(--blue),var(--grn))}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(12,12,26,.95);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-left)) max(6px,env(safe-area-inset-bottom))}
+nav .in{max-width:1060px;margin:0 auto;display:flex;gap:2px}
+nav a{flex:1;color:var(--mut);font-size:.7rem;padding:6px 2px;border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:1px;text-decoration:none;min-height:48px;justify-content:center}
+nav a span{font-size:1.2rem;line-height:1.1}nav a.on{color:var(--txt);background:var(--card2);box-shadow:inset 0 -2px 0 var(--pink)}
+@media(min-width:900px){body{padding-bottom:24px}nav{top:57px;bottom:0;right:auto;width:150px;border-top:0;border-right:1px solid var(--line);padding:14px 8px}nav .in{flex-direction:column;gap:4px}nav a{flex:0 0 auto;flex-direction:row;font-size:.92rem;gap:10px;padding:10px 12px;justify-content:flex-start;min-height:0}nav a.on{box-shadow:inset 3px 0 0 var(--pink)}main.wrap{margin-left:max(160px,calc(50vw - 530px + 150px))}.top .in{max-width:none}}
+@media(max-width:560px){h1{font-size:1.35rem}.logo span:not(.bolt){display:none}.xpbar{display:none}}
+</style>
+<header class="top"><div class="in"><div class="logo"><span class="bolt">⚡</span><b>ÉLEC</b> <i>QUEST</i> <span style="color:var(--mut);font-weight:500;font-size:.85rem">· Électronique numérique ING1</span></div><div class="lvl" id="lvl"></div></div></header>
+
+<style>
+.card{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:12px 0}
+.card.glow{border-color:rgba(255,46,151,.5);box-shadow:var(--glow-p)}.card.glowb{border-color:rgba(34,211,255,.5);box-shadow:var(--glow-b)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}.grid .card{margin:0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{flex:1}.mut{color:var(--mut)}.sm{font-size:.86rem}
+.btn{font:inherit;font-weight:700;border:1px solid var(--pink);background:linear-gradient(180deg,rgba(255,46,151,.28),rgba(255,46,151,.12));color:#fff;padding:10px 16px;border-radius:11px;cursor:pointer;box-shadow:var(--glow-p);min-height:44px}
+.btn:hover{filter:brightness(1.2)}.btn.b{border-color:var(--blue);background:linear-gradient(180deg,rgba(34,211,255,.25),rgba(34,211,255,.08));box-shadow:var(--glow-b)}.btn.g{border-color:var(--grn);background:linear-gradient(180deg,rgba(61,255,154,.22),rgba(61,255,154,.07));box-shadow:0 0 14px rgba(61,255,154,.3)}.btn.ghost{background:transparent;border-color:var(--line);box-shadow:none;font-weight:600}.btn:disabled{opacity:.4;cursor:not-allowed;filter:none}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}.tabs button{font-size:.86rem;background:var(--card);border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:6px 13px;cursor:pointer;min-height:38px}.tabs button.on{color:#fff;border-color:var(--blue);box-shadow:var(--glow-b)}
+.md ul{margin:.4em 0;padding-left:1.25em}.md li{margin:.35em 0}.md b{color:#fff}code{background:#0b0b1e;border:1px solid var(--line);border-radius:6px;padding:0 5px;color:#ffb3d9;font-size:.9em;overflow-wrap:anywhere}
+table.t{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.88rem}.tw{overflow-x:auto}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}table.t th{background:var(--card2);color:var(--blue)}
+.opt{display:flex;gap:8px;width:100%;text-align:left;color:var(--txt);background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:11px 14px;margin:8px 0;cursor:pointer;min-height:46px;align-items:flex-start}
+.opt:hover:not(:disabled){border-color:var(--blue);box-shadow:var(--glow-b)}.opt:disabled{cursor:default}
+.opt kbd{flex:none;display:inline-block;min-width:22px;text-align:center;background:#0b0b1e;border:1px solid var(--line);border-radius:6px;font-size:.8rem;color:var(--mut)}
+.opt.sel{border-color:var(--blue);background:rgba(34,211,255,.12)}.opt.ok{border-color:var(--grn);background:rgba(61,255,154,.12);box-shadow:0 0 14px rgba(61,255,154,.3)}.opt.ko{border-color:var(--red);background:rgba(255,77,109,.14)}
+.why{border-left:3px solid var(--blue);background:rgba(34,211,255,.07);padding:8px 12px;border-radius:0 10px 10px 0;margin:10px 0}.why.bad{border-color:var(--red);background:rgba(255,77,109,.08)}
+.ring{--v:0;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c,var(--pink)) calc(var(--v)*1%),#0b0b1a 0);position:relative;flex:none}.ring::after{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--card)}.ring b{position:relative;z-index:1;font-size:1.25rem}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:1.45rem;color:var(--blue);text-shadow:var(--glow-b)}.timer.warn{color:var(--amb)}.timer.bad{color:var(--red);text-shadow:0 0 16px rgba(255,77,109,.8);animation:pulse 1s infinite}@keyframes pulse{50%{opacity:.55}}
+.stick{position:sticky;top:58px;z-index:15;background:rgba(10,10,20,.93);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:12px;padding:8px 14px;margin:8px 0}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:100px;z-index:60;background:var(--card2);border:1px solid var(--pink);box-shadow:var(--glow-p);padding:9px 16px;border-radius:999px;font-weight:700;animation:up .4s;white-space:nowrap}@keyframes up{from{opacity:0;transform:translate(-50%,14px)}}
+.levelup{position:fixed;inset:0;z-index:70;background:rgba(5,5,12,.9);display:grid;place-items:center;text-align:center;padding:20px}.levelup h1{font-size:2.4rem;color:var(--pink);text-shadow:var(--glow-p)}
+.badge{display:flex;gap:10px;align-items:center}.badge .i{font-size:1.6rem;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--card2);border:1px solid var(--line);flex:none}.badge.off{opacity:.35;filter:grayscale(1)}.badge.on .i{border-color:var(--amb);box-shadow:0 0 14px rgba(255,209,102,.4)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.sw{width:64px;height:64px;border-radius:14px;border:2px solid var(--line);background:#0b0b1e;font-weight:800;font-size:1.3rem;cursor:pointer;display:grid;place-items:center}.sw.on{border-color:var(--grn);color:var(--grn);box-shadow:0 0 16px rgba(61,255,154,.45)}
+.sw small{display:block;font-size:.65rem;color:var(--mut);font-weight:600}
+.led{width:54px;height:54px;border-radius:50%;border:2px solid var(--line);background:#1a0b12;display:grid;place-items:center;font-weight:800}.led.on{background:radial-gradient(circle at 35% 35%,#fff,var(--pink) 45%,#7a0040);box-shadow:0 0 26px var(--pink);color:#fff;border-color:var(--pink)}
+.cells{display:flex;gap:6px;flex-wrap:wrap}.cell{width:48px;height:56px;border-radius:10px;border:2px solid var(--line);background:#0b0b1e;display:grid;place-items:center;font:800 1.2rem ui-monospace,monospace;cursor:pointer}.cell.on{border-color:var(--blue);color:var(--blue);box-shadow:var(--glow-b)}
+.cell small{display:block;font:600 .62rem system-ui;color:var(--mut)}
+.big{font-size:2rem;font-weight:800;font-variant-numeric:tabular-nums}
+input.ans{background:#07070f;color:var(--grn);border:1px solid var(--blue);border-radius:10px;padding:10px 12px;font:700 1.15rem ui-monospace,monospace;width:100%;max-width:280px}
+input.ans:focus{outline:none;border-color:var(--pink);box-shadow:var(--glow-p)}
+.step{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}.step:first-child{border-top:0}.step .n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--blue);color:var(--blue);font-weight:800}.step.done .n{border-color:var(--grn);color:var(--grn);box-shadow:0 0 10px rgba(61,255,154,.4)}
+.log{font:.85rem/1.6 ui-monospace,monospace;background:#07070f;border:1px solid var(--line);border-radius:10px;padding:8px 12px;max-height:150px;overflow:auto;color:#7dffb3}
+</style>
+<style>
+/* DA électricien : tableau électrique, haute tension, circuit imprimé */
+h1,h2,h3,.logo,.btn,.chip,.timer,.big,nav a,.tabs button{font-family:Rajdhani,"Exo 2",system-ui,sans-serif;letter-spacing:.02em}
+h1{font-size:1.75rem;font-weight:700}h2{font-weight:700}h3{font-weight:700;font-size:1.1rem}
+.logo{display:flex;align-items:center;gap:6px;font-size:1.25rem}.logo b{color:var(--pink)}.logo i{color:var(--blue)}
+.bolt{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;background:#111;border:2px solid var(--pink);box-shadow:var(--glow-p);font-size:1rem;animation:flick 4s infinite}
+@keyframes flick{0%,92%,100%{opacity:1}93%{opacity:.3}95%{opacity:1}96%{opacity:.5}}
+.card{position:relative;background:linear-gradient(180deg,#101a28,#0a111b);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.card::before,.card::after{content:"";position:absolute;top:8px;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#8da2bb,#2a3a4f);box-shadow:inset 0 0 0 1px #0006}
+.card::before{left:8px}.card::after{right:8px}
+.card.glow{border-color:rgba(255,214,10,.55);box-shadow:var(--glow-p);padding-top:26px}
+.card.glow>.hz{position:absolute;left:0;right:0;top:0;height:10px;border-radius:var(--r) var(--r) 0 0;background:repeating-linear-gradient(-45deg,var(--pink) 0 12px,#111 12px 24px);opacity:.9}
+.btn{border-color:var(--pink);background:linear-gradient(180deg,rgba(255,214,10,.22),rgba(255,214,10,.06));text-transform:uppercase;font-size:.95rem}
+.btn.b{text-transform:uppercase}.btn.g{text-transform:uppercase}.btn.ghost{text-transform:none;font-size:1rem}
+.bar{height:12px;border-radius:4px;border:1px solid #2b4360;background:#060b12}
+.bar>i{border-radius:2px;background:repeating-linear-gradient(90deg,var(--pink) 0 10px,transparent 10px 13px),linear-gradient(90deg,var(--pink),var(--blue));background-blend-mode:normal;box-shadow:0 0 12px rgba(255,214,10,.55)}
+.bar.g>i{background:repeating-linear-gradient(90deg,var(--grn) 0 10px,transparent 10px 13px)}
+.chip.p{background:#1a1503}.tabs button.on{border-color:var(--pink);box-shadow:var(--glow-p);color:var(--pink)}
+nav{background:rgba(6,10,16,.96)}nav a.on{color:var(--pink);box-shadow:inset 0 -2px 0 var(--pink);background:#141a10}
+@media(min-width:900px){nav a.on{box-shadow:inset 3px 0 0 var(--pink)}}
+.ring{background:conic-gradient(var(--c,var(--pink)) calc(var(--v)*1%),#0b1320 0)}
+.ring::after{background:#0d1521;box-shadow:inset 0 0 0 2px #1c2c40}
+.levelup{background:radial-gradient(circle,rgba(255,214,10,.18),rgba(3,5,9,.94) 60%)}.levelup h1{color:var(--pink);font-size:2.6rem;animation:flick 1.2s 2}
+.sw{border-radius:10px;background:linear-gradient(180deg,#1b2635,#0b121c);box-shadow:inset 0 -6px 0 #0006}.sw.on{background:linear-gradient(180deg,#123224,#0b1a14);box-shadow:inset 0 6px 0 #0006,0 0 16px rgba(61,255,154,.45)}
+.led{background:radial-gradient(circle at 35% 35%,#3a2f0a,#120e02)}.led.on{background:radial-gradient(circle at 35% 35%,#fff,var(--pink) 45%,#7a5a00);box-shadow:0 0 28px var(--pink);border-color:var(--pink);color:#111}
+.cell.on{border-color:var(--blue);color:var(--blue)}
+.hv{display:grid;place-items:center;flex:none;width:96px}
+.hv svg{width:88px;height:80px;filter:drop-shadow(0 0 10px rgba(255,214,10,.5))}
+.toast{border-color:var(--pink)}
+@media(max-width:560px){.hv{width:52px}.hv svg{width:50px;height:46px}.card.glow h1{font-size:1.25rem}.card.glow .ring{width:70px;height:70px}.card.glow .ring b{font-size:1rem}.card.glow .ring::after{inset:7px}}
+</style>
+<main class="wrap" id="main"></main>
+<nav><div class="in" id="nav"></div></nav>
+<div id="fx"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='elecquest-v1';
+const blank=()=>({xp:0,scores:{},errs:[],fiches:{},games:{},badges:{},count:{q:0,ok:0},exams:0,day:'',streak:0,fixed:0});
+let S=blank();try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(blank(),JSON.parse(raw))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const CH={num:'Bases du numérique',comb:'Circuits combinatoires',cod:'Codage et décodage',mux:'Multiplexeurs',bas:'Verrous et bascules',reg:'Registres à décalage',asy:'Compteurs asynchrones',syn:'Compteurs synchrones',mic:'Microcontrôleurs AVR'};
+const CHK=Object.keys(CH),CHN=c=>'Ch. '+(CHK.indexOf(c)+1);
+const SUP='⁰¹²³⁴⁵⁶⁷⁸⁹',sup=n=>String(n).split('').map(d=>SUP[d]).join('');
+function rng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const ri=(r,a,b)=>a+Math.floor(r()*(b-a+1));
+const pick=(r,a)=>a[Math.floor(r()*a.length)];
+function shuf(r,a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const bin=(v,n)=>v.toString(2).padStart(n,'0');
+const b8=v=>{const s=bin(v&255,8);return s.slice(0,4)+' '+s.slice(4)};
+const hx=v=>'0x'+(v&255).toString(16).toUpperCase().padStart(2,'0');
+const fr=x=>String(Math.round(x*10)/10).replace('.',',');
+const R=rng(Date.now()%1e9);
+const ymd=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+
+/* ================= FICHES (1 par chapitre) ================= */
+const T=(head,rows)=>`<div class="tw"><table class="t"><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const FICHES={
+num:{t:'Les bases du numérique',p:[
+"Un nombre = somme de puissances de la base. Binaire : poids 1, 2, 4, 8, 16, 32, 64, 128. Un <b>octet = 8 bits</b>, de 0 à 255 (2⁸ = 256 valeurs).",
+"<b>Hexadécimal</b> : 0 à 9 puis A = 10 … F = 15. <b>1 chiffre hexa = 4 bits</b> : pour convertir, on coupe le binaire en paquets de 4 en partant de la droite.",
+"Décimal vers binaire : on enlève les plus grandes puissances de 2, ou on divise par 2 et on lit les restes de bas en haut.",
+"Addition : 0+0 = 0, 0+1 = 1, 1+1 = 10 (on pose 0, on retient 1). <b>Débordement</b> : le résultat ne tient plus sur le nombre de bits.",
+"<b>Complément à 2</b> (opposé) : on inverse tous les bits puis on ajoute 1. Sur 8 bits : de −128 à 127, bit de gauche à 1 = négatif. Soustraire = additionner l'opposé.",
+"<b>ASCII</b> (7 bits) : A = 0x41 (65), a = 0x61 (97), 0 = 0x30 (48).",
+"<b>Bit de parité</b> : parité paire = le nombre total de 1 est pair ; impaire = impair. Il détecte une erreur de transmission.",
+"<b>Code Gray</b> : un seul bit change entre deux nombres qui se suivent. Gray = n XOR (n décalé d'un rang à droite).",
+"<b>Boole</b> : A + A' = 1, A·A' = 0, A + 1 = 1, A·0 = 0, A + AB = A, A + A'B = A + B.",
+"<b>De Morgan</b> : (A + B)' = A'·B' et (A·B)' = A' + B'. On casse la barre, on change le signe."],
+tb:T(['Hexa','0','1','2','3','4','5','6','7','8','9','A','B','C','D','E','F'],[['Binaire','0000','0001','0010','0011','0100','0101','0110','0111','1000','1001','1010','1011','1100','1101','1110','1111']])},
+comb:{t:'Conception d\'un circuit combinatoire',p:[
+"La sortie d'un circuit combinatoire ne dépend que des entrées du moment (pas de mémoire).",
+"<b>Minterme</b> : produit de toutes les variables qui vaut 1 pour une seule ligne (variable à 0 = barrée). Ex. A'BC' vaut 1 seulement pour A=0, B=1, C=0.",
+"<b>SDP</b> (somme de produits) : on part des lignes où la sortie vaut 1. <b>PDS</b> (produit de sommes) : des lignes où elle vaut 0, variable à 1 barrée.",
+"<b>Karnaugh</b> : ordre 00, 01, 11, 10 (Gray). Groupes de 1, 2, 4, 8, 16 cases, les plus gros possible et le moins possible. Les bords se touchent. On garde les variables qui ne changent pas dans le groupe.",
+"<b>X (indifférent)</b> : une combinaison qui n'arrive jamais. On la compte comme 1 ou 0, selon ce qui agrandit les groupes. Elle n'a pas besoin d'être couverte.",
+"<b>Demi-additionneur</b> : S = A ⊕ B, C = A·B.",
+"<b>Additionneur complet</b> : S = A ⊕ B ⊕ Cin, Cout = AB + A·Cin + B·Cin. Deux demi-additionneurs et une porte OU. Pour n bits, on chaîne les retenues."],
+tb:T(['Porte','Écriture','Sortie à 1 quand…'],[['NON','A\'','A = 0'],['ET','A·B','A et B valent 1'],['OU','A + B','au moins une entrée vaut 1'],['NON-ET (NAND)','(A·B)\'','pas les deux à 1'],['NON-OU (NOR)','(A + B)\'','les deux valent 0'],['OU exclusif (XOR)','A ⊕ B','les entrées sont différentes']])+'<p class="mut sm">Le petit rond en sortie = inversion : NAND = ET puis NON.</p>'},
+cod:{t:'Codage et décodage',p:[
+"<b>Codeur</b> : 2ⁿ entrées, n sorties. Il donne en binaire le numéro de l'entrée active.",
+"<b>Décodeur</b> : n entrées, 2ⁿ sorties. Une seule sortie active à la fois : celle dont le numéro est écrit sur les entrées. Un décodeur 3 vers 8 a 3 entrées et 8 sorties.",
+"<b>Codeur prioritaire</b> : si plusieurs entrées sont actives, il code celle de plus forte priorité (poids fort) et ajoute une sortie qui signale qu'aucune entrée n'est active.",
+"<b>Transcodeur</b> : passe d'un code à un autre (binaire vers Gray, BCD vers 7 segments).",
+"Binaire vers Gray (4 bits) : G3 = B3, G2 = B3 ⊕ B2, G1 = B2 ⊕ B1, G0 = B1 ⊕ B0.",
+"<b>BCD</b> : chaque chiffre décimal est codé sur 4 bits (de 0000 à 1001).",
+"<b>Afficheur 7 segments</b> : 7 LED nommées a à g. Le 8 allume les 7 segments, le 1 seulement b et c.",
+"<b>Portes universelles</b> : avec seulement des NAND (ou seulement des NOR) on fait tout. NON x = NAND(x, x). Une NAND dont les deux entrées sont reliées = un inverseur.",
+"En CMOS, une entrée de porte ne doit jamais rester en l'air : on la relie à la masse ou au +5 V."]},
+mux:{t:'Multiplexeurs et démultiplexeurs',p:[
+"<b>MUX</b> : 2ⁿ entrées de données, n bits de sélection, 1 sortie. Si la sélection vaut k, alors Y = Ik. Ex. <b>74HC151</b> (8 vers 1).",
+"MUX 2 vers 1 : Y = S'·I0 + S·I1. MUX 4 vers 1 : Y = S1'S0'·I0 + S1'S0·I1 + S1S0'·I2 + S1S0·I3.",
+"<b>DEMUX</b> : 1 entrée vers la sortie choisie parmi 2ⁿ. Ex. <b>74HC154</b> (1 vers 16). Avec la donnée fixée à 1, c'est un décodeur.",
+"Entrée de validation barrée (E̅) = active à 0 : à 1 le circuit est bloqué.",
+"Un MUX à n bits de sélection fabrique <b>n'importe quelle fonction de n variables</b> : variables sur la sélection, et 0 ou 1 sur chaque entrée selon la table de vérité. Avec n + 1 variables, la dernière va sur les entrées (D ou D').",
+"Datasheet : table « pin description », schéma logique, puis symbole IEC."]},
+bas:{t:'Verrous et bascules',p:[
+"<b>Combinatoire</b> : la sortie dépend des entrées du moment. <b>Séquentielle</b> : des entrées et de l'état d'avant (mémoire).",
+"<b>Verrou (latch)</b> : pas d'horloge, réagit au niveau. <b>Bascule (flip-flop)</b> : horloge, réagit au front (edge triggered). Les deux sont bistables.",
+"<b>Verrou D</b> : Val = 1, Q suit D. Val = 0, Q garde sa valeur.",
+"<b>Bascule D</b> : au front, Q = D. C'est une R-S synchrone avec un inverseur entre S et R. Le 4013 contient 2 bascules D.",
+"<b>Bascule T</b> = JK avec J = K = 1 : elle divise la fréquence par 2. JK inventée pour supprimer le cas interdit (Jack Kilby).",
+"Triangle sur C = front. <b>Rond devant le triangle = front descendant</b>. Détecteur de front montant : inverseur (retard) + ET. Descendant : NON-OU.",
+"<b>PRESET</b> force Q = 1, <b>CLEAR</b> force Q = 0, sans horloge (asynchrones, actifs à 0). On les met à 1 si on ne s'en sert pas.",
+"tPLH : sortie de bas vers haut, tPHL : de haut vers bas. 74HC74A : tPHL = 17 ns, fmax = 35 MHz.",
+"Consommation : P = Vcc × Icc. 5 V × 5 mA = 25 mW ; 10 bascules = 250 mW, I = 250 / 5 = 50 mA. SRAM = bascules, DRAM = condensateurs à rafraîchir.",
+"Chronogramme : à chaque front actif, lis les entrées juste <b>avant</b> le front, puis trace Q un peu après (retard)."],
+tb:T(['','Portes','Mémoire','SET','RESET','Interdit'],[['Verrou R-S','2 NON-OU','S=0 R=0','S=1 R=0','S=0 R=1','S=1 R=1'],['Verrou R̄-S̄','2 NON-ET','S̄=1 R̄=1','S̄=0 R̄=1','S̄=1 R̄=0','S̄=0 R̄=0']])+T(['J','K','Au front actif'],[['0','0','Mémoire (Q garde)'],['0','1','RESET (Q = 0)'],['1','0','SET (Q = 1)'],['1','1','TOGGLE (Q s\'inverse)']])},
+reg:{t:'Registres à décalage',p:[
+"Registre = bascules D synchrones à la suite. Capacité = nombre de bascules. Chaque bit avance d'un étage par front : 4 fronts pour aller de D0 à Q3.",
+"4 types : série/série, série/parallèle, parallèle/série, parallèle/parallèle.",
+"<b>74HC164</b> : 8 bits (SRG8), entrée série, sorties parallèles. A et B passent dans un ET. CLR̄ asynchrone actif à 0, horloge front montant.",
+"<b>74HC194</b> : 4 bits, universel bidirectionnel. MR̄ asynchrone. DSR (pin 2) pour décaler à droite, DSL (pin 7) à gauche. Notation IEC : 1D = donnée synchronisée par C1.",
+"<b>Johnson</b> : Q̄ de la dernière bascule revient sur D0, modulo <b>2n</b>. 4 bits : 0000, 1000, 1100, 1110, 1111, 0111, 0011, 0001.",
+"<b>Anneau</b> : Q de la dernière revient sur D0, modulo <b>n</b>. Départ 1000 grâce à un PRESET.",
+"Une JK devient une D si J = D et K = D'."],
+tb:T(['S1 S0','Mode du 74HC194'],[['0 0','Rien (hold)'],['0 1','Décalage à droite (Q0 vers Q3, entrée DSR)'],['1 0','Décalage à gauche (Q3 vers Q0, entrée DSL)'],['1 1','Chargement parallèle']])},
+asy:{t:'Compteurs asynchrones',p:[
+"<b>Seule la 1re bascule reçoit l'horloge</b>, chaque sortie sert d'horloge à la suivante (compteur à propagation). Bascules T : J = K = 1. CLR jamais en l'air.",
+"Modulo = 2ⁿ. Chaque bascule divise par 2 : <b>f sortie = f entrée / 2ⁿ</b>. QA = poids faible, change à chaque front.",
+"<b>Q vers l'horloge suivante = compte, Q̄ = décompte</b> (bascules sur front descendant).",
+"<b>Modulo N &lt; 2ⁿ</b> : on détecte l'état <b>N lui-même</b> avec une NAND sur les Q qui valent 1, reliée aux CLR. Mod 6 : 110 (QC et QB). Mod 10 : 1010 (QD et QB). L'état de R.A.Z. dure ≈ 30 ns.",
+"<b>74293</b> : CKA attaque QA (÷2), CKB attaque QB QC QD (÷8). QA sur CKB = modulo 16. R01 et R02 dans un ET : R.A.Z. quand les deux valent 1. Mod 14 = 1110 : il faut un ET externe.",
+"50 Hz → 1 Hz : modulo 10 puis modulo 5. 4518 = compteur BCD, 4511 = décodeur BCD vers 7 segments. Deux 4518 en cascade : de 0 à 99.",
+"Les retards s'additionnent : <b>fmax = 1 / (n × tpd)</b>. n bascules qui changent = n − 1 états parasites."]},
+syn:{t:'Compteurs synchrones',p:[
+"<b>Toutes les bascules ont la même horloge</b> (compteurs parallèles). Une bascule bascule quand toutes celles d'avant valent 1 : JD = KD = QC·QB·QA (retenue).",
+"Retenue parallèle : chaque ET prend directement les Q (plus rapide). Retenue série : ET en cascade (plus lent, portes à 2 entrées).",
+"<b>fmax = 1 / (tpd bascule + tpd porte)</b>. Ex. 40 + 27 = 67 ns → 14,9 MHz, contre 6,3 MHz en asynchrone 4 bits. On prend le plus long de tPLH et tPHL.",
+"Décompteur synchrone : les portes prennent les Q̄. Réversible : COMPTAGE = 1 compte, 0 décompte (74LS190, 74HC190).",
+"<b>Méthode</b> : diagramme des états → table des états suivants → table des transitions → Karnaugh (2n tableaux, X pour les états inutilisés) → équations → circuit.",
+"Astuce : monter à 1 → J = 1 ; descendre à 0 → K = 1 ; l'autre est toujours X. Un synchrone peut suivre n'importe quelle séquence (Gray, 1-2-5-7…)."],
+tb:T(['Qn → Qn+1','J','K'],[['0 → 0','0','X'],['0 → 1','1','X'],['1 → 0','X','1'],['1 → 1','X','0']])},
+mic:{t:'Microcontrôleurs AVR (ATmega328P)',p:[
+"Microcontrôleur = CPU + périphériques. <b>ATmega328P</b> : 16 MHz, 6 ADC 10 bits, 6 PWM (MLI), timers 1 × 16 bits + 2 × 8 bits + watchdog, 26 interruptions, UART, I2C (TWI), SPI.",
+"Arduino : alimentation USB 5 V, extérieure 7 à 12 V ou Vin. Nano : 4,5 × 1,8 cm, 7 g, puce USB CH340G. Boîtier DIP (TP) ou QFP (soudé en surface).",
+"CPU = <b>UC</b> (compteur ordinal PC = adresse de la prochaine instruction, registre d'instruction, décodeur, séquenceur) + <b>UAL</b> (accumulateurs, registre d'état : drapeaux C, Z, N, V).",
+"<b>Von Neumann</b> : une mémoire, un bus. <b>Harvard</b> : deux mémoires, deux bus. <b>AVR = Harvard + RISC</b>.",
+"CISC : jusqu'à 300 instructions. PIC : 35 instructions, 4 cycles. AVR : 131 instructions, 1 cycle. AVR 20 MHz = PIC 80 MHz. Atmel racheté par Microchip en 2016.",
+"UAL : C2 choisit logique ou arithmétique (MUX). Soustraction = A + B̄ + 1. UAL 32 bits = 32 UAL 1 bit en cascade.",
+"Pointeur : <code>int *p = &amp;v;</code> → p = adresse, *p = valeur. char 1 octet, int 2, long 4.",
+"Ports : <b>B = D8 à D13</b>, <b>C = A0 à A7</b>, <b>D = D0 à D7</b>. LED D13 = PB5. <b>DDR</b> = sens (1 = sortie), <b>PORT</b> = écrire (pull-up en entrée), <b>PIN</b> = lire.",
+"Registres au lieu de digitalWrite : 14 % plus compact, 11,2 fois plus rapide. && et || : tout ce qui n'est pas 0 est vrai."],
+tb:T(['But','Code'],[['Mettre le bit k à 1','<code>PORTB |= (1&lt;&lt;k);</code>'],['Mettre le bit k à 0','<code>PORTB &amp;= ~(1&lt;&lt;k);</code>'],['Inverser le bit k','<code>PORTB ^= (1&lt;&lt;k);</code>'],['Lire le bit k','<code>(PINB &amp; (1&lt;&lt;k)) &gt;&gt; k</code>'],['Bit k en sortie','<code>DDRB |= (1&lt;&lt;k);</code>']])}
+};
+
+/* ================= BANQUE ================= */
+const B=[
+['mux',"Quel est le rôle d'un multiplexeur ?","Choisir une entrée parmi plusieurs et l'envoyer sur une seule sortie",["Envoyer une entrée vers une sortie choisie parmi plusieurs","Compter les fronts d'horloge","Mémoriser un bit"],"Le MUX a 2ⁿ entrées et 1 sortie. Les n bits de sélection disent quelle entrée passe. L'inverse (1 entrée vers plusieurs sorties) est le démultiplexeur."],
+['mux',"Quel est le rôle d'un démultiplexeur ?","Envoyer une entrée vers une sortie choisie parmi plusieurs",["Choisir une entrée parmi plusieurs vers une seule sortie","Additionner deux nombres","Diviser la fréquence par 2"],"Le DEMUX redistribue une ligne vers plusieurs récepteurs : 1 entrée, 2ⁿ sorties, n bits de sélection."],
+['mux',"Le circuit 74HC151 est :","Un multiplexeur 8 vers 1",["Un démultiplexeur 1 vers 16","Un compteur asynchrone 4 bits","Un registre à décalage 8 bits"],"Le 74HC151 est le MUX 8 vers 1 du cours (3 bits de sélection). Le 74HC154 est le DEMUX 1 vers 16."],
+['mux',"Le circuit 74HC154 est :","Un démultiplexeur 1 vers 16",["Un multiplexeur 8 vers 1","Un registre universel 4 bits","Une double bascule D"],"74HC154 : 1 entrée, 16 sorties, 4 bits de sélection. C'est aussi un décodeur 4 vers 16."],
+['mux',"Un multiplexeur 2ⁿ vers 1 permet de réaliser :","N'importe quelle fonction logique de n variables",["Seulement des fonctions ET","Seulement des fonctions de 2 variables","Aucune fonction logique, il ne fait que transmettre"],"On branche les n variables sur la sélection et on met 0 ou 1 sur chaque entrée selon la table de vérité."],
+['mux',"Quelle est l'équation d'un multiplexeur 2 vers 1 (sélection S, entrées D0 et D1) ?","Y = S̄·D0 + S·D1",["Y = S·D0 + S̄·D1","Y = D0·D1","Y = S ⊕ D0"],"Si S = 0, S̄ = 1 et Y = D0. Si S = 1, Y = D1."],
+['mux',"L'entrée de validation Ē d'un multiplexeur vaut 1. Que se passe-t-il ?","Le circuit est bloqué, la sortie ne transmet rien",["La sortie recopie toujours D0","La sortie passe à 1","Le circuit fonctionne normalement"],"La barre veut dire active à 0. À 1, le circuit est désactivé."],
+['mux',"Un démultiplexeur dont l'entrée de donnée est fixée devient :","Un décodeur",["Un codeur prioritaire","Un compteur","Une bascule D"],"Avec la donnée fixée, une seule sortie est active à la fois, celle choisie par la sélection : c'est un décodeur."],
+['bas',"En logique combinatoire, la sortie à l'instant n dépend :","Uniquement des entrées à l'instant n",["Des entrées à l'instant n et de la sortie à n − 1","Uniquement de l'horloge","De la sortie à l'instant n − 1 seulement"],"Pas de mémoire en combinatoire. C'est la logique séquentielle qui tient compte de l'état d'avant."],
+['bas',"En logique séquentielle, la sortie à l'instant n dépend :","Des entrées à l'instant n et des sorties à l'instant n − 1",["Uniquement des entrées à l'instant n","Uniquement de la tension d'alimentation","Uniquement des sorties à n − 1"],"La logique séquentielle a de la mémoire : elle tient compte de l'état précédent."],
+['bas',"Qu'est-ce qui distingue une bascule d'un verrou ?","La bascule change d'état sur un front d'horloge, le verrou non",["La bascule a 3 états stables","Le verrou utilise une horloge","La bascule n'a pas de mémoire"],"Les deux sont bistables. Le verrou (latch) réagit au niveau, la bascule (flip-flop) a un détecteur de transitions."],
+['bas',"Le nom anglais du verrou est :","Latch",["Flip-flop","Shift register","Counter"],"Verrou = latch (contrôlé par niveau). Bascule = flip-flop (edge triggered)."],
+['bas',"Un verrou R-S classique est fait avec :","2 portes NON-OU",["2 portes NON-ET","2 portes XOR","1 porte ET et 1 inverseur"],"R-S actif à l'état haut : 2 NON-OU. Le R̄-S̄ actif à l'état bas : 2 NON-ET."],
+['bas',"Un verrou R̄-S̄ (actif à l'état bas) est fait avec :","2 portes NON-ET",["2 portes NON-OU","2 portes OU","2 inverseurs"],"Une NON-ET sort 1 dès qu'une entrée vaut 0, d'où l'activation à l'état bas."],
+['bas',"Combien d'états stables a un verrou ou une bascule ?","2",["1","3","4"],"Ce sont des bistables : SET (Q = 1) et RESET (Q = 0)."],
+['bas',"Verrou D, entrée Val = 1 :","Q recopie D",["Q garde sa valeur","Q passe à 0","Q s'inverse"],"Val = 1 : le verrou est transparent, Q suit D. Val = 0 : Q garde sa dernière valeur."],
+['bas',"Verrou D, entrée Val = 0 :","Q garde sa valeur",["Q recopie D","Q passe à 1","Condition non valide"],"Val = 0 : la bascule est inactive, elle mémorise."],
+['bas',"Bascule D synchrone, au front actif d'horloge :","Q prend la valeur de D",["Q s'inverse","Q passe à 0","Q garde sa valeur"],"Q(n+1) = D. Elle stocke un seul bit."],
+['bas',"Une bascule D, c'est en fait :","Une bascule R-S synchrone avec un inverseur entre S et R",["Une bascule JK avec J = K = 1","Deux verrous R-S en parallèle","Un multiplexeur 2 vers 1"],"Avec l'inverseur, S et R ne peuvent jamais valoir 1 en même temps : plus de cas interdit."],
+['bas',"Une bascule T est :","Une bascule JK avec J = K = 1",["Une bascule D avec D = 1","Une bascule JK avec J = K = 0","Un verrou R-S avec S = R = 1"],"J = K = 1 : mode TOGGLE, Q s'inverse à chaque front."],
+['bas',"Une bascule T divise la fréquence de l'horloge par :","2",["4","1","n, le nombre de bascules"],"Elle change à chaque front actif : il faut 2 fronts pour une période complète de Q."],
+['bas',"Sur le symbole d'une bascule, un petit rond devant le triangle de l'horloge veut dire :","Déclenchement sur front descendant",["Déclenchement sur front montant","Entrée asynchrone","Bascule inactive"],"Le triangle = déclenchement par front. Le rond = inversion, donc front descendant."],
+['bas',"Un détecteur de front montant se fait avec :","Un inverseur et une porte ET",["Un inverseur et une porte OU","Deux portes NON-OU","Une bascule D"],"L'inverseur crée un petit retard : H et H̄ retardé sont à 1 ensemble un très court instant, d'où une impulsion. Pour un front descendant : NON-OU."],
+['bas',"L'entrée PRESET (PRE barre) d'une bascule :","Force Q = 1 sans attendre l'horloge",["Force Q = 0 sans attendre l'horloge","Force Q = 1 au prochain front","Inverse Q"],"PRESET = mise à 1 asynchrone, active à l'état bas."],
+['bas',"L'entrée CLEAR (CLR barre) d'une bascule :","Force Q = 0 sans attendre l'horloge",["Force Q = 1 sans attendre l'horloge","Force Q = 0 au prochain front","Bloque l'horloge"],"CLEAR = remise à 0 asynchrone, active à l'état bas."],
+['bas',"Les entrées PRESET et CLEAR sont dites :","Asynchrones",["Synchrones","Combinatoires","Différentielles"],"Elles agissent tout de suite, indépendamment de l'horloge."],
+['bas',"Que faire des entrées PRE et CLR (actives à 0) si on ne s'en sert pas ?","Les relier à 1",["Les relier à 0","Les laisser en l'air","Les relier à l'horloge"],"À 0 elles forceraient la bascule. En l'air, le niveau est imprévisible. À 1 elles sont inactives."],
+['bas',"Le délai de propagation d'une bascule est :","Le temps entre le front d'entrée et le changement de la sortie",["La période de l'horloge","Le temps pendant lequel l'horloge est à 1","Le temps de charge de l'alimentation"],"Mesuré à 50 % des transitions. tPLH : sortie de bas vers haut. tPHL : de haut vers bas."],
+['bas',"tPLH désigne le retard quand la sortie passe :","De l'état bas à l'état haut",["De l'état haut à l'état bas","Au repos","De 0 à Z"],"PLH = Low to High."],
+['bas',"Pour la 74HC74A du cours, la fréquence maximale d'horloge vaut :","35 MHz",["16 MHz","6,3 MHz","80 MHz"],"Au-delà de 35 MHz la bascule n'est plus fiable. Son tPHL vaut 17 ns."],
+['bas',"La mémoire SRAM est faite avec :","Des bascules",["Des condensateurs à rafraîchir","Des fusibles","Des registres à décalage"],"SRAM = bascules, rapide, perd tout sans courant. DRAM = condensateurs qu'il faut rafraîchir."],
+['bas',"La bascule JK a été créée pour supprimer :","Le cas interdit S = R = 1 de la bascule R-S",["Le besoin d'une horloge","Les entrées asynchrones","Le retard de propagation"],"Avec J = K = 1 on obtient TOGGLE au lieu d'un cas interdit. Nom en l'honneur de Jack Kilby."],
+['bas',"Entre deux fronts actifs, une bascule JK :","Est inactive, ses entrées J et K n'ont pas d'effet",["Recopie J sur Q","S'inverse en continu","Remet Q à 0"],"Elle ne regarde J et K qu'au moment du front."],
+['bas',"Pour un composant à 5 V qui tire 5 mA, la puissance consommée vaut :","25 mW",["1 mW","10 mW","250 mW"],"P = Vcc × Icc = 5 V × 5 mA = 25 mW."],
+['reg',"Un registre à décalage est fait de :","Plusieurs bascules D synchrones à la suite",["Plusieurs verrous R-S indépendants","Un multiplexeur et un compteur","Des portes XOR en cascade"],"Chaque bascule est un étage : à chaque front, chaque bit avance d'une case."],
+['reg',"La capacité d'un registre correspond :","Au nombre de bascules qui le composent",["À sa fréquence maximale","Au nombre de ses entrées parallèles divisé par 2","À sa consommation"],"Une mémoire de 64 bits = 64 bascules."],
+['reg',"Le 74HC164 est un registre :","À entrée série et sorties parallèles, 8 bits",["À entrées parallèles et sortie série, 4 bits","Universel bidirectionnel 4 bits","À entrée série et sortie série, 16 bits"],"SRG8 : 8 bits, entrée série (A·B), sorties QA à QH."],
+['reg',"Sur le 74HC164, les entrées A et B passent dans :","Une porte ET",["Une porte OU","Une porte XOR","Un multiplexeur"],"La donnée qui entre vaut A·B. On peut se servir de l'une pour valider l'autre."],
+['reg',"L'entrée CLR barre du 74HC164 est :","Asynchrone et active à l'état bas",["Synchrone et active à l'état haut","Synchrone et active à l'état bas","Asynchrone et active à l'état haut"],"Pas de préfixe dans le symbole IEC, donc asynchrone, et la barre veut dire active à 0."],
+['reg',"Le 74HC194 est :","Un registre universel bidirectionnel de 4 bits",["Un registre série-parallèle de 8 bits","Un compteur modulo 16","Un démultiplexeur 1 vers 16"],"Il décale à droite, à gauche, ou charge en parallèle selon S1 S0."],
+['reg',"Sur le 74HC194, l'entrée DSR (pin 2) sert :","À faire entrer les bits lors du décalage à droite",["À faire entrer les bits lors du décalage à gauche","À remettre le registre à zéro","À choisir le mode"],"DSR = Data Serial Right. Le décalage à gauche utilise DSL (pin 7)."],
+['reg',"Sur le 74HC194, l'entrée MR barre est :","Une remise à zéro asynchrone active à l'état bas",["Un choix de mode","L'horloge","Une entrée de donnée série"],"MR = Master Reset. Pas de préfixe dans le symbole, donc asynchrone."],
+['reg',"Dans un compteur Johnson, on réinjecte sur l'entrée D0 :","Q̄ de la dernière bascule",["Q de la dernière bascule","Q de la première bascule","L'horloge inversée"],"C'est le complément qui crée la séquence 0000, 1000, 1100… et le modulo 2n."],
+['reg',"Dans un compteur en anneau, on réinjecte sur l'entrée D0 :","Q de la dernière bascule",["Q̄ de la dernière bascule","Q̄ de la première bascule","Une constante 1"],"Le 1 tourne en rond : modulo n."],
+['reg',"Pourquoi un compteur en anneau a-t-il besoin d'un PRESET au départ ?","Pour mettre un 1 dans la première bascule",["Pour remettre tout à 0","Pour choisir le sens de décalage","Pour régler la fréquence"],"Sans ce 1 de départ, l'anneau tournerait avec 0000 et rien ne bougerait."],
+['reg',"Dans le symbole IEC, « 1D » signifie :","Une entrée de donnée synchronisée par l'horloge C1",["Une entrée de remise à zéro","Une sortie de poids fort","Un décalage d'un bit à droite"],"Le préfixe 1 relie l'entrée D à l'horloge C1 : elle est synchrone."],
+['reg',"Une bascule JK peut remplacer une bascule D si on relie :","J = D et K = D̄",["J = K = 1","J = K = D","J = D̄ et K = D"],"Avec J et K toujours opposés, Q prend la valeur de J au front : c'est une D."],
+['reg',"Dans un registre à décalage de gauche à droite (4 étages), un bit entré en D0 :","Avance d'un étage à chaque front d'horloge",["Arrive en Q3 au premier front","Reste en Q0 jusqu'à la remise à zéro","Avance de deux étages par front"],"Il faut 4 fronts pour qu'il sorte en Q3."],
+['reg',"Les compteurs à registre à décalage (Johnson, anneau) servent surtout :","Au chronométrage et à la création de séquences",["Au comptage binaire 1, 2, 3…","À l'addition","À la conversion analogique"],"Leurs séquences ne sont pas 1, 2, 3… Elles servent à cadencer et à diviser la fréquence."],
+['reg',"Un compteur Johnson à 3 bascules D divise la fréquence de l'horloge par :","6",["3","8","2"],"Modulo 2n = 6 états : chaque sortie est un carré de fréquence f/6."],
+['asy',"Ce qui fait qu'un compteur est asynchrone :","Seule la 1re bascule reçoit l'horloge, les autres sont cadencées par la bascule d'avant",["Toutes les bascules reçoivent la même horloge","Il utilise des verrous au lieu de bascules","Il n'a pas d'entrée de remise à zéro"],"La sortie de chaque bascule sert d'horloge à la suivante : compteur à propagation."],
+['asy',"Un compteur asynchrone est aussi appelé :","Compteur à propagation",["Compteur parallèle","Compteur à retenue parallèle","Compteur Johnson"],"Le changement se propage de bascule en bascule."],
+['asy',"Dans un compteur asynchrone à bascules JK, on met :","J = K = 1 (mode T)",["J = K = 0","J = 1, K = 0","J = 0, K = 1"],"En mode TOGGLE, chaque bascule s'inverse à chaque front reçu."],
+['asy',"Les entrées CLR des bascules d'un compteur ne doivent jamais :","Rester en l'air",["Être reliées à 1","Être reliées à une porte NAND","Être actives à l'état bas"],"En l'air, le niveau est imprévisible. On les met à 1 (HI) si on ne s'en sert pas."],
+['asy',"Dans un compteur asynchrone, la sortie qui change le plus souvent est :","QA, le bit de poids faible",["QC, le bit de poids fort","Toutes changent aussi souvent","Celle qui est reliée à la NAND"],"QA change à chaque front d'horloge, QC rarement."],
+['asy',"Pourquoi ne peut-on pas passer de 50 Hz à 1 Hz avec un simple compteur modulo 2ⁿ ?","Parce que 50 n'est pas une puissance de 2",["Parce qu'il faudrait des bascules D","Parce que 50 Hz est trop rapide","Parce que le 74293 ne compte que jusqu'à 8"],"2⁵ = 32 et 2⁶ = 64 : aucun n ne donne 50. D'où les compteurs modulo inférieur à 2ⁿ."],
+['asy',"Pour un compteur modulo N < 2ⁿ, la remise à zéro se fait :","Dès que l'état N apparaît",["Dès que l'état N − 1 apparaît","Quand toutes les sorties valent 1","Au bout de n fronts"],"On détecte N lui-même : il apparaît un très court instant puis tout repasse à 0."],
+['asy',"Dans un compteur modulo 6, combien de temps environ dure l'état 110 ?","Quelques dizaines de nanosecondes (≈ 30 ns)",["Une période d'horloge complète","Une demi-période d'horloge","Il ne dure jamais"],"C'est un état temporaire, invisible à l'œil ou sur un afficheur."],
+['asy',"Dans le 74293, l'entrée CKA attaque :","La bascule QA seule (modulo 2)",["Les bascules QB, QC et QD","Toutes les bascules","Les entrées R01 et R02"],"CKA → QA (÷2), CKB → QB, QC, QD (÷8)."],
+['asy',"Pour faire un compteur modulo 16 avec le 74293 :","On relie QA à CKB et on met R01, R02 à 0",["On relie QD à CKA","On relie R01 à QA","On met R01 et R02 à 1"],"QA sert d'horloge aux trois autres bascules : 4 bits, 16 états."],
+['asy',"Sur le 74293, la remise à zéro se fait quand :","R01 et R02 valent 1 en même temps",["R01 ou R02 vaut 1","R01 et R02 valent 0","CKA et CKB valent 1"],"R01 et R02 passent dans une porte ET interne."],
+['asy',"Avec le 74293, le modulo 14 demande une porte ET externe parce que :","14 = 1110 a trois bits à 1 et il n'y a que deux entrées R0",["14 n'est pas une puissance de 2","Il faut décompter","Le 74293 ne dépasse pas 10"],"QB, QC et QD doivent valoir 1 : on fait un ET de deux d'entre eux à l'extérieur."],
+['asy',"Pour passer de 50 Hz à 1 Hz avec deux 74293 :","Un modulo 10 suivi d'un modulo 5",["Un modulo 16 suivi d'un modulo 4","Deux modulo 25","Un modulo 32 suivi d'un modulo 2"],"50 / 10 / 5 = 1 Hz."],
+['asy',"Le circuit 4511 est :","Un décodeur BCD vers 7 segments",["Un compteur BCD","Un registre à décalage","Une double bascule JK"],"Le 4518 compte en BCD, le 4511 transforme le code pour l'afficheur."],
+['asy',"Pour faire un décompteur asynchrone, on relie à l'horloge de la bascule suivante :","La sortie Q̄ de la bascule précédente",["La sortie Q de la bascule précédente","L'horloge principale","L'entrée CLR"],"Avec des bascules sur front descendant, Q̄ descend quand Q monte : la séquence descend."],
+['asy',"Le principal défaut d'un compteur asynchrone est :","Les retards de propagation s'additionnent",["Il consomme trop","Il ne peut pas compter au-delà de 8","Il faut une porte ET par bascule"],"Chaque bascule attend la précédente : des états parasites apparaissent et la fréquence max baisse."],
+['asy',"Si 3 bascules à 25 ns changent l'une après l'autre, le retard total est :","75 ns",["25 ns","50 ns","8,3 ns"],"En asynchrone les retards s'additionnent : 3 × 25 = 75 ns."],
+['asy',"Combien de bascules faut-il pour un compteur asynchrone modulo 10 ?","4",["3","5","10"],"2³ = 8 < 10 ≤ 16 = 2⁴."],
+['asy',"Deux compteurs BCD en cascade avec deux afficheurs comptent :","De 0 à 99",["De 0 à 15","De 0 à 255","De 0 à 9"],"Un compteur pour les unités, un pour les dizaines."],
+['syn',"Dans un compteur synchrone :","Toutes les bascules reçoivent la même horloge",["Seule la 1re bascule reçoit l'horloge","Les bascules sont cadencées par Q̄","Il n'y a pas d'horloge"],"Elles changent toutes en même temps : plus de retards qui s'additionnent."],
+['syn',"On appelle aussi les compteurs synchrones :","Compteurs parallèles",["Compteurs à propagation","Compteurs en anneau","Compteurs Johnson"],"Toutes les bascules sont déclenchées en parallèle."],
+['syn',"Dans un compteur synchrone, une bascule doit basculer quand :","Toutes les bascules de poids plus faible valent 1",["La bascule précédente vaut 0","L'horloge vaut 1","Toutes les bascules valent 0"],"Exemple : JD = KD = QC·QB·QA. C'est la retenue."],
+['syn',"Dans le compteur synchrone modulo 16 du cours, J et K de la bascule D valent :","QC·QB·QA",["QC + QB + QA","QA","1"],"La bascule D ne doit basculer que quand les trois précédentes valent 1."],
+['syn',"Par rapport à un compteur asynchrone, un compteur synchrone :","Demande plus de composants (des portes ET)",["Demande moins de composants","Est plus lent","N'a pas besoin d'horloge"],"Il faut une porte ET par retenue."],
+['syn',"Différence entre retenue parallèle et retenue série :","En série, les portes ET sont en cascade, donc c'est plus lent",["En parallèle, les portes ET sont en cascade","La retenue série n'a pas besoin de portes","Il n'y a aucune différence"],"En parallèle, chaque ET prend directement les Q (porte 3 entrées). En série, chaque ET utilise la retenue d'avant (portes 2 entrées)."],
+['syn',"Le retard total d'un compteur synchrone vaut :","tpd d'une bascule + tpd d'une porte ET",["n × tpd d'une bascule","tpd d'une porte seule","n × (tpd bascule + tpd porte)"],"Toutes les bascules changent ensemble : il n'y a qu'un retard de bascule et un de porte."],
+['syn',"Avec une porte à 27 ns et une JK à 40 ns, la fréquence max du compteur synchrone vaut environ :","14,9 MHz",["6,3 MHz","25 MHz","37 MHz"],"1 / (27 + 40) ns = 1 / 67 ns ≈ 14,9 MHz."],
+['syn',"Pour calculer fmax avec une datasheet, on prend pour chaque composant :","Le plus long des deux temps tPLH et tPHL",["Le plus court","La moyenne","Seulement tPLH"],"On se met dans le pire cas."],
+['syn',"Pour transformer un compteur synchrone en décompteur, on relie aux portes ET :","Les sorties Q̄ au lieu des Q",["L'horloge inversée","Les entrées CLR","Les entrées J seulement"],"Une bascule bascule alors quand toutes les précédentes valent 0."],
+['syn',"Dans un compteur réversible, l'entrée COMPTAGE = 1 :","Fait compter le compteur",["Fait décompter le compteur","Bloque le compteur","Remet le compteur à zéro"],"COMPTAGE = 1 valide les portes reliées aux Q. COMPTAGE = 0 valide celles reliées aux Q̄."],
+['syn',"Les circuits 74LS190 et 74HC190 sont :","Des compteurs/décompteurs synchrones à décade",["Des registres à décalage","Des multiplexeurs","Des compteurs asynchrones 4 bits"],"Exemples réels de compteurs réversibles."],
+['syn',"Première étape de la méthode de conception d'un compteur synchrone :","Dessiner le diagramme des états",["Écrire les équations","Faire les tableaux de Karnaugh","Câbler les bascules"],"Ordre : diagramme, table des états suivants, table des transitions, Karnaugh, équations, circuit."],
+['syn',"Dans les tableaux de Karnaugh d'un compteur, les états qui ne sont pas dans la séquence :","Sont notés X (indifférents)",["Sont notés 0","Sont notés 1","Sont supprimés du tableau"],"Les X aident à faire de plus gros groupes, donc des équations plus simples."],
+['syn',"Un compteur synchrone conçu avec des JK peut suivre :","N'importe quelle séquence (Gray, irrégulière…)",["Seulement l'ordre binaire croissant","Seulement l'ordre décroissant","Seulement des séquences de 2ⁿ états"],"La méthode de conception marche pour toute séquence."],
+['syn',"Pour une transition 0 → 1 d'une bascule JK, il faut :","J = 1, K = X",["J = X, K = 1","J = 0, K = X","J = X, K = 0"],"Pour monter à 1 : SET (1,0) ou TOGGLE (1,1), donc J = 1 et K indifférent."],
+['syn',"Séquence 1, 2, 5, 7 (TD8) : combien de bascules faut-il ?","3",["2","4","7"],"Le plus grand état est 7 = 111 : 3 bits."],
+['syn',"Pour la séquence 1, 2, 5, 7 du TD8, on trouve J1 et K1 égaux à :","J1 = 1 et K1 = 1",["J1 = Q0 et K1 = Q2","J1 = 0 et K1 = 1","J1 = Q̄2 et K1 = 0"],"Q1 change à chaque front : 0, 1, 0, 1. Donc la bascule 1 est en TOGGLE."],
+['syn',"Compteur Gray du cours : K0 vaut :","Q2 ⊕ Q1",["Q2 · Q1","Q̄1 · Q̄0","1"],"Résultat des tableaux de Karnaugh du cours ; J0 est le complément : J0 = XNOR(Q2, Q1)."],
+['mic',"Un microcontrôleur, c'est :","Un CPU et des périphériques dans le même boîtier",["Un CPU seul","Une mémoire seule","Une carte Arduino"],"Le microprocesseur (CPU) est le cerveau. Le microcontrôleur ajoute mémoires, ports, timers, ADC…"],
+['mic',"La fréquence de l'ATmega328P est :","16 MHz",["80 MHz","1 GHz","35 MHz"],"C'est son défaut : il est lent comparé à un microprocesseur."],
+['mic',"Combien de convertisseurs analogique/numérique a l'ATmega328P, et de combien de bits ?","6 de 10 bits",["8 de 8 bits","6 de 16 bits","2 de 10 bits"],"6 ADC 10 bits : une tension devient un nombre de 0 à 1023."],
+['mic',"Les timers de l'ATmega328P sont :","1 de 16 bits (T1) et 2 de 8 bits (T0, T2)",["3 de 16 bits","2 de 16 bits et 1 de 8 bits","4 de 8 bits"],"Plus un chien de garde (watchdog)."],
+['mic',"PWM se dit en français :","MLI, modulation de largeur d'impulsion",["CAN, convertisseur analogique numérique","UAL, unité arithmétique et logique","PC, compteur ordinal"],"L'ATmega328P a 6 sorties PWM."],
+['mic',"Combien d'interruptions l'ATmega328P gère-t-il ?","26",["6","131","16"],"26 sources d'interruption pour prévenir le microcontrôleur d'un événement."],
+['mic',"Lequel de ces bus série n'est PAS cité dans les périphériques de l'ATmega328P ?","USB",["UART","I2C (TWI)","SPI"],"L'USB de la carte passe par une puce à part (convertisseur USB-série, CH340G sur la Nano)."],
+['mic',"Sur la carte Arduino Nano, la puce USB est :","CH340G",["ATmega328P","74HC164","4511"],"Elle fait le lien entre l'USB et le port série du microcontrôleur."],
+['mic',"Une alimentation extérieure de la carte Arduino doit être entre :","7 et 12 V",["1 et 3 V","3,3 et 5 V","15 et 24 V"],"La carte peut aussi être alimentée par l'USB (5 V) ou par la broche Vin."],
+['mic',"Le boîtier « DIP » est surtout utilisé :","En TP, car on peut retirer la puce de la carte",["Pour les modèles pros soudés en surface","Pour réduire la taille","Pour les circuits RF"],"Le QFP est soudé en surface, plus petit, pour les produits finis."],
+['mic',"Le microprocesseur (CPU) est composé de :","Une unité de commande et une UAL",["Une RAM et une EEPROM","Un ADC et un timer","Un port B et un port D"],"UC = séquence les instructions. UAL = fait les calculs."],
+['mic',"Le compteur ordinal (PC) contient :","L'adresse de la prochaine instruction",["L'instruction en cours","Le résultat de l'UAL","Les drapeaux"],"Il est initialisé avec l'adresse de la 1re instruction et s'incrémente tout seul."],
+['mic',"Le registre d'état de l'UAL contient :","Des drapeaux : retenue, zéro, négatif, débordement…",["L'adresse de la prochaine instruction","Les variables du programme","Le code de l'instruction"],"8 bits, chacun indique une propriété du dernier résultat."],
+['mic',"Le décodeur d'instruction sert à :","Interpréter l'instruction et savoir quelle opération faire",["Stocker le résultat","Compter les fronts","Convertir une tension"],"Il dit à l'UAL quoi faire et où chercher les opérandes."],
+['mic',"Dans l'architecture de Von Neumann :","Instructions et données partagent une mémoire et un bus",["Il y a deux mémoires et deux bus","Il n'y a pas de mémoire","Le CPU n'a pas d'UAL"],"Un seul bus : c'est un goulot d'étranglement."],
+['mic',"Dans l'architecture Harvard :","Instructions et données ont chacune leur mémoire et leur bus",["Tout passe par un seul bus","Les données sont dans les registres seulement","Il n'y a qu'une mémoire"],"On peut lire l'instruction et les données en même temps : un seul cycle."],
+['mic',"Les microcontrôleurs AVR utilisent :","L'architecture Harvard et un jeu d'instructions RISC",["L'architecture Von Neumann et le CISC","L'architecture Harvard et le CISC","L'architecture Von Neumann et le RISC"],"Harvard pour la vitesse, RISC pour la simplicité."],
+['mic',"RISC signifie :","Reduced Instruction Set Computer",["Rapid Integrated Signal Converter","Register Instruction Serial Code","Random Instruction Set Computer"],"Jeu d'instructions réduit. CISC = Complex Instruction Set Computer (jusqu'à 300 instructions)."],
+['mic',"Combien d'instructions a un PIC de Microchip ?","35",["131","300","26"],"C'est l'exemple de RISC du cours. Les AVR en ont 131."],
+['mic',"Combien de cycles d'horloge faut-il à un AVR pour une instruction ?","1",["4","2","8"],"Un PIC en met 4 : un AVR à 20 MHz va aussi vite qu'un PIC à 80 MHz."],
+['mic',"Un AVR à 20 MHz va aussi vite qu'un PIC à :","80 MHz",["20 MHz","40 MHz","5 MHz"],"AVR : 1 cycle par instruction, PIC : 4 cycles. 20 × 4 = 80."],
+['mic',"Atmel, le fabricant des AVR, a été racheté par :","Microchip, en 2016",["Texas Instruments, en 2010","Intel, en 2016","Arduino, en 2005"],"Racheté en avril 2016."],
+['mic',"Dans l'UAL, l'entrée de commande C2 sert à :","Choisir entre le résultat arithmétique et le résultat logique",["Choisir l'addition ou la soustraction","Remettre l'UAL à zéro","Choisir la taille des mots"],"Les deux unités calculent en parallèle et un multiplexeur, piloté par C2, choisit la sortie."],
+['mic',"Dans l'UAL, la soustraction A − B est faite comme :","A + B̄ + 1",["A + B + 1","A − 1","Ā + B"],"Complément à 2 : on inverse B et on ajoute 1 (retenue entrante)."],
+['mic',"Une UAL 32 bits peut être faite avec :","32 UAL 1 bit en cascade, la retenue de l'une allant à la suivante",["Une seule UAL 1 bit très rapide","32 multiplexeurs","16 UAL 2 bits sans retenue"],"Retenue sortante de chaque UAL → retenue entrante de la suivante."],
+['mic',"Avec int *p = &v;, que contient p ?","L'adresse de la variable v",["La valeur de v","Le double de v","L'adresse de p"],"& donne l'adresse. *p donne la valeur rangée à cette adresse."],
+['mic',"printf(\"%p\", p) affiche :","Une adresse, qui change d'une exécution à l'autre",["La valeur 255","Toujours 0","Le type de p"],"%p affiche un pointeur. Pour la valeur, c'est *p avec %d."],
+['mic',"Sur un AVR, une variable int occupe :","2 octets",["1 octet","4 octets","8 octets"],"char = 1, int = 2, long = 4 octets."],
+['mic',"Le registre DDRx sert à :","Choisir le sens de chaque broche (1 = sortie, 0 = entrée)",["Lire l'état des broches","Écrire HIGH ou LOW","Régler la fréquence"],"DDR = Data Direction Register."],
+['mic',"Le registre PINx sert à :","Lire l'état réel des broches",["Choisir le sens des broches","Écrire sur les broches","Activer les interruptions"],"PIN est en lecture."],
+['mic',"Sur une broche en entrée, mettre le bit de PORTx à 1 :","Active la résistance de pull-up interne",["Met la broche en sortie","Met la broche à 0","N'a aucun effet"],"En sortie, PORT écrit HIGH/LOW. En entrée, il active le pull-up."],
+['mic',"La LED intégrée D13 de l'Arduino correspond à :","PB5",["PD13","PC5","PB13"],"Port B = D8 à D13, donc D13 = bit 5 du port B."],
+['mic',"Les broches analogiques A0 à A7 appartiennent au :","Port C",["Port B","Port D","Port A"],"B = D8–D13, C = A0–A7, D = D0–D7."],
+['mic',"Pourquoi éviter PORTB = B00100000; ?","Ça écrase les 8 bits du port, pas seulement le bit 5",["Ça ne compile pas","Ça met la broche en entrée","Ça lit le port au lieu d'écrire"],"On préfère |= pour mettre à 1 et &= ~ pour mettre à 0 sans toucher le reste."],
+['mic',"Écrire avec les registres au lieu de digitalWrite rend le programme :","11,2 fois plus rapide et 14 % plus compact",["2 fois plus lent","Plus portable","Plus lisible"],"697 ms contre 62 ms pour 100 000 clignotements. En échange, le code est moins portable."],
+['mic',"Le courant maximal absolu sur une broche de l'Arduino Nano est :","40 mA",["200 mA","5 mA","1 A"],"20 mA conseillés par broche, 200 mA pour tout le boîtier."],
+['mic',"Avec c = 0x0A, que vaut (c ^ 0xAA) ^ 0xAA ?","0x0A",["0xAA","0x00","0xA0"],"Faire deux fois le XOR avec la même valeur redonne la valeur de départ."],
+['mic',"En C, l'expression 0xF0 && 0x0F vaut :","1",["0x00","0xFF","0"],"&& est un ET logique : 0xF0 et 0x0F sont tous les deux non nuls, donc vrais. Le ET bit à bit & donnerait 0x00."],
+['mic',"En C, que se passe-t-il pour 0 && f() ?","f() n'est pas appelée, le résultat vaut 0",["f() est appelée puis le résultat vaut 0","Le résultat vaut f()","Erreur de compilation"],"&& s'arrête dès qu'un terme est faux : faux && n'importe quoi = faux."],
+];
+
+/* ---------- Générateurs : questions avec des valeurs qui changent ---------- */
+const QN=['QA','QB','QC','QD'];
+const G=[
+{c:'mux',f:r=>{const n=ri(r,2,6),v=2**n,t=r()<.5;return [t?`Un multiplexeur ${v} vers 1 a combien d'entrées de sélection ?`:`Un démultiplexeur 1 vers ${v} a combien d'entrées de sélection ?`,`${n}`,[`${v}`,`${n+1}`,`${v/2}`,`${n-1}`,`${2*n}`],`n bits de sélection permettent de choisir parmi 2ⁿ voies : 2${sup(n)} = ${v}, donc ${n} bits.`]}},
+{c:'asy',f:r=>{const n=ri(r,3,4),fin=pick(r,[16,32,64,128,256,512]),k=ri(r,1,n),out=fin/2**k,K=x=>`${fr(x)} kHz`;return [`Compteur asynchrone de ${n} bascules, horloge à ${fin} kHz. Quelle est la fréquence du signal sur ${QN[k-1]} ?`,K(out),[K(fin/2**(k+1)),K(k>1?fin/2**(k-1):fin*2),K(fin/(2**n)===out?fin/2**(n+1):fin/2**n),K(fin*2**k)],`Chaque bascule divise par 2. ${QN[k-1]} est la bascule n° ${k} : ${fin} / 2${sup(k)} = ${K(out)}.`]}},
+{c:'asy',f:r=>{const N=pick(r,[3,5,6,7,9,10,11,12,13,14]),n=Math.ceil(Math.log2(N));return [`Compteur asynchrone modulo ${N} : combien de bascules, et quel état déclenche la remise à zéro ?`,`${n} bascules, état ${bin(N,n)}`,[`${n} bascules, état ${bin(N-1,n)}`,`${n+1} bascules, état ${bin(N,n+1)}`,`${N} bascules, état ${bin(N,n)}`,`${n} bascules, état ${bin(N+1,n)}`],`2${sup(n-1)} = ${2**(n-1)} < ${N} ≤ 2${sup(n)} = ${2**n}, donc ${n} bascules. On détecte l'état N lui-même : ${N} = ${bin(N,n)}. Il dure quelques ns puis tout revient à 0.`]}},
+{c:'asy',f:r=>{const N=pick(r,[3,5,6,9,10,12]),bits=[3,2,1,0].filter(b=>N>>b&1).map(b=>QN[b]),pair=`${bits[0]} et ${bits[1]}`,all=['QD et QC','QD et QB','QD et QA','QC et QB','QC et QA','QB et QA'];return [`74293 avec QA relié à CKB. Pour obtenir un compteur modulo ${N}, sur quelles sorties relier R01 et R02 ?`,pair,shuf(r,all.filter(x=>x!==pair)),`${N} = ${bin(N,4)} (QD QC QB QA). Les bits à 1 sont ${pair}. R01 et R02 passent dans un ET interne : la R.A.Z. se fait quand les deux valent 1, donc dès que l'état ${N} apparaît.`]}},
+{c:'asy',f:r=>{const n=ri(r,2,8),t=pick(r,[10,15,20,24,25,40,50]),M=x=>`${fr(x)} MHz`;return [`Compteur asynchrone de ${n} bascules, chaque bascule a un tpd de ${t} ns. Quelle est sa fréquence maximale ?`,M(1000/(n*t)),[M(1000/t),M(1000/((n+1)*t)),M(1000/(2*n*t)),M(n*1000/t)],`En asynchrone, les retards s'additionnent : fmax = 1 / (n × tpd) = 1 / (${n} × ${t} ns) = 1 / ${n*t} ns ≈ ${M(1000/(n*t))}.`]}},
+{c:'syn',f:r=>{const tb=pick(r,[20,25,30,40,50]),tp=pick(r,[10,12,15,20,27]),n=4,M=x=>`${fr(x)} MHz`;return [`Compteur synchrone 4 bits : tpd bascule = ${tb} ns, tpd porte ET = ${tp} ns. Fréquence maximale ?`,M(1000/(tb+tp)),[M(1000/(n*tb)),M(1000/tb),M(1000/(n*(tb+tp))),M(1000/tp)],`En synchrone il n'y a qu'un retard de bascule plus un retard de porte : fmax = 1 / (${tb} + ${tp}) ns = 1 / ${tb+tp} ns ≈ ${M(1000/(tb+tp))}.`]}},
+{c:'reg',f:r=>{const n=ri(r,3,8),j=r()<.5;const a=j?2*n:n;return [`Quel est le modulo d'un compteur ${j?'Johnson':'en anneau'} à ${n} bascules ?`,`${a}`,[`${j?n:2*n}`,`${2**n}`,`${a+1}`,`${a-1}`],j?`Johnson : on réinjecte Q̄, modulo 2n = ${2*n}.`:`Anneau : on réinjecte Q, le 1 fait le tour des ${n} bascules, modulo n = ${n}.`]}},
+{c:'bas',f:r=>{const n=pick(r,[4,6,8,10,12,16,20]),p=pick(r,[5,10,15,20,25]),P=n*p,I=P/5,A=x=>`${fr(x)} mA`;return [`Un système en 5 V contient ${n} bascules qui consomment chacune ${p} mW. Quel courant doit fournir l'alimentation ?`,A(I),[A(P),A(p/5),A(I*2),A(P*5)],`Puissance totale : ${n} × ${p} = ${P} mW. I = P / Vcc = ${P} / 5 = ${A(I)}.`]}},
+{c:'bas',f:r=>{const q=ri(r,0,1),J=ri(r,0,1),K=ri(r,0,1),ops=[`Mémoire : Q reste à ${q}`,'RESET : Q passe à 0','SET : Q passe à 1',`TOGGLE : Q passe à ${1-q}`],i=J*2+K,map=[0,1,2,3];return [`Bascule JK avec Q = ${q}, J = ${J}, K = ${K}. Que se passe-t-il au front actif ?`,ops[map[i]],ops.filter((_,x)=>x!==i),`JK : 00 mémoire, 01 RESET, 10 SET, 11 TOGGLE. Ici J = ${J}, K = ${K}.`]}},
+{c:'syn',f:r=>{const T=[['0 → 0','J = 0, K = X'],['0 → 1','J = 1, K = X'],['1 → 0','J = X, K = 1'],['1 → 1','J = X, K = 0']],i=ri(r,0,3),all=[...T.map(x=>x[1]),'J = 1, K = 1','J = 0, K = 0'];return [`Table des transitions d'une bascule JK : pour Qn → Qn+1 = ${T[i][0]}, il faut :`,T[i][1],shuf(r,all.filter(x=>x!==T[i][1])),`Monter à 1 : J = 1. Descendre à 0 : K = 1. Rester pareil : l'entrée qui changerait vaut 0. L'autre entrée est toujours X.`]}},
+{c:'bas',f:r=>{const nb=r()<.5,s=ri(r,0,1),rr=ri(r,0,1),o=['Mémoire','SET (Q = 1)','RESET (Q = 0)','Condition non valide'];let i;if(!nb)i=s&&rr?3:s?1:rr?2:0;else i=!s&&!rr?3:!s?1:!rr?2:0;return [nb?`Verrou R̄-S̄ (portes NON-ET) avec S̄ = ${s} et R̄ = ${rr} :`:`Verrou R-S (portes NON-OU) avec S = ${s} et R = ${rr} :`,o[i],o.filter((_,x)=>x!==i),nb?`R̄-S̄ est actif à l'état bas : S̄ = 0 → SET, R̄ = 0 → RESET, les deux à 0 → interdit, les deux à 1 → mémoire.`:`R-S est actif à l'état haut : S = 1 → SET, R = 1 → RESET, les deux à 1 → interdit, les deux à 0 → mémoire.`]}},
+{c:'mic',f:r=>{const v=ri(r,1,254),k=ri(r,0,7),op=ri(r,0,2),m=1<<k,res=[v|m,v&~m&255,v^m],code=[`PORTB |= (1<<${k});`,`PORTB &= ~(1<<${k});`,`PORTB ^= (1<<${k});`],word=['met le bit à 1','met le bit à 0','inverse le bit'];return [`PORTB vaut ${b8(v)}. Que vaut PORTB après ${code[op]} ?`,b8(res[op]),[...res.filter((_,x)=>x!==op).map(b8),b8(v^(1<<((k+1)%8))),b8(m),b8(~m)],`(1<<${k}) = ${b8(m)}. Cette instruction ${word[op]} n° ${k} sans toucher les autres : ${b8(res[op])}.`]}},
+{c:'mic',f:r=>{const k=ri(r,0,7),a=`state = (PINB & (1<<${k})) >> ${k};`;return [`Quelle instruction lit l'état du bit ${k} du port B ?`,a,[`state = (PORTB & (1<<${k})) >> ${k};`,`state = (PINB | (1<<${k})) >> ${k};`,`state = (PINB & (1<<${k})) << ${k};`,`state = DDRB >> ${k};`],`On lit PIN (pas PORT). Le ET avec le masque garde le seul bit ${k}, puis >> ${k} le ramène en position 0 pour avoir 0 ou 1.`]}},
+{c:'mic',f:r=>{const P=[0xA0,0xF0,0x0F,0x0A,0x55,0xAA,0x3C,0xC3,0xFF,0x5A,0x96,0x33],x=pick(r,P);let y=pick(r,P);if(y===x)y=x^0xFF;const op=ri(r,0,2),s=['&','|','^'][op],res=[x&y,x|y,x^y];return [`En C, que vaut ${hx(x)} ${s} ${hx(y)} ?`,hx(res[op]),[...res.filter((_,i)=>i!==op).map(hx),hx(~x),hx(x),hx(y),hx(res[op]^0x0F),hx(res[op]^0xF0),hx(res[op]^0x11)],`En binaire : ${b8(x)} ${s} ${b8(y)} = ${b8(res[op])}, soit ${hx(res[op])}. ${['ET : 1 seulement si les deux bits valent 1.','OU : 1 si au moins un bit vaut 1.','XOR : 1 si les bits sont différents.'][op]}`]}},
+{c:'mic',f:r=>{const V=[0,1,0x00,0xF0,0x0F],a=pick(r,V),b=pick(r,V),and=r()<.5,f=v=>v>9?hx(v):String(v),res=and?(a&&b?1:0):(a||b?1:0);return [`En C, que vaut ${f(a)} ${and?'&&':'||'} ${f(b)} ?`,String(res),[String(1-res),hx(and?a&b:a|b),'0xFF','0xF0','0x0F'],`${and?'&&':'||'} est un opérateur logique : tout ce qui n'est pas 0 est vrai (1). Le résultat ne peut être que 0 ou 1, ici ${res}.`]}},
+{c:'mic',f:r=>{const P=[];for(let i=0;i<8;i++)P.push([`D${i}`,'D',i]);for(let i=8;i<14;i++)P.push([`D${i}`,'B',i-8]);for(let i=0;i<6;i++)P.push([`A${i}`,'C',i]);const [n,p,b]=pick(r,P),a=`P${p}${b}`;return [`Sur l'Arduino (ATmega328P), la broche ${n} correspond à :`,a,['B','C','D'].filter(x=>x!==p).map(x=>`P${x}${b}`).concat([`P${p}${(b+1)%6}`,`P${p}${(b+2)%6}`]),`Port D = D0 à D7, port B = D8 à D13 (D8 = PB0), port C = A0 à A7. Donc ${n} = ${a}.`]}},
+{c:'reg',f:r=>{const M=['Rien (hold)','Décalage à droite','Décalage à gauche','Chargement parallèle'],i=ri(r,0,3);return [`Registre 74HC194 avec S1 = ${i>>1} et S0 = ${i&1} : quel mode ?`,M[i],M.filter((_,x)=>x!==i),`00 : rien. 01 : décalage à droite (Q0 vers Q3, DSR). 10 : décalage à gauche (Q3 vers Q0, DSL). 11 : chargement parallèle.`]}},
+{c:'reg',f:r=>{const S=['0000','1000','1100','1110','1111','0111','0011','0001'],k=ri(r,1,7);return [`Compteur Johnson 4 bits (Q0Q1Q2Q3) parti de 0000. Que vaut-il après ${k} front${k>1?'s':''} d'horloge ?`,S[k],[S[(k+1)%8],S[k-1]||S[7],bin(k,4),S[(k+4)%8]],`À chaque front, Q̄3 entre en Q0 et tout décale. Séquence : ${S.join(', ')}. Après ${k} fronts : ${S[k]}.`]}},
+{c:'reg',f:r=>{let b;do{b=[ri(r,0,1),ri(r,0,1),ri(r,0,1),ri(r,0,1)]}while(b.every(x=>x===b[0]));const a=[b[3],b[2],b[1],b[0]].join(''),w=[b.join(''),b.map(x=>1-x).reverse().join(''),'0'+[b[3],b[2],b[1]].join(''),[b[2],b[1],b[0]].join('')+'0',b.map(x=>1-x).join(''),'0000','1111',[b[1],b[2],b[3],b[0]].join(''),[b[3],b[0],b[1],b[2]].join('')];return [`Registre à décalage à droite 4 bits (Q0 vers Q3), vide au départ. On fait entrer ${b.join(', ')} (dans cet ordre) sur 4 fronts. Que vaut Q0Q1Q2Q3 ?`,a,w,`Le premier bit entré a avancé le plus loin : il est en Q3. Le dernier est en Q0. Donc Q0Q1Q2Q3 = ${a}.`]}},
+{c:'asy',f:r=>{const n=ri(r,2,8);return [`Dans un compteur asynchrone, si ${n} bascules changent d'état après une impulsion d'horloge, combien d'états transitoires apparaissent ?`,`${n-1}`,[`${n}`,`${2**n}`,`${n+1}`,`${2*n}`],`Chaque bascule change après la précédente : entre l'état de départ et l'état final, il y a ${n} − 1 = ${n-1} états parasites.`]}},
+{c:'syn',f:r=>{const n=ri(r,2,5);return [`Conception d'un compteur synchrone à ${n} bascules JK : combien de tableaux de Karnaugh faut-il ?`,`${2*n}`,[`${n}`,`${2**n}`,`${4*n}`,`${n+1}`,`${2*n+2}`],`Un tableau pour J et un pour K de chaque bascule : 2 × ${n} = ${2*n}.`]}},
+{c:'syn',f:r=>{const N=pick(r,[5,6,7,9,10,12,16,20,25,50,60,100]),n=Math.ceil(Math.log2(N));return [`Combien de bascules faut-il au minimum pour un compteur de ${N} états ?`,`${n}`,[`${n-1}`,`${n+1}`,`${n+2}`,`${N}`],`Il faut 2ⁿ ≥ ${N} : 2${sup(n-1)} = ${2**(n-1)} ne suffit pas, 2${sup(n)} = ${2**n} suffit. Donc ${n}.`]}},
+{c:'asy',f:r=>{const n=ri(r,3,8),fo=pick(r,[1,2,4,10]),fi=fo*2**n,H=x=>x>=1000?`${fr(x/1000)} kHz`:`${x} Hz`;return [`On veut passer de ${H(fi)} à ${H(fo)} avec un compteur asynchrone modulo 2ⁿ. Combien de bascules ?`,`${n}`,[`${n-1}`,`${n+1}`,`${2**n}`,`${n+2}`],`Rapport : ${fi} / ${fo} = ${2**n} = 2${sup(n)}. Chaque bascule divise par 2, donc ${n} bascules.`]}},
+{c:'asy',f:r=>{const v=ri(r,0,7),d=(v+7)%8;return [`Un décompteur asynchrone 3 bits vaut ${bin(v,3)}. Que vaut-il après le prochain front ?`,bin(d,3),[bin((v+1)%8,3),bin((v+6)%8,3),bin(7-v===d?(v+3)%8:7-v,3),bin((v+4)%8,3)],`Un décompteur enlève 1 : ${v} − 1 = ${d}${v===0?' (après 0 on repart à 7)':''}, soit ${bin(d,3)}.`]}},
+{c:'mic',f:r=>{const a=ri(r,3,15),b=ri(r,1,a-1),add=r()<.5,res=add?a+b:a-b,w=res>15?5:4;return [`Calcule en binaire : ${bin(a,4)} ${add?'+':'−'} ${bin(b,4)} = ?`,bin(res,w),[bin(res+1,w),bin(Math.max(res-1,0),w),bin(a^b,4),bin(add?(a+b)&15:a+b>15?(a+b)&15:a+b,4),bin(a|b,4),bin(res+2,w),bin(res^2,w),bin(res^8,w)],`${a} ${add?'+':'−'} ${b} = ${res}, soit ${bin(res,w)} en binaire.${add?'':' En complément à 2 : on ajoute le complément de B plus 1 et on jette la retenue.'}`]}},
+];
+
+
+B.push(
+['num',"Combien de valeurs différentes peut-on écrire sur 8 bits ?","256",["255","128","512"],"2⁸ = 256 valeurs, de 0 à 255."],
+['num',"Un chiffre hexadécimal correspond à :","4 bits",["8 bits","2 bits","16 bits"],"16 = 2⁴ : un chiffre hexa = un paquet de 4 bits."],
+['num',"Le chiffre hexadécimal C vaut en décimal :","12",["11","13","16"],"A = 10, B = 11, C = 12, D = 13, E = 14, F = 15."],
+['num',"Pour obtenir l'opposé d'un nombre en complément à 2 :","On inverse tous les bits puis on ajoute 1",["On inverse seulement le bit de gauche","On ajoute 1 sans rien inverser","On inverse tous les bits seulement"],"Exemple : 5 = 0000 0101 → 1111 1010 → +1 → 1111 1011 = −5."],
+['num',"En complément à 2 sur 8 bits, on peut coder :","De −128 à 127",["De −127 à 127","De 0 à 255","De −255 à 255"],"Le bit de gauche vaut 1 pour un nombre négatif."],
+['num',"En complément à 2, un bit de gauche (MSB) à 1 veut dire :","Le nombre est négatif",["Le nombre est pair","Il y a un débordement","Le nombre est plus grand que 127"],"MSB = bit de signe."],
+['num',"1 + 1 en binaire donne :","10",["2","11","0"],"On pose 0 et on retient 1."],
+['num',"Le code ASCII de la lettre A est :","0x41 (65)",["0x61 (97)","0x30 (48)","0x0A (10)"],"A = 0x41, a = 0x61, 0 = 0x30."],
+['num',"Quelle est la propriété du code Gray ?","Un seul bit change entre deux nombres qui se suivent",["Il utilise moins de bits que le binaire","Tous les bits changent à chaque fois","Il code seulement les nombres pairs"],"Pratique pour les codeurs de position : pas d'état intermédiaire faux."],
+['num',"Avec une parité paire, le bit de parité est choisi pour que :","Le nombre total de 1 soit pair",["Le nombre total de 0 soit pair","Le nombre soit pair","Le bit de gauche vaille 0"],"Il permet de détecter une erreur de transmission d'un bit."],
+['num',"Que vaut A + A' ?","1",["0","A","A'"],"Une variable ou son complément vaut toujours 1."],
+['num',"Que vaut A + A·B ?","A",["A·B","B","1"],"Absorption : si A vaut 1 c'est 1, si A vaut 0 c'est 0."],
+['num',"Que vaut A + A'·B ?","A + B",["A·B","A","B"],"Règle d'absorption du complément."],
+['num',"D'après De Morgan, (A + B)' vaut :","A'·B'",["A' + B'","A·B","(A·B)'"],"On casse la barre et on change le + en ·."],
+['num',"D'après De Morgan, (A·B)' vaut :","A' + B'",["A'·B'","A + B","A·B'"],"On casse la barre et on change le · en +."],
+['num',"Il y a un débordement quand :","Le résultat ne tient plus sur le nombre de bits prévu",["On soustrait deux nombres","Le résultat est négatif","On utilise l'hexadécimal"],"Sur 8 bits, 200 + 100 = 300 ne tient pas."],
+['comb',"Quelle porte donne 1 quand ses deux entrées sont différentes ?","XOR (OU exclusif)",["XNOR","ET","NOR"],"A ⊕ B = A'B + AB'."],
+['comb',"Une porte NAND donne 0 seulement quand :","Toutes ses entrées valent 1",["Toutes ses entrées valent 0","Une seule entrée vaut 1","Les entrées sont différentes"],"NAND = ET puis NON."],
+['comb',"Une porte NOR donne 1 seulement quand :","Toutes ses entrées valent 0",["Toutes ses entrées valent 1","Une entrée vaut 1","Les entrées sont différentes"],"NOR = OU puis NON."],
+['comb',"Le petit rond en sortie d'une porte veut dire :","La sortie est inversée",["La porte est en panne","La porte est rapide","La porte a 3 entrées"],"NAND = ET + rond, NOR = OU + rond."],
+['comb',"Pour écrire une SDP à partir d'une table de vérité, on prend :","Les lignes où la sortie vaut 1",["Les lignes où la sortie vaut 0","Toutes les lignes","Seulement la première ligne"],"Un minterme par ligne à 1, puis on fait la somme (OU)."],
+['comb',"Pour écrire un PDS, on prend :","Les lignes où la sortie vaut 0",["Les lignes où la sortie vaut 1","Les lignes avec un X","Les colonnes du tableau"],"Une somme par ligne à 0 (variable à 1 barrée), puis le produit (ET)."],
+['comb',"Dans quel ordre range-t-on les lignes et colonnes d'un tableau de Karnaugh ?","00, 01, 11, 10",["00, 01, 10, 11","11, 10, 01, 00","00, 10, 01, 11"],"Ordre Gray : deux cases voisines ne diffèrent que d'une variable."],
+['comb',"Quelle taille peut avoir un groupe dans un tableau de Karnaugh ?","1, 2, 4, 8 ou 16 cases",["3 cases","6 cases","N'importe quel nombre"],"Toujours une puissance de 2, en rectangle."],
+['comb',"Dans un tableau de Karnaugh, la colonne de gauche et celle de droite :","Sont voisines (le tableau se replie)",["Ne peuvent jamais être groupées","Sont identiques","Doivent rester vides"],"Les 4 coins peuvent même former un seul groupe."],
+['comb',"Pour un groupe de Karnaugh, on garde :","Les variables qui ne changent pas dans le groupe",["Toutes les variables","Les variables qui changent","Seulement la première variable"],"Variable à 1 : normale, à 0 : barrée."],
+['comb',"Une case X (état indifférent) dans un tableau de Karnaugh :","Peut compter comme 1 ou 0, selon ce qui arrange",["Doit toujours être couverte","Vaut toujours 1","Vaut toujours 0"],"On s'en sert pour faire de plus gros groupes."],
+['comb',"Dans un demi-additionneur, la retenue C vaut :","A·B",["A ⊕ B","A + B","(A·B)'"],"La somme vaut S = A ⊕ B."],
+['comb',"Un additionneur complet peut être fait avec :","Deux demi-additionneurs et une porte OU",["Deux portes ET seulement","Un multiplexeur 8 vers 1 seulement","Une bascule JK"],"S = A ⊕ B ⊕ Cin, Cout = AB + ACin + BCin."],
+['comb',"Un minterme est :","Un produit de toutes les variables qui vaut 1 pour une seule ligne",["Une somme de toutes les variables","Une ligne où la sortie vaut 0","Une porte à une entrée"],"Ex. A'BC' vaut 1 seulement pour A=0, B=1, C=0."],
+['cod',"Un décodeur 3 vers 8 a :","3 entrées et 8 sorties, une seule active à la fois",["8 entrées et 3 sorties","3 entrées et 3 sorties","1 entrée et 8 sorties"],"n entrées, 2ⁿ sorties."],
+['cod',"Un codeur 8 vers 3 donne en sortie :","Le numéro en binaire de l'entrée active",["La somme des entrées","L'entrée la plus faible inversée","Un signal d'horloge"],"2ⁿ entrées, n sorties."],
+['cod',"Un codeur prioritaire, quand plusieurs entrées sont actives :","Code celle qui a la plus forte priorité",["Code la plus faible","Donne une erreur","Additionne les entrées"],"Il ajoute une sortie qui dit si aucune entrée n'est active."],
+['cod',"Un transcodeur sert à :","Passer d'un code à un autre (binaire vers Gray, BCD vers 7 segments…)",["Mémoriser un bit","Compter des impulsions","Choisir une entrée parmi plusieurs"],"Exemple : le 4511 est un transcodeur BCD vers 7 segments."],
+['cod',"Comment fait-on un inverseur avec une seule porte NAND ?","On relie ses deux entrées ensemble",["On relie une entrée à la masse","On relie la sortie à l'entrée","C'est impossible"],"NAND(x, x) = x'."],
+['cod',"Pourquoi dit-on que la NAND est une porte universelle ?","Avec seulement des NAND on peut faire toutes les fonctions",["Elle marche avec toutes les tensions","Elle a autant d'entrées qu'on veut","Elle est la plus rapide"],"Pareil pour la NOR."],
+['cod',"En BCD, chaque chiffre décimal est codé sur :","4 bits",["8 bits","3 bits","10 bits"],"De 0000 (0) à 1001 (9)."],
+['cod',"Un afficheur 7 segments a :","7 LED nommées a à g",["7 chiffres","8 entrées binaires","16 segments"],"Le 8 allume tout, le 1 seulement b et c."],
+['cod',"Pour afficher le chiffre 1 sur un 7 segments, on allume :","b et c",["a et d","Tous les segments","e et f"],"Les deux segments de droite."],
+['cod',"En binaire vers Gray sur 4 bits, G3 vaut :","B3",["B3 ⊕ B2","B0","B3'"],"Puis G2 = B3 ⊕ B2, G1 = B2 ⊕ B1, G0 = B1 ⊕ B0."],
+['cod',"Que faire des entrées d'une porte CMOS inutilisée ?","Les relier à la masse ou au +5 V",["Les laisser en l'air","Les relier à l'horloge","Les relier entre portes au hasard"],"En l'air, le niveau est imprévisible : la porte chauffe et consomme."]
+);
+G.push(
+{c:'num',f:r=>{const n=ri(r,5,250);return [`Écris ${n} en binaire sur 8 bits.`,b8(n),[b8(n^1),b8(n^16),b8(n+1),b8(n^128),b8(n^6)],`${n} = ${[128,64,32,16,8,4,2,1].filter(p=>n&p).join(' + ')} → ${b8(n)}.`]}},
+{c:'num',f:r=>{const v=ri(r,17,254);const sw=((v&15)<<4)|(v>>4);return [`Que vaut ${b8(v)} en hexadécimal ?`,hx(v),[hx(v^0x10),hx(v^0x01),hx(sw===v?v^0x22:sw),hx(v^0x11)],`On coupe en paquets de 4 bits : ${b8(v).split(' ').join(' | ')} → ${hx(v)}.`]}},
+{c:'num',f:r=>{const v=ri(r,17,254),h=v>>4,l=v&15;return [`Que vaut ${hx(v)} en décimal ?`,String(v),[String(v+16),String(v-1),String(l*16+h===v?v+2:l*16+h),String(h*10+l===v?v-16:h*10+l)],`${hx(v)} = ${h} × 16 + ${l} = ${v}.`]}},
+{c:'num',f:r=>{const n=ri(r,2,120),c=256-n;return [`Comment s'écrit −${n} en complément à 2 sur 8 bits ?`,b8(c),[b8(n),b8(255-n),b8(128+n),b8(c+1)],`${n} = ${b8(n)}. On inverse : ${b8(255-n)}. On ajoute 1 : ${b8(c)}.`]}},
+{c:'num',f:r=>{const n=ri(r,2,15),g=n^(n>>1);return [`Quel est le code Gray de ${n} (sur 4 bits) ?`,bin(g,4),[bin(n,4),bin((n+1)^((n+1)>>1),4),bin((n^(n<<1))&15,4),bin(~n&15,4),bin(g^8,4)],`Gray = n XOR (n >> 1) = ${bin(n,4)} XOR ${bin(n>>1,4)} = ${bin(g,4)}.`]}},
+{c:'num',f:r=>{let w;do{w=bin(ri(r,1,126),7)}while(w===w.split('').reverse().join(''));const ones=w.split('').filter(x=>x==='1').length,paire=r()<.5,p=paire?ones%2:1-ones%2;return [`On ajoute un bit de parité ${paire?'paire':'impaire'} à gauche du mot ${w}. On obtient :`,`${p}${w}`,[`${1-p}${w}`,`${w}${p}`,`${w}${1-p}`,`${p}${w.split('').reverse().join('')}`],`Le mot contient ${ones} bits à 1. Pour une parité ${paire?'paire':'impaire'}, le total de 1 doit être ${paire?'pair':'impair'} : le bit de parité vaut ${p}.`]}},
+{c:'comb',f:r=>{const Gs={ET:(a,b)=>a&b,OU:(a,b)=>a|b,NAND:(a,b)=>1-(a&b),NOR:(a,b)=>1-(a|b),XOR:(a,b)=>a^b,XNOR:(a,b)=>1-(a^b)},k=pick(r,Object.keys(Gs)),t=[[0,0],[0,1],[1,0],[1,1]].map(([a,b])=>`${a}${b}→${Gs[k](a,b)}`).join(', ');return [`Une porte à 2 entrées a cette table (AB → S) : ${t}. Quelle porte est-ce ?`,k,Object.keys(Gs).filter(x=>x!==k),`${k} : ${{ET:'1 seulement si les deux entrées valent 1',OU:'1 dès qu\'une entrée vaut 1',NAND:'0 seulement si les deux valent 1',NOR:'1 seulement si les deux valent 0',XOR:'1 si les entrées sont différentes',XNOR:'1 si les entrées sont égales'}[k]}.`]}},
+{c:'comb',f:r=>{const a=ri(r,0,1),b=ri(r,0,1),c=ri(r,0,1),s=a^b^c,co=(a&b)|(a&c)|(b&c),o=(x,y)=>`S = ${x}, Cout = ${y}`;return [`Additionneur complet avec A = ${a}, B = ${b}, Cin = ${c} :`,o(s,co),[o(1-s,co),o(s,1-co),o(1-s,1-co)],`${a} + ${b} + ${c} = ${a+b+c} = ${bin(a+b+c,2)} en binaire : S = ${s} et la retenue Cout = ${co}.`]}},
+{c:'comb',f:r=>{const v=[ri(r,0,1),ri(r,0,1),ri(r,0,1)],N=['A','B','C'],m=x=>x.map((b,i)=>N[i]+(b?'':"'")).join('·'),a=m(v),w=[0,1,2].map(i=>m(v.map((b,j)=>j===i?1-b:b)));return [`Quel minterme vaut 1 seulement pour A = ${v[0]}, B = ${v[1]}, C = ${v[2]} ?`,a,w,`Variable à 1 : normale, variable à 0 : barrée. Donc ${a}.`]}},
+{c:'cod',f:r=>{const n=r()<.5?2:3,v=ri(r,0,2**n-1),rev=parseInt(bin(v,n).split('').reverse().join(''),2),M=2**n;return [`Décodeur ${n} vers ${M}. Les entrées valent ${bin(v,n)}. Quelle sortie est active ?`,`Y${v}`,[`Y${rev===v?(v+2)%M:rev}`,`Y${v^1}`,`Y${(v+1)%M}`,`Y${M-1-v}`,...shuf(r,[...Array(M).keys()].map(i=>'Y'+i))],`${bin(v,n)} en binaire = ${v} : c'est la sortie Y${v} qui s'active, et elle seule.`]}},
+{c:'mux',f:r=>{const I=[ri(r,0,1),ri(r,0,1),ri(r,0,1),ri(r,0,1)],s=ri(r,0,3),o=['I0','I1','I2','I3'];return [`MUX 4 vers 1 avec S1 = ${s>>1} et S0 = ${s&1}. Quelle entrée arrive sur Y ?`,o[s],o.filter((_,i)=>i!==s),`S1 S0 = ${bin(s,2)} = ${s} : Y recopie I${s}.`]}}
+);
+
+const PLAN=['mux','mux','bas','bas','bas','bas','reg','reg','reg','asy','asy','asy','asy','syn','syn','syn','mic','mic','mic','mic'];
+function mk(c,q,a,w,e,r){const ws=[...new Set(w.filter(x=>x!==a))].slice(0,3);const o=shuf(r,[a,...ws]);return {c,q,o,k:o.indexOf(a),e}}
+const fromGen=(g,r)=>{const [q,a,w,e]=g.f(r);return mk(g.c,q,a,w,e,r)};
+const fromBank=(b,r)=>mk(b[0],b[1],b[2],b[3],b[4],r);
+function sujet(n){const r=rng(n*7919+13),used=new Set(),gu=new Set(),qs=[];
+  for(const c of PLAN){const bank=B.map((b,i)=>i).filter(i=>B[i][0]===c&&!used.has(i)),gens=G.map((g,i)=>i).filter(i=>G[i].c===c&&!gu.has(i));
+    if(gens.length&&(r()<.4||!bank.length)){const gi=pick(r,gens);gu.add(gi);qs.push(fromGen(G[gi],r))}else{const bi=pick(r,bank);used.add(bi);qs.push(fromBank(B[bi],r))}}
+  return qs}
+function randomQ(c,r){const bank=B.filter(b=>c==='all'||b[0]===c),gens=G.filter(g=>c==='all'||g.c===c);const x=r()*(bank.length+gens.length*3);return x<bank.length?fromBank(pick(r,bank),r):fromGen(pick(r,gens),r)}
+const qid=q=>q.q+'|'+q.o[q.k];
+function addErr(q){const id=qid(q);if(!S.errs.some(e=>qid(e)===id)){S.errs.unshift({c:q.c,q:q.q,o:q.o,k:q.k,e:q.e});S.errs=S.errs.slice(0,300)}}
+function delErr(q){const id=qid(q),n=S.errs.length;S.errs=S.errs.filter(e=>qid(e)!==id);if(S.errs.length<n)S.fixed++}
+
+/* ================= XP, niveaux, badges ================= */
+const TITLES=['Apprenti électricien','Poseur de portes','Dompteur de Karnaugh','Maître des bascules','Pilote de registres','Seigneur des compteurs','Architecte AVR','Haute tension'];
+function lvlInfo(x){let l=1,need=120;while(x>=need){x-=need;l++;need=120+40*(l-1)}return {l,cur:x,need,title:TITLES[Math.min(l-1,TITLES.length-1)]}}
+const GAMES=[
+{id:'porte',i:'💡',t:'Devine la porte',c:'comb',d:'Une porte cachée. Joue avec les interrupteurs A et B, regarde la LED, et trouve laquelle c\'est.'},
+{id:'conv',i:'⚡',t:'Conversion express',c:'num',d:'60 secondes pour convertir un maximum de nombres entre décimal, binaire et hexa.'},
+{id:'mux',i:'🔀',t:'Aiguilleur MUX',c:'mux',d:'Règle S1 et S0 pour envoyer la bonne entrée sur la sortie, le plus vite possible.'},
+{id:'jk',i:'⏱',t:'Prédis la bascule',c:'bas',d:'J, K, D, Q : devine Q après le front d\'horloge. Garde ta série le plus longtemps possible.'},
+{id:'reg',i:'🧱',t:'Le décaleur',c:'reg',d:'Registre à droite, Johnson ou anneau : construis l\'état après le prochain front.'},
+{id:'cpt',i:'🔢',t:'Câble le compteur',c:'asy',d:'Choisis les sorties à relier à la NAND pour obtenir le bon modulo, puis lance la simulation.'},
+{id:'port',i:'🕹',t:'PORTB hacker',c:'mic',d:'Allume exactement les bonnes LED du port B avec le moins d\'instructions possible.'}];
+const BADGES=[
+{id:'b1',i:'📖',t:'Lecteur',d:'Lire une fiche',f:()=>Object.keys(S.fiches).length>=1},
+{id:'b2',i:'📚',t:'Programme du QCM',d:'Lire les fiches 4 à 9',f:()=>['mux','bas','reg','asy','syn','mic'].every(c=>S.fiches[c])},
+{id:'b3',i:'🧠',t:'Tout le cours',d:'Lire les 9 fiches',f:()=>CHK.every(c=>S.fiches[c])},
+{id:'b4',i:'⏱',t:'Premier QCM blanc',d:'Finir un QCM blanc',f:()=>S.exams>=1},
+{id:'b5',i:'🎯',t:'Mention bien',d:'16/20 à un QCM blanc',f:()=>Object.values(S.scores).some(v=>v>=16)},
+{id:'b6',i:'👑',t:'Sans faute',d:'20/20 à un QCM blanc',f:()=>Object.values(S.scores).some(v=>v>=20)},
+{id:'b7',i:'🔥',t:'Marathonien',d:'10 QCM blancs différents',f:()=>Object.keys(S.scores).length>=10},
+{id:'b8',i:'🎮',t:'Joueur',d:'Jouer à 3 jeux',f:()=>Object.keys(S.games).length>=3},
+{id:'b9',i:'🏆',t:'Champion des jeux',d:'Jouer aux 7 jeux',f:()=>GAMES.every(g=>S.games[g.id])},
+{id:'b10',i:'🩹',t:'Réparateur',d:'Corriger 10 erreurs',f:()=>S.fixed>=10},
+{id:'b11',i:'⚡',t:'200 réponses',d:'Répondre à 200 questions',f:()=>S.count.q>=200},
+{id:'b12',i:'📅',t:'Régulier',d:'Réviser 3 jours de suite',f:()=>S.streak>=3}];
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;$('#fx').appendChild(d);setTimeout(()=>d.remove(),2200)}
+function dayTick(){const d=ymd();if(S.day===d)return;const y=new Date();y.setDate(y.getDate()-1);const yd=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();S.streak=S.day===yd?S.streak+1:1;S.day=d}
+function checkBadges(){BADGES.forEach(b=>{if(!S.badges[b.id]&&b.f()){S.badges[b.id]=1;toast(`${b.i} Badge : ${b.t}`)}})}
+function addXp(n,why){if(n<=0){save();return}const before=lvlInfo(S.xp).l;S.xp+=Math.round(n);dayTick();toast(`+${Math.round(n)} XP · ${why}`);checkBadges();save();renderTop();const a=lvlInfo(S.xp);if(a.l>before){const o=document.createElement('div');o.className='levelup';o.innerHTML=`<div><h1>⚡ SURTENSION ! NIVEAU ${a.l}</h1><p style="font-size:1.2rem">${esc(a.title)}</p><br><button class="btn">Continuer</button></div>`;o.querySelector('button').onclick=()=>o.remove();$('#fx').appendChild(o)}}
+function renderTop(){const l=lvlInfo(S.xp);$('#lvl').innerHTML=`<span class="chip p">Niv. ${l.l}</span><div class="xpbar"><div class="bar"><i style="width:${l.cur/l.need*100}%"></i></div></div><span class="chip a">${S.xp} XP</span>${S.streak>1?`<span class="chip g">🔥 ${S.streak} j</span>`:''}`}
+
+/* ================= affichage commun ================= */
+const ring=(v,max,lab)=>{const p=v/max*100;return `<div class="ring" style="--v:${p};--c:${p>=80?'var(--grn)':p>=50?'var(--amb)':'var(--red)'}"><b>${lab}</b></div>`};
+function qHTML(q,i,ans,done){
+  const opts=q.o.map((t,j)=>{let cl='opt';if(!done&&ans===j)cl+=' sel';if(done&&j===q.k)cl+=' ok';if(done&&ans===j&&j!==q.k)cl+=' ko';return `<button class="${cl}" data-i="${i}" data-j="${j}" ${done?'disabled':''}><kbd>${'ABCD'[j]}</kbd><span>${esc(t)}</span></button>`}).join('');
+  const foot=done?`<div class="why ${ans===q.k?'':'bad'}"><b>${ans<0?'Pas de réponse.':ans===q.k?'✔ Juste !':'✘ Faux.'}</b> ${ans===q.k?'':`Bonne réponse : <b>${'ABCD'[q.k]}</b>. `}${esc(q.e)}</div>`:'';
+  return `<div class="card" id="q${i}"><div class="row"><span class="chip b">${CHN(q.c)}</span><span class="mut sm">${esc(CH[q.c])}</span><div class="sp"></div><span class="mut sm">${i+1}</span></div><h3 style="margin:10px 0 4px">${esc(q.q)}</h3>${opts}${foot}</div>`}
+const mmss=s=>{s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+let view='qg',sub=null,cleanup=null;
+const NAV=[['qg','🏠','QG'],['fiches','📖','Fiches'],['jeux','🎮','Jeux'],['qcm','⏱','QCM'],['erreurs','🩹','Erreurs'],['profil','★','Profil']];
+function renderNav(){$('#nav').innerHTML=NAV.map(([k,i,t])=>`<a href="#${k}" data-nav="${k}" class="${view===k?'on':''}"><span>${i}${k==='erreurs'&&S.errs.length?`<sup style="font-size:.6rem;color:var(--pink)">${S.errs.length}</sup>`:''}</span>${t}</a>`).join('');$$('#nav a').forEach(a=>a.onclick=e=>{e.preventDefault();go(a.dataset.nav)})}
+function go(v,s){view=v;sub=s||null;try{if(location.hash!=='#'+v)history.replaceState(null,'','#'+v)}catch(e){}render();try{(()=>{try{window.scrollTo(0,0)}catch(e){}})()}catch(e){}}
+function render(){if(cleanup){cleanup();cleanup=null}renderTop();renderNav();const m=$('#main');({qg:vQG,fiches:vFiches,jeux:vJeux,qcm:vQCM,erreurs:vErr,profil:vMe}[view]||vQG)(m)}
+
+/* ================= QG ================= */
+function vQG(m){
+  const f6=['mux','bas','reg','asy','syn','mic'],fr6=f6.filter(c=>S.fiches[c]).length,ng=Object.keys(S.games).length,good=Object.values(S.scores).filter(v=>v>=14).length,l=lvlInfo(S.xp);
+  const steps=[[fr6>=6,`Lire les fiches 4 à 9 (${fr6}/6)`,'Environ 30 minutes, une fiche = 5 minutes.','fiches'],[ng>=3,`Jouer à 3 jeux (${Math.min(ng,3)}/3)`,'Pour fixer les bascules, compteurs, registres et PORTB.','jeux'],[good>=3,`Avoir 14/20 ou plus à 3 QCM blancs (${Math.min(good,3)}/3)`,'20 questions en 20 minutes, comme le vrai.','qcm'],[S.errs.length===0&&S.exams>0,`Vider la liste de tes erreurs (${S.errs.length} restantes)`,'Une erreur refaite juste sort de la liste.','erreurs']];
+  m.innerHTML=`<div class="card glow"><i class="hz"></i><div class="row"><div class="hv"><svg viewBox="0 0 100 90" aria-hidden="true"><path d="M50 4 96 86H4Z" fill="#ffd60a" stroke="#111" stroke-width="5" stroke-linejoin="round"/><path d="M55 26 36 56h14l-6 22 22-34H52l8-18Z" fill="#111"/></svg></div><div class="sp"><h1 style="margin:0">QCM demain : du multiplexeur au microcontrôleur</h1><div class="mut">Chapitres 4 à 9 · Niveau ${l.l} · ${esc(l.title)}</div></div>${ring(steps.filter(s=>s[0]).length,4,steps.filter(s=>s[0]).length+'/4')}</div></div>
+  <div class="card"><h2>Plan de ce soir</h2>${steps.map((s,i)=>`<div class="step ${s[0]?'done':''}"><div class="n">${s[0]?'✔':i+1}</div><div class="sp"><b>${s[1]}</b><div class="mut sm">${s[2]}</div></div><button class="btn ${s[0]?'ghost':'b'}" data-go="${s[3]}">${s[0]?'Revoir':'Y aller'}</button></div>`).join('')}</div>
+  <div class="grid"><div class="card glowb"><h3>⏱ QCM blanc au hasard</h3><div class="mut sm">Un des 50 sujets que tu n'as pas encore fait.</div><br><button class="btn b" id="rnd">Lancer</button></div>
+  <div class="card"><h3>⚡ QCM éclair</h3><div class="mut sm">10 questions, correction tout de suite.</div><br><button class="btn" id="ecl">Lancer</button></div>
+  <div class="card"><h3>🎲 Jeu au hasard</h3><div class="mut sm">Pour souffler entre deux QCM.</div><br><button class="btn g" id="rg">Jouer</button></div></div>`;
+  $$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+  $('#rnd').onclick=()=>{const todo=[];for(let n=1;n<=50;n++)if(S.scores[n]==null)todo.push(n);go('qcm',{exam:todo.length?pick(R,todo):ri(R,1,50)})};
+  $('#ecl').onclick=()=>go('qcm',{flash:'qcm'});
+  $('#rg').onclick=()=>go('jeux',{g:pick(R,GAMES).id});
+}
+
+/* ================= FICHES ================= */
+let FCH='mux';
+function vFiches(m){
+  const f=FICHES[FCH],n=CHK.indexOf(FCH)+1,g=GAMES.find(x=>x.c===FCH);
+  m.innerHTML=`<h1>📖 Fiches de cours</h1><div class="tabs">${CHK.map((c,i)=>`<button data-c="${c}" class="${c===FCH?'on':''}">${S.fiches[c]?'✔ ':''}${i+1}</button>`).join('')}</div>
+  <div class="card ${S.fiches[FCH]?'':'glowb'}"><div class="row"><span class="chip b">Chapitre ${n}</span>${n>=4?'<span class="chip p">Au QCM de demain</span>':''}${S.fiches[FCH]?'<span class="chip g">✔ Lue</span>':''}</div><h2 style="margin-top:10px">${f.t}</h2><ul class="md">${f.p.map(x=>`<li>${x}</li>`).join('')}</ul>${f.tb||''}</div>
+  <div class="row">${S.fiches[FCH]?'':'<button class="btn g" id="lu">✔ J\'ai lu et compris (+20 XP)</button>'}<button class="btn b" id="fq">⚡ 10 questions sur ce chapitre</button>${g?`<button class="btn ghost" id="fg">${g.i} ${g.t}</button>`:''}${n<9?`<button class="btn ghost" id="nx">Chapitre ${n+1} →</button>`:''}</div>`;
+  $$('[data-c]').forEach(b=>b.onclick=()=>{FCH=b.dataset.c;render()});
+  if($('#lu'))$('#lu').onclick=()=>{S.fiches[FCH]=1;addXp(20,'Fiche '+n);render()};
+  $('#fq').onclick=()=>go('qcm',{flash:FCH});
+  if($('#fg'))$('#fg').onclick=()=>go('jeux',{g:g.id});
+  if($('#nx'))$('#nx').onclick=()=>{FCH=CHK[n];render();(()=>{try{window.scrollTo(0,0)}catch(e){}})()};
+}
+
+/* ================= QCM ================= */
+let EX=null,FL=null;
+function vQCM(m){
+  if(sub&&sub.exam){startExam(sub.exam);sub=null}
+  if(sub&&sub.flash){startFlash(sub.flash);sub=null}
+  if(EX&&!EX.done)return examView(m);
+  if(EX&&EX.done)return examResult(m);
+  if(FL)return flashView(m);
+  const best=Object.values(S.scores),avg=best.length?Math.round(best.reduce((a,b)=>a+b,0)/best.length*10)/10:null;
+  m.innerHTML=`<h1>⏱ QCM blancs</h1><p class="mut">50 sujets sur les chapitres 4 à 9. 20 questions en 20 minutes, la copie est rendue toute seule à 0. Correction expliquée après.</p>
+  <div class="card row"><div class="sp"><b>${best.length}/50 sujets faits</b>${avg!=null?` · moyenne de tes meilleurs scores : <b>${String(avg).replace('.',',')}/20</b>`:''}</div><button class="btn b" id="fl">⚡ QCM éclair (10 questions)</button></div>
+  <div class="grid">${Array.from({length:50},(_,i)=>{const n=i+1,s=S.scores[n];return `<div class="card ${s==null?'':s>=16?'glowb':''}"><div class="row"><b>Sujet ${n}</b><div class="sp"></div>${s!=null?`<span class="chip ${s>=16?'g':s>=10?'a':'r'}">${s}/20</span>`:'<span class="chip">nouveau</span>'}</div><br><button class="btn ${s==null?'':'ghost'}" data-s="${n}">${s==null?'Commencer':'Refaire'}</button></div>`}).join('')}</div>`;
+  $('#fl').onclick=()=>{startFlash('qcm');render()};
+  $$('[data-s]').forEach(b=>b.onclick=()=>{startExam(+b.dataset.s);render();(()=>{try{window.scrollTo(0,0)}catch(e){}})()});
+}
+function startExam(n){FL=null;EX={n,qs:sujet(n),ans:Array(20).fill(-1),end:Date.now()+1200e3,start:Date.now(),done:false}}
+function examView(m){
+  m.innerHTML=`<div class="stick row"><span class="chip p">Sujet ${EX.n}</span><div class="timer" id="tm">20:00</div><div class="sp"></div><span class="sm mut" id="cnt"></span><button class="btn g" id="fin">Rendre</button></div>${EX.qs.map((q,i)=>qHTML(q,i,EX.ans[i],false)).join('')}
+  <div class="card row"><div class="sp mut">Vérifie tes réponses, puis rends ta copie.</div><button class="btn g" id="fin2">Rendre ma copie</button><button class="btn ghost" id="quit">Abandonner</button></div>`;
+  const cnt=()=>{const a=EX.ans.filter(x=>x>=0).length;$('#cnt').textContent=a+'/20 répondues'};cnt();
+  $$('#main .opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,j=+b.dataset.j;EX.ans[i]=j;$$(`#q${i} .opt`).forEach(x=>x.classList.toggle('sel',x===b));cnt()});
+  const arm=b=>{let a=false;b.onclick=()=>{const left=EX.ans.filter(x=>x<0).length;if(left&&!a){a=true;b.textContent=`${left} sans réponse : re-clique`;setTimeout(()=>{a=false;b.textContent='Rendre'},4000);return}finishExam(false)}};arm($('#fin'));arm($('#fin2'));
+  let q=false;$('#quit').onclick=()=>{if(!q){q=true;$('#quit').textContent='Sûr ? Re-clique';return}EX=null;render()};
+  const tick=()=>{const left=(EX.end-Date.now())/1000,t=$('#tm');if(!t)return;t.textContent=mmss(left);t.className='timer'+(left<300?' warn':'')+(left<60?' bad':'');if(left<=0)finishExam(true)};
+  tick();const iv=setInterval(tick,1000);cleanup=()=>clearInterval(iv);
+}
+function finishExam(auto){if(!EX||EX.done)return;EX.done=true;EX.auto=auto;EX.used=Math.min(1200,(Date.now()-EX.start)/1000);
+  let sc=0;EX.qs.forEach((q,i)=>{const ok=EX.ans[i]===q.k;S.count.q++;if(ok){sc++;S.count.ok++}else addErr(q)});EX.sc=sc;
+  const prev=S.scores[EX.n];S.scores[EX.n]=Math.max(prev||0,sc);S.exams++;
+  addXp(sc*5+(sc>=16?40:0)+(prev==null?20:0),'Sujet '+EX.n+' : '+sc+'/20');render();(()=>{try{window.scrollTo(0,0)}catch(e){}})()}
+function examResult(m){
+  const per={};EX.qs.forEach((q,i)=>{per[q.c]=per[q.c]||[0,0];per[q.c][1]++;if(EX.ans[i]===q.k)per[q.c][0]++});
+  const sc=EX.sc,msg=sc>=17?'Très solide, tu es prêt.':sc>=14?'Bien. Revois les chapitres en orange.':sc>=10?'La moyenne. Relis les fiches des chapitres faibles.':'Relis les fiches, puis refais tes erreurs.';
+  m.innerHTML=`<div class="card glow"><i class="hz"></i><div class="row">${ring(sc,20,sc+'/20')}<div class="sp"><h1 style="margin:0">Sujet ${EX.n} : ${sc}/20</h1><div class="mut">${EX.auto?'Temps écoulé, copie rendue automatiquement. ':''}Temps : ${mmss(EX.used)} · ${msg}</div></div></div>
+  ${Object.keys(per).map(c=>{const [a,b]=per[c];return `<div class="row sm" style="margin:8px 0"><span style="width:12em">${CHN(c)} · ${esc(CH[c])}</span><div class="sp"><div class="bar g"><i style="width:${a/b*100}%"></i></div></div><b>${a}/${b}</b></div>`}).join('')}
+  <div class="row" style="margin-top:12px"><button class="btn" id="re">Refaire ce sujet</button>${EX.n<50?`<button class="btn b" id="nx">Sujet ${EX.n+1}</button>`:''}<button class="btn ghost" id="ls">Tous les sujets</button>${S.errs.length?'<button class="btn g" id="er">🩹 Refaire mes erreurs</button>':''}</div></div>
+  <h2>Correction</h2>${EX.qs.map((q,i)=>qHTML(q,i,EX.ans[i],true)).join('')}`;
+  $('#re').onclick=()=>{startExam(EX.n);render()};if($('#nx'))$('#nx').onclick=()=>{startExam(EX.n+1);render();(()=>{try{window.scrollTo(0,0)}catch(e){}})()};
+  $('#ls').onclick=()=>{EX=null;render()};if($('#er'))$('#er').onclick=()=>{EX=null;startFlash('errs');go('qcm')};
+}
+function startFlash(c){EX=null;let list=[];
+  if(c==='errs'){list=shuf(R,S.errs).slice(0,10).map(e=>{const o=shuf(R,e.o);return {c:e.c,q:e.q,o,k:o.indexOf(e.o[e.k]),e:e.e,fromErr:1}})}
+  else{const ch=c==='qcm'?null:c;for(let i=0;i<10;i++)list.push(ch?randomQ(ch,R):randomQ(pick(R,PLAN),R))}
+  FL={c,list,i:0,ans:-1,ok:0}}
+function flashView(m){
+  if(!FL.list.length){m.innerHTML=`<div class="card"><p>Aucune erreur à refaire. 🎉</p><button class="btn" id="bk">Retour</button></div>`;$('#bk').onclick=()=>{FL=null;render()};return}
+  if(FL.i>=FL.list.length){const n=FL.list.length;m.innerHTML=`<div class="card glow"><i class="hz"></i><div class="row">${ring(FL.ok,n,FL.ok+'/'+n)}<div class="sp"><h1 style="margin:0">QCM éclair terminé</h1><div class="mut">${FL.c==='errs'?'Mes erreurs':FL.c==='qcm'?'Chapitres 4 à 9':CHN(FL.c)+' · '+CH[FL.c]}</div></div></div><div class="row" style="margin-top:12px"><button class="btn" id="ag">Encore 10</button><button class="btn ghost" id="bk">Retour aux QCM</button></div></div>`;
+    $('#ag').onclick=()=>{startFlash(FL.c);render()};$('#bk').onclick=()=>{FL=null;render()};return}
+  const q=FL.list[FL.i],done=FL.ans>=0;
+  m.innerHTML=`<div class="stick row"><span class="chip p">⚡ Éclair</span><span class="mut sm">${FL.c==='errs'?'Mes erreurs':FL.c==='qcm'?'Ch. 4 à 9':CH[FL.c]}</span><div class="sp"></div><b>${FL.i+1}/${FL.list.length}</b><span class="chip g">${FL.ok} ✔</span><button class="btn ghost" id="bk">Quitter</button></div>
+  <div class="bar"><i style="width:${FL.i/FL.list.length*100}%"></i></div>${qHTML(q,0,FL.ans,done)}${done?'<button class="btn b" id="nx">Suivante →</button>':''}`;
+  $('#bk').onclick=()=>{FL=null;render()};
+  if(!done)$$('#main .opt').forEach(b=>b.onclick=()=>{FL.ans=+b.dataset.j;S.count.q++;if(FL.ans===q.k){FL.ok++;S.count.ok++;if(q.fromErr)delErr(q);addXp(4,'Bonne réponse')}else{addErr(q);save()}render()});
+  else $('#nx').onclick=()=>{FL.i++;FL.ans=-1;render();(()=>{try{window.scrollTo(0,0)}catch(e){}})()};
+}
+
+/* ================= ERREURS ================= */
+function vErr(m){
+  if(!S.errs.length){m.innerHTML=`<h1>🩹 Mes erreurs</h1><div class="card"><p>Aucune erreur enregistrée. Chaque question ratée (QCM blanc ou éclair) arrive ici, avec son explication.</p><button class="btn" data-go="qcm">Faire un QCM</button></div>`;$('[data-go]').onclick=()=>go('qcm');return}
+  const by={};S.errs.forEach(e=>{by[e.c]=(by[e.c]||0)+1});
+  m.innerHTML=`<h1>🩹 Mes erreurs</h1><div class="card glowb row"><div class="sp"><b>${S.errs.length} question(s) à retravailler</b><div class="mut sm">${Object.entries(by).map(([c,n])=>CHN(c)+' : '+n).join(' · ')}</div></div><button class="btn g" id="rf">Refaire (10 au hasard)</button><button class="btn ghost" id="cl">Vider</button></div>
+  ${S.errs.map(e=>`<div class="card"><div class="row"><span class="chip b">${CHN(e.c)}</span><span class="mut sm">${esc(CH[e.c])}</span></div><h3 style="margin:8px 0">${esc(e.q)}</h3><div class="opt ok" style="cursor:default"><kbd>✔</kbd><span>${esc(e.o[e.k])}</span></div><div class="why">${esc(e.e)}</div></div>`).join('')}`;
+  $('#rf').onclick=()=>{startFlash('errs');go('qcm')};
+  let a=false;$('#cl').onclick=()=>{if(!a){a=true;$('#cl').textContent='Sûr ? Re-clique';return}S.errs=[];save();render()};
+}
+
+/* ================= PROFIL ================= */
+function vMe(m){const l=lvlInfo(S.xp);
+  m.innerHTML=`<h1>★ Profil</h1><div class="grid"><div class="card glow"><i class="hz"></i><h3>Niveau ${l.l}</h3><div class="mut">${esc(l.title)}</div><div class="bar" style="margin:8px 0"><i style="width:${l.cur/l.need*100}%"></i></div><div class="sm">${S.xp} XP · encore ${l.need-l.cur} XP pour le niveau ${l.l+1}</div></div>
+  <div class="card"><h3>Statistiques</h3><div class="sm">Questions : <b>${S.count.q}</b> (${S.count.q?Math.round(S.count.ok/S.count.q*100):0} % justes)</div><div class="sm">QCM blancs rendus : <b>${S.exams}</b></div><div class="sm">Fiches lues : <b>${Object.keys(S.fiches).length}/9</b></div><div class="sm">Erreurs corrigées : <b>${S.fixed}</b></div><div class="sm">Série : <b>${S.streak}</b> jour(s)</div></div></div>
+  <h2>Badges (${Object.keys(S.badges).length}/${BADGES.length})</h2><div class="grid">${BADGES.map(b=>`<div class="card badge ${S.badges[b.id]?'on':'off'}"><div class="i">${b.i}</div><div><b>${b.t}</b><div class="mut sm">${b.d}</div></div></div>`).join('')}</div>
+  <div class="card"><div class="mut sm">Ta progression est enregistrée dans ce navigateur, sur cet appareil.</div><br><button class="btn ghost" id="rst">Réinitialiser la progression</button></div>`;
+  let a=false;$('#rst').onclick=()=>{if(!a){a=true;$('#rst').textContent='Sûr ? Re-clique pour tout effacer';return}S=blank();save();render()};
+}
+
+/* ================= JEUX ================= */
+function vJeux(m){
+  if(sub&&sub.g){const g=GAMES.find(x=>x.id===sub.g);return GAMEFN[g.id](m,g)}
+  m.innerHTML=`<h1>🎮 Jeux éducatifs</h1><p class="mut">Chaque jeu reprend un point du cours. Tu gagnes de l'XP, et ton meilleur score est gardé.</p>
+  <div class="grid">${GAMES.map(g=>{const s=S.games[g.id];return `<div class="card ${s?'':'glowb'}" data-g="${g.id}" style="cursor:pointer"><div class="row"><span style="font-size:1.8rem">${g.i}</span><div class="sp"></div><span class="chip b">${CHN(g.c)}</span></div><h3 style="margin:8px 0 4px">${g.t}</h3><div class="mut sm">${g.d}</div>${s?`<br><span class="chip g">Record : ${s}</span>`:''}</div>`}).join('')}</div>`;
+  $$('[data-g]').forEach(c=>c.onclick=()=>{sub={g:c.dataset.g};render();(()=>{try{window.scrollTo(0,0)}catch(e){}})()});
+}
+function gameHead(g,extra){return `<div class="row"><button class="btn ghost" id="gbk">← Jeux</button><div class="sp"></div><span class="chip b">${CHN(g.c)} · ${esc(CH[g.c])}</span>${S.games[g.id]?`<span class="chip g">Record : ${S.games[g.id]}</span>`:''}</div><div class="card glow"><i class="hz"></i><h1>${g.i} ${g.t}</h1><p class="mut" style="margin:0">${g.d}</p>${extra||''}</div>`}
+function bindBack(){$('#gbk').onclick=()=>{sub=null;render()}}
+function endGame(g,score,xp,label){const rec=score>(S.games[g.id]||0);if(S.games[g.id]==null||rec)S.games[g.id]=score;addXp(xp,g.t);return `<div class="card glowb"><h2>${rec?'🏆 Nouveau record !':'Partie terminée'}</h2><p class="big">${label}</p><button class="btn" id="again">Rejouer</button></div>`}
+const GAMEFN={};
+
+/* --- Devine la porte --- */
+GAMEFN.porte=(m,g)=>{
+  const GT={ET:(a,b)=>a&b,OU:(a,b)=>a|b,NAND:(a,b)=>1-(a&b),NOR:(a,b)=>1-(a|b),XOR:(a,b)=>a^b,XNOR:(a,b)=>1-(a^b)};
+  const st={round:1,score:0,a:0,b:0,gate:pick(R,Object.keys(GT)),tests:new Set(),msg:''};
+  const draw=()=>{
+    if(st.round>6){m.innerHTML=gameHead(g)+endGame(g,st.score,st.score*8,st.score+' / 6');bindBack();$('#again').onclick=()=>GAMEFN.porte(m,g);return}
+    const out=GT[st.gate](st.a,st.b);st.tests.add(''+st.a+st.b);
+    m.innerHTML=gameHead(g)+`<div class="card"><div class="row"><span class="chip p">Manche ${st.round}/6</span><span class="chip g">Score ${st.score}</span><span class="mut sm">Combinaisons testées : ${st.tests.size}/4</span></div>
+    <div class="row" style="margin:18px 0;gap:22px;justify-content:center"><button class="sw ${st.a?'on':''}" id="sa">${st.a}<small>A</small></button><button class="sw ${st.b?'on':''}" id="sb">${st.b}<small>B</small></button><span style="font-size:1.6rem">→ <span class="chip">?</span> →</span><div class="led ${out?'on':''}">${out}</div></div>
+    <p class="mut sm" style="text-align:center">Change A et B pour voir quand la LED s'allume. Teste les 4 combinaisons avant de répondre.</p>
+    <div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">${Object.keys(GT).map(k=>`<button class="btn ghost" data-k="${k}">${k}</button>`).join('')}</div>${st.msg}</div>`;
+    bindBack();$('#sa').onclick=()=>{st.a^=1;draw()};$('#sb').onclick=()=>{st.b^=1;draw()};
+    $$('[data-k]').forEach(b=>b.onclick=()=>{const ok=b.dataset.k===st.gate;if(ok)st.score++;st.msg=`<div class="why ${ok?'':'bad'}">${ok?'✔ Bien vu':'✘ Raté'} : c'était <b>${st.gate}</b> (${[[0,0],[0,1],[1,0],[1,1]].map(([x,y])=>`${x}${y}→${GT[st.gate](x,y)}`).join(', ')}).</div>`;st.round++;st.gate=pick(R,Object.keys(GT));st.tests=new Set();st.a=0;st.b=0;draw()})};
+  draw()};
+
+/* --- Conversion express --- */
+GAMEFN.conv=(m,g)=>{
+  const mkq=()=>{const t=ri(R,0,3),v=ri(R,3,255);return [[`${v} en binaire (8 bits)`,bin(v,8)],[`${bin(v,8)} en décimal`,String(v)],[`${bin(v,8)} en hexa`,v.toString(16).toUpperCase().padStart(2,'0')],[`0x${v.toString(16).toUpperCase().padStart(2,'0')} en décimal`,String(v)]][t]};
+  let st={on:false,score:0,end:0,q:mkq(),fb:''};
+  const intro=()=>{m.innerHTML=gameHead(g,'<p class="sm">Tape la réponse puis Entrée. Binaire sur 8 bits, hexa sans « 0x ».</p><button class="btn" id="go">▶ Lancer les 60 s</button>');bindBack();$('#go').onclick=()=>{st.on=true;st.end=Date.now()+60000;play()}};
+  const play=()=>{
+    m.innerHTML=gameHead(g)+`<div class="card"><div class="row"><div class="timer" id="tm">01:00</div><div class="sp"></div><span class="chip g">Score ${st.score}</span></div><p class="big" style="margin:16px 0">${st.q[0]}</p><form id="f" class="row"><input class="ans" id="in" autocomplete="off" inputmode="text" spellcheck="false"><button class="btn b">OK</button><button type="button" class="btn ghost" id="pass">Passer</button></form><div id="fb">${st.fb}</div></div>`;
+    bindBack();const inp=$('#in');inp.focus();
+    $('#f').onsubmit=e=>{e.preventDefault();const v=inp.value.trim().toUpperCase().replace(/^0X/,'').replace(/\s/g,'');const ok=v===st.q[1];if(ok)st.score++;st.fb=`<div class="why ${ok?'':'bad'}">${ok?'✔':'✘'} ${esc(st.q[0])} = <b>${st.q[1]}</b></div>`;st.q=mkq();play()};
+    $('#pass').onclick=()=>{st.fb=`<div class="why bad">Passé : ${esc(st.q[0])} = <b>${st.q[1]}</b></div>`;st.q=mkq();play()};
+    const tick=()=>{const left=(st.end-Date.now())/1000,t=$('#tm');if(t){t.textContent=mmss(left);t.className='timer'+(left<15?' bad':'')}if(left<=0){clearInterval(iv);cleanup=null;m.innerHTML=gameHead(g)+endGame(g,st.score,st.score*6,st.score+' conversion(s)');bindBack();$('#again').onclick=()=>GAMEFN.conv(m,g)}};
+    if(cleanup)cleanup();const iv=setInterval(tick,250);cleanup=()=>clearInterval(iv);tick()};
+  intro()};
+
+/* --- Aiguilleur MUX --- */
+GAMEFN.mux=(m,g)=>{
+  let st={score:0,end:0,s1:0,s0:0,target:ri(R,0,3),I:[0,0,0,0].map(()=>ri(R,0,1))};
+  const intro=()=>{m.innerHTML=gameHead(g,'<p class="sm">MUX 4 vers 1 : Y = I(S1 S0). Mets S1 et S0 pour que la bonne entrée passe, puis valide. 45 secondes.</p><button class="btn" id="go">▶ Lancer</button>');bindBack();$('#go').onclick=()=>{st.end=Date.now()+45000;play()}};
+  const play=()=>{
+    const sel=st.s1*2+st.s0;
+    m.innerHTML=gameHead(g)+`<div class="card"><div class="row"><div class="timer" id="tm">00:45</div><div class="sp"></div><span class="chip g">Score ${st.score}</span></div>
+    <h2 style="margin:14px 0">Envoie <span style="color:var(--pink)">I${st.target}</span> sur la sortie Y</h2>
+    <div class="cells">${st.I.map((v,i)=>`<div class="cell ${i===sel?'on':''}">${v}<small>I${i}</small></div>`).join('')}</div>
+    <div class="row" style="margin:16px 0;gap:18px"><button class="sw ${st.s1?'on':''}" id="s1">${st.s1}<small>S1</small></button><button class="sw ${st.s0?'on':''}" id="s0">${st.s0}<small>S0</small></button><span>→ Y =</span><div class="led ${st.I[sel]?'on':''}">${st.I[sel]}</div><button class="btn b" id="ok">Valider</button></div></div>`;
+    bindBack();$('#s1').onclick=()=>{st.s1^=1;play()};$('#s0').onclick=()=>{st.s0^=1;play()};
+    $('#ok').onclick=()=>{if(sel===st.target){st.score++;toast('✔ +1')}else toast(`✘ S1 S0 = ${bin(st.target,2)} pour I${st.target}`);st.target=ri(R,0,3);st.I=st.I.map(()=>ri(R,0,1));play()};
+    const tick=()=>{const left=(st.end-Date.now())/1000,t=$('#tm');if(t){t.textContent=mmss(left);t.className='timer'+(left<10?' bad':'')}if(left<=0){clearInterval(iv);cleanup=null;m.innerHTML=gameHead(g)+endGame(g,st.score,st.score*5,st.score+' aiguillage(s)');bindBack();$('#again').onclick=()=>GAMEFN.mux(m,g)}};
+    if(cleanup)cleanup();const iv=setInterval(tick,250);cleanup=()=>clearInterval(iv);tick()};
+  intro()};
+
+/* --- Prédis la bascule --- */
+GAMEFN.jk=(m,g)=>{
+  let st={q:0,streak:0,best:0,lives:3,msg:'',r:null};
+  const nr=()=>{const d=R()<.3;st.r=d?{t:'D',D:ri(R,0,1)}:{t:'JK',J:ri(R,0,1),K:ri(R,0,1)}};nr();
+  const next=()=>st.r.t==='D'?st.r.D:st.r.J&&st.r.K?1-st.q:st.r.J?1:st.r.K?0:st.q;
+  const why=()=>st.r.t==='D'?`Bascule D : Q prend D = ${st.r.D}.`:`J = ${st.r.J}, K = ${st.r.K} : ${['mémoire, Q reste à '+st.q,'RESET, Q = 0','SET, Q = 1','TOGGLE, Q s\'inverse'][st.r.J*2+st.r.K]}.`;
+  const draw=()=>{
+    if(st.lives<=0){m.innerHTML=gameHead(g)+endGame(g,st.best,st.best*4+10,'Meilleure série : '+st.best);bindBack();$('#again').onclick=()=>GAMEFN.jk(m,g);return}
+    m.innerHTML=gameHead(g)+`<div class="card"><div class="row"><span class="chip r">${'❤'.repeat(st.lives)}</span><span class="chip g">Série ${st.streak}</span><span class="chip a">Meilleure ${st.best}</span></div>
+    <div class="row" style="margin:18px 0;gap:16px;justify-content:center">${st.r.t==='D'?`<div class="sw on">${st.r.D}<small>D</small></div>`:`<div class="sw ${st.r.J?'on':''}">${st.r.J}<small>J</small></div><div class="sw ${st.r.K?'on':''}">${st.r.K}<small>K</small></div>`}<div class="cell" style="width:90px">${st.r.t}<small>bascule</small></div><div class="led ${st.q?'on':''}">${st.q}</div><span class="mut">Q actuel</span></div>
+    <h3 style="text-align:center">Après le front actif d'horloge, Q vaut…</h3><div class="row" style="justify-content:center"><button class="btn b" data-v="0">Q = 0</button><button class="btn" data-v="1">Q = 1</button></div>${st.msg}</div>`;
+    bindBack();$$('[data-v]').forEach(b=>b.onclick=()=>{const n=next(),ok=+b.dataset.v===n;st.msg=`<div class="why ${ok?'':'bad'}">${ok?'✔':'✘'} ${why()}</div>`;if(ok){st.streak++;st.best=Math.max(st.best,st.streak)}else{st.lives--;st.streak=0}st.q=n;nr();draw()})};
+  draw()};
+
+/* --- Le décaleur --- */
+GAMEFN.reg=(m,g)=>{
+  let st={round:1,score:0,cur:[0,0,0,0],pick:[0,0,0,0],mode:'',inb:0,msg:''};
+  const newR=()=>{st.mode=pick(R,['droite','johnson','anneau']);if(st.mode==='anneau'){const p=ri(R,0,3);st.cur=[0,0,0,0];st.cur[p]=1}else st.cur=[0,0,0,0].map(()=>ri(R,0,1));if(st.mode==='johnson'){const S8=['0000','1000','1100','1110','1111','0111','0011','0001'];st.cur=pick(R,S8).split('').map(Number)}st.inb=ri(R,0,1);st.pick=st.cur.slice()};newR();
+  const nextS=()=>{const c=st.cur;const fb=st.mode==='droite'?st.inb:st.mode==='johnson'?1-c[3]:c[3];return [fb,c[0],c[1],c[2]]};
+  const draw=()=>{
+    if(st.round>8){m.innerHTML=gameHead(g)+endGame(g,st.score,st.score*7,st.score+' / 8');bindBack();$('#again').onclick=()=>GAMEFN.reg(m,g);return}
+    const label={droite:`Registre à décalage à droite, l'entrée série vaut <b>${st.inb}</b>`,johnson:'Compteur <b>Johnson</b> (Q̄3 revient sur D0)',anneau:'Compteur en <b>anneau</b> (Q3 revient sur D0)'}[st.mode];
+    m.innerHTML=gameHead(g)+`<div class="card"><div class="row"><span class="chip p">Manche ${st.round}/8</span><span class="chip g">Score ${st.score}</span></div><p>${label}.</p>
+    <div class="mut sm">État actuel Q0 Q1 Q2 Q3</div><div class="cells" style="margin:6px 0 14px">${st.cur.map((v,i)=>`<div class="cell ${v?'on':''}" style="cursor:default">${v}<small>Q${i}</small></div>`).join('')}</div>
+    <div class="mut sm">Clique sur les cases pour construire l'état <b>après</b> le front</div><div class="cells" style="margin:6px 0">${st.pick.map((v,i)=>`<button class="cell ${v?'on':''}" data-p="${i}">${v}<small>Q${i}</small></button>`).join('')}</div>
+    <button class="btn b" id="ok" style="margin-top:10px">Envoyer le front ↯</button>${st.msg}</div>`;
+    bindBack();$$('[data-p]').forEach(b=>b.onclick=()=>{st.pick[+b.dataset.p]^=1;draw()});
+    $('#ok').onclick=()=>{const n=nextS(),ok=n.join('')===st.pick.join('');if(ok)st.score++;st.msg=`<div class="why ${ok?'':'bad'}">${ok?'✔ Exact':'✘ Raté'} : ${st.cur.join('')} → <b>${n.join('')}</b>. ${st.mode==='droite'?'Tout avance d\'une case, l\'entrée série entre en Q0.':st.mode==='johnson'?'Tout avance, et le complément de Q3 entre en Q0.':'Tout avance, et Q3 revient en Q0.'}</div>`;st.round++;newR();draw()}};
+  draw()};
+
+/* --- Câble le compteur --- */
+GAMEFN.cpt=(m,g)=>{
+  let st={round:1,score:0,N:0,sel:[0,0,0,0],seq:'',msg:''};
+  const newR=()=>{st.N=pick(R,[3,5,6,7,9,10,11,12,13,14]);st.sel=[0,0,0,0];st.seq='';st.msg=''};newR();
+  const W=[8,4,2,1],NM=['QD','QC','QB','QA'];
+  const draw=()=>{
+    if(st.round>5){m.innerHTML=gameHead(g)+endGame(g,st.score,st.score*10,st.score+' / 5');bindBack();$('#again').onclick=()=>GAMEFN.cpt(m,g);return}
+    m.innerHTML=gameHead(g)+`<div class="card"><div class="row"><span class="chip p">Manche ${st.round}/5</span><span class="chip g">Score ${st.score}</span></div>
+    <h2 style="margin:12px 0">Objectif : compteur asynchrone <span style="color:var(--pink)">modulo ${st.N}</span></h2>
+    <p class="mut sm">Compteur 4 bits. Sélectionne les sorties à relier à la NAND (sa sortie va sur les CLR). La R.A.Z. arrive dès que toutes les sorties choisies valent 1.</p>
+    <div class="cells">${NM.map((n,i)=>`<button class="cell ${st.sel[i]?'on':''}" data-s="${i}" style="width:64px">${n}<small>poids ${W[i]}</small></button>`).join('')}</div>
+    <div class="row" style="margin-top:12px"><button class="btn b" id="sim">▶ Simuler</button><button class="btn g" id="ok">Valider</button></div>${st.seq?`<div class="log" style="margin-top:10px">${st.seq}</div>`:''}${st.msg}</div>`;
+    bindBack();$$('[data-s]').forEach(b=>b.onclick=()=>{st.sel[+b.dataset.s]^=1;st.seq='';draw()});
+    const mod=()=>{const mask=st.sel.reduce((a,v,i)=>a+(v?W[i]:0),0);return mask===0?16:mask};
+    $('#sim').onclick=()=>{const M=mod(),out=[];for(let i=0;i<Math.min(M,16)+1;i++)out.push(bin(i%M,4));st.seq=`Séquence : ${out.join(' → ')}<br>${M<16?`État ${bin(M,4)} : la NAND passe à 0, R.A.Z. → modulo ${M}`:'Aucune R.A.Z. : modulo 16'}`;draw()};
+    $('#ok').onclick=()=>{const M=mod(),ok=M===st.N;if(ok)st.score++;st.msg=`<div class="why ${ok?'':'bad'}">${ok?'✔ Bien câblé':'✘ Tu obtiens un modulo '+M} : pour un modulo ${st.N}, on détecte ${st.N} = ${bin(st.N,4)}, donc on relie ${NM.filter((n,i)=>st.N&W[i]).join(' et ')} à la NAND.</div>`;const msg=st.msg;st.round++;newR();st.msg=msg;draw()}};
+  draw()};
+
+/* --- PORTB hacker --- */
+GAMEFN.port=(m,g)=>{
+  let st={lvl:1,score:0,cur:0,tgt:0,moves:0,op:'|=',log:[]};
+  const newL=()=>{st.cur=ri(R,0,255);do{st.tgt=ri(R,0,255)}while(st.tgt===st.cur||popc(st.tgt^st.cur)>Math.min(2+st.lvl,6));st.par=popc(st.tgt^st.cur);st.moves=0;st.log=[]};
+  const popc=x=>{let c=0;while(x){c+=x&1;x>>=1}return c};newL();
+  const leds=(v,lab)=>`<div class="mut sm">${lab}</div><div class="cells" style="margin:4px 0 10px;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;max-width:420px">${[7,6,5,4,3,2,1,0].map(b=>`<div class="cell ${v>>b&1?'on':''}" style="width:auto;height:46px;cursor:default">${v>>b&1}<small>PB${b}</small></div>`).join('')}</div>`;
+  const draw=()=>{
+    if(st.lvl>5){m.innerHTML=gameHead(g)+endGame(g,st.score,Math.round(st.score/5),st.score+' points');bindBack();$('#again').onclick=()=>GAMEFN.port(m,g);return}
+        m.innerHTML=gameHead(g)+`<div class="card"><div class="row"><span class="chip p">Niveau ${st.lvl}/5</span><span class="chip g">Score ${st.score}</span><span class="chip">Instructions : ${st.moves}</span><span class="chip a">Minimum : ${st.par}</span></div>
+    ${leds(st.cur,'PORTB actuel')}${leds(st.tgt,'Objectif')}
+    <div class="tabs">${['|=','&=~','^='].map(o=>`<button data-o="${o}" class="${st.op===o?'on':''}">PORTB ${o}</button>`).join('')}</div>
+    <div class="row">${[7,6,5,4,3,2,1,0].map(b=>`<button class="btn ghost" data-b="${b}" style="padding:8px 10px">(1&lt;&lt;${b})</button>`).join('')}</div>
+    <div class="log" style="margin-top:10px">${st.log.length?st.log.join('<br>'):'// tes instructions s\'affichent ici'}</div></div>`;
+    bindBack();$$('[data-o]').forEach(b=>b.onclick=()=>{st.op=b.dataset.o;draw()});
+    $$('[data-b]').forEach(b=>b.onclick=()=>{const k=+b.dataset.b,mk=1<<k;st.cur=st.op==='|='?st.cur|mk:st.op==='^='?st.cur^mk:st.cur&~mk&255;st.moves++;st.log.push(`PORTB ${st.op==='&=~'?'&= ~':st.op} (1&lt;&lt;${k});  // ${b8(st.cur)}`);
+      if(st.cur===st.tgt){const pts=Math.max(20,100-(st.moves-st.par)*20);st.score+=pts;toast(`✔ Niveau ${st.lvl} réussi en ${st.moves} instruction(s)`);st.lvl++;newL()}draw()})};
+  draw()};
+
+/* ================= routage ================= */
+function route(){const h=location.hash.slice(1);if(NAV.some(n=>n[0]===h)&&h!==view){view=h;sub=null;render();(()=>{try{window.scrollTo(0,0)}catch(e){}})()}}
+window.addEventListener('hashchange',route);
+const h0=location.hash.slice(1);if(NAV.some(n=>n[0]===h0))view=h0;
+dayTick();checkBadges();save();render();
+window.__test={B,G,sujet,randomQ,FICHES};
+}
+</script>
+</body>
+</html>
